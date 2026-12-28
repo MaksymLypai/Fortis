@@ -79,6 +79,8 @@ def _backend_wheel() -> str:
     marker exists and llama_cpp imports, "cpu" when llama_cpp imports without
     the marker, "none" when there is no llama_cpp at all."""
     try:
+        from engine.runtime_check import register_cuda_libraries
+        register_cuda_libraries()
         import llama_cpp  # noqa: F401
     except Exception:
         return "none"
@@ -207,6 +209,8 @@ def _load_sync() -> None:
     if _STATE["model"] is not None and _STATE["path"] == path:
         return  # already loaded
     try:
+        from engine.runtime_check import register_cuda_libraries
+        register_cuda_libraries()
         from llama_cpp import Llama
 
         n_threads = _resolved_threads()

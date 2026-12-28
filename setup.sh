@@ -44,52 +44,36 @@ else
 fi
 
 # 4. llama-cpp-python
-#    Prebuilt wheels only, from the llama.cpp wheel indexes (PyPI has no
-#    wheels for this package - just the sdist). macOS on Apple Silicon and
-#    Linux get wheels from the CPU index; NVIDIA machines try CUDA first.
-MARKER="$(dirname "$0")/.llama-cuda-ok"
-if ! "$VPY" -c "import llama_cpp" >/dev/null 2>&1; then
-    echo "  [..] Installing the local AI engine (llama.cpp)..."
-    OK=0
+#    Prebuilt wheels only. The version is pinned because newer prebuilt wheels
+#    crashed on CPUs without AVX-512; engine.runtime_check confirms the build
+#    really runs, not just imports.
+LLAMA_VERSION="0.3.36"
+WHEELS="https://abetlen.github.io/llama-cpp-python/whl"
+MARKER=".llama-cuda-ok"
+engine_mode() { "$VPY" -m engine.runtime_check 2>/dev/null || true; }
+install_engine() {
     "$VPY" -m pip uninstall --disable-pip-version-check --yes llama_cpp_python >/dev/null 2>&1 || true
+    "$VPY" -m pip install --disable-pip-version-check --quiet --only-binary :all: \
+        "llama-cpp-python==$LLAMA_VERSION" --extra-index-url "$WHEELS/$1" >&2 || true
+    engine_mode
+}
+MODE="$(engine_mode)"
+if [ -z "$MODE" ]; then
+    echo "  [..] Installing the local AI engine (llama.cpp)..."
     if command -v nvidia-smi >/dev/null 2>&1 && nvidia-smi -L >/dev/null 2>&1; then
         echo "       NVIDIA GPU detected - trying the CUDA wheel first..."
-        if "$VPY" -m pip install --disable-pip-version-check --quiet --only-binary :all: \
-            llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cu124 \
-            && "$VPY" -c "import llama_cpp" >/dev/null 2>&1; then
-            OK=1
-        else
-            echo "       CUDA wheel failed to install or import - cleaning up and trying the CPU wheel..."
-            "$VPY" -m pip uninstall --disable-pip-version-check --yes llama_cpp_python >/dev/null 2>&1 || true
-        fi
+        MODE="$(install_engine cu124)"
+        [ "$MODE" = "gpu" ] || MODE=""
     fi
-    if [ "$OK" = "0" ]; then
-        echo "       Trying the prebuilt CPU wheel (llama.cpp CPU index)..."
-        if "$VPY" -m pip install --disable-pip-version-check --quiet --only-binary :all: \
-            llama-cpp-python --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu \
-            && "$VPY" -c "import llama_cpp" >/dev/null 2>&1; then
-            OK=1
-        else
-            echo "       CPU wheel unavailable - cleaning up..."
-            "$VPY" -m pip uninstall --disable-pip-version-check --yes llama_cpp_python >/dev/null 2>&1 || true
-        fi
-    fi
-    if [ "$OK" = "1" ]; then
-        if command -v nvidia-smi >/dev/null 2>&1 && nvidia-smi -L >/dev/null 2>&1 \
-            && "$VPY" -c "import ctypes; ctypes.CDLL('libcuda.so.1')" >/dev/null 2>&1; then
-            touch "$MARKER"
-        fi
-    else
-        echo "  [X] No prebuilt llama-cpp-python wheel for this system."
-        echo "      Options:"
-        echo "        1. Install Visual Studio Build Tools / build-essential + CMake and rerun (builds from source)."
-        echo "        2. Check https://abetlen.github.io/llama-cpp-python/whl/ for available wheels."
+    [ -n "$MODE" ] || MODE="$(install_engine cpu)"
+    if [ -z "$MODE" ]; then
+        echo "  [X] No working llama-cpp-python build for this system."
+        echo "      Check $WHEELS/ for available wheels."
         exit 1
     fi
-else
-    echo "  [ok] AI engine present"
-    [ -f "$MARKER" ] || touch "$MARKER"
 fi
+echo "  [ok] AI engine ready ($MODE)"
+if [ "$MODE" = "gpu" ]; then touch "$MARKER"; else rm -f "$MARKER"; fi
 
 # 5. offline self-test
 echo "  [..] Running offline sanity tests..."
@@ -101,6 +85,6 @@ echo "  [ok] Self-tests passed"
 
 echo ""
 echo "  Setup complete. Starting Fortis..."
-echo "  (First chat message downloads the AI model - about 3.4 GB, one time.)"
+echo "  (First chat message downloads the AI model - about 2.7 GB, one time.)"
 echo ""
 exec "$VPY" desktop/app.py
