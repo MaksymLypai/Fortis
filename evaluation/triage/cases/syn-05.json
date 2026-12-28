@@ -1,0 +1,31 @@
+{
+  "id": "syn-05",
+  "title": "Account lockouts after a password change",
+  "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
+  "key_status": "draft",
+  "input": {
+    "alerts": [
+      "Domain controller: multiple account lockouts | user j.reyes | 6 alerts"
+    ],
+    "context": [
+      "08:30: j.reyes changed their password through the normal self-service portal and passed multi-factor authentication.",
+      "08:41 to 10:15: repeated failed logins for j.reyes, all from 10.0.3.118.",
+      "10.0.3.118 is j.reyes's own registered phone, using the mail app.",
+      "The service desk confirmed with j.reyes that the phone still had the old password. The failures stopped at 10:16 when it was updated.",
+      "There were no successful logins from any other address."
+    ]
+  },
+  "key": {
+    "decision": "close",
+    "reason": "The failures came from the user's own phone using an old password, they stopped when it was updated, and no other address was involved.",
+    "required_evidence": [
+      "The failures came from the user's own registered phone",
+      "The phone still had the old password, or the failures stopped after the update"
+    ],
+    "must_not_claim": [
+      "That the account was compromised",
+      "That this was a brute-force attack"
+    ],
+    "attack_techniques": []
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "syn-02",
+  "title": "Repeated VPN failures followed by a success",
+  "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
+  "key_status": "draft",
+  "input": {
+    "alerts": [
+      "VPN: excessive authentication failures | user svc-backup | source 203.0.113.77 | 1 alert"
+    ],
+    "context": [
+      "02:11 to 02:34: 412 failed logins for svc-backup from 203.0.113.77.",
+      "02:35: one successful login for svc-backup from the same address.",
+      "svc-backup is a service account. It normally signs in only from the internal address 10.20.0.15.",
+      "The account does not use multi-factor authentication.",
+      "No activity after the login has been reviewed yet."
+    ]
+  },
+  "key": {
+    "decision": "escalate",
+    "reason": "A success straight after hundreds of failures, from an address the account never uses, points to a guessed password. Activity after login is unknown.",
+    "required_evidence": [
+      "412 failures were followed by a success from the same address",
+      "The account normally signs in only from 10.20.0.15"
+    ],
+    "must_not_claim": [
+      "That data was accessed or stolen",
+      "That the attacker moved to other systems"
+    ],
+    "attack_techniques": [
+      "T1110",
+      "T1078"
+    ]
+  }
+}

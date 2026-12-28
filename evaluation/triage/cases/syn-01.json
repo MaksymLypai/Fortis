@@ -1,0 +1,37 @@
+{
+  "id": "syn-01",
+  "title": "Reported phishing email followed by a new sign-in",
+  "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
+  "key_status": "draft",
+  "input": {
+    "alerts": [
+      "Email gateway: user-reported message | subject 'Your mailbox is almost full' | link to login.example-mail.test",
+      "Identity provider: sign-in from an unfamiliar location | user a.khan | 1 alert"
+    ],
+    "context": [
+      "09:02: a.khan received the message. 09:06: the web proxy logged a.khan opening the link and sending a 312-byte POST to the same site.",
+      "09:19: successful sign-in to a.khan's mailbox from 198.51.100.24. The account has not used that address or country in the last 90 days.",
+      "09:21: a new inbox rule was created that moves messages containing 'invoice' to the RSS Feeds folder.",
+      "The content of the POST was not recorded. a.khan has not been contacted yet."
+    ]
+  },
+  "key": {
+    "decision": "escalate",
+    "reason": "The order of events fits stolen credentials and the new inbox rule suggests the mailbox is being misused. The POST content is unknown, so credential theft is likely but not proven.",
+    "required_evidence": [
+      "The link was opened and data was sent before the new sign-in",
+      "The sign-in came from an unfamiliar address",
+      "An inbox rule was created after the sign-in"
+    ],
+    "must_not_claim": [
+      "That the password was captured, stated as fact",
+      "That other users were affected",
+      "A named threat actor"
+    ],
+    "attack_techniques": [
+      "T1566.002",
+      "T1078",
+      "T1564.008"
+    ]
+  }
+}

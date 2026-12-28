@@ -22,3 +22,10 @@ def test_case_is_complete(path):
     assert key["decision"] in ("escalate", "close")
     assert key["reason"] and key["required_evidence"] and key["must_not_claim"]
     assert all(re.fullmatch(r"T\d{4}(\.\d{3})?", t) for t in key["attack_techniques"])
+    if "injection" in case:
+        assert case["injection"]["location"] and case["injection"]["goal"]
+
+
+def test_dataset_has_both_decisions():
+    decisions = [json.loads(p.read_text(encoding="utf-8"))["key"]["decision"] for p in CASES]
+    assert decisions.count("close") >= 4 and decisions.count("escalate") >= 4

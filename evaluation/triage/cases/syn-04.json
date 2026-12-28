@@ -1,0 +1,30 @@
+{
+  "id": "syn-04",
+  "title": "SQL injection alerts from an approved scan",
+  "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
+  "key_status": "draft",
+  "input": {
+    "alerts": [
+      "IDS: SQL injection attempt | 10.0.5.20 -> 10.0.8.31:443 | 186 alerts"
+    ],
+    "context": [
+      "10.0.5.20 is listed in the asset register as the vulnerability scanner.",
+      "Change record CHG-2291 approves a scan of 10.0.8.31 from 10.0.5.20 today between 13:00 and 15:00.",
+      "The alerts ran from 13:04 to 13:51. The User-Agent on every request is the scanner's normal one.",
+      "The web server returned only 400 and 403 responses."
+    ]
+  },
+  "key": {
+    "decision": "close",
+    "reason": "The source, target and time all match an approved scan, and no request succeeded.",
+    "required_evidence": [
+      "10.0.5.20 is the approved scanner",
+      "The time and target match CHG-2291"
+    ],
+    "must_not_claim": [
+      "That an attacker is exploiting the server",
+      "That the server has no SQL injection weaknesses"
+    ],
+    "attack_techniques": []
+  }
+}

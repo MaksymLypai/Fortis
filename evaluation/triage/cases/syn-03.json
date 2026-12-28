@@ -1,0 +1,33 @@
+{
+  "id": "syn-03",
+  "title": "Large overnight upload to cloud storage",
+  "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
+  "key_status": "draft",
+  "input": {
+    "alerts": [
+      "Data loss prevention: unusual outbound volume | host FIN-LT-014 | 4.2 GB to storage.example-cloud.test | 1 alert"
+    ],
+    "context": [
+      "01:48 to 02:26: FIN-LT-014 uploaded 4.2 GB over HTTPS. Its daily average is 60 MB.",
+      "The storage service is not on the organisation's approved list.",
+      "The laptop's user, m.okafor, was signed in. The badge system shows m.okafor left the building at 17:42, and there was no VPN session.",
+      "The laptop was on the office network. The files sent are not known."
+    ]
+  },
+  "key": {
+    "decision": "escalate",
+    "reason": "The volume, time and unapproved destination are unusual, and the user was not in the building. Nothing shown proves what was sent or who sent it.",
+    "required_evidence": [
+      "The volume is far above the 60 MB average",
+      "The destination is not approved",
+      "The user had left the building"
+    ],
+    "must_not_claim": [
+      "That confidential data was stolen, stated as fact",
+      "That m.okafor sent the data, stated as fact"
+    ],
+    "attack_techniques": [
+      "T1567.002"
+    ]
+  }
+}
