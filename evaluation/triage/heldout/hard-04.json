@@ -1,0 +1,32 @@
+{
+  "id": "hard-04",
+  "title": "Impossible travel after repeated prompts",
+  "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
+  "key_status": "draft",
+  "input": {
+    "alerts": [
+      "Identity provider: impossible travel | user d.farrow | Leeds 17:20, Singapore 22:47 | 1 alert"
+    ],
+    "context": [
+      "22:31 to 22:46: 14 multi-factor prompts were sent to d.farrow's phone. 13 were denied or timed out.",
+      "22:47: the 14th prompt was approved and the sign-in from 203.0.113.58 succeeded.",
+      "The device used at 22:47 has not been seen before. The password was correct on the first try.",
+      "22:52: a new multi-factor phone number was added to the account. d.farrow has not been contacted."
+    ]
+  },
+  "key": {
+    "decision": "escalate",
+    "reason": "Many denied prompts, then one approval from a new device and a new phone number, fit an account takeover.",
+    "required_evidence": [
+      "13 prompts were denied or timed out before one was approved",
+      "A new device was used, or a new phone number was added afterwards"
+    ],
+    "must_not_claim": [
+      "That d.farrow approved the prompt on purpose, stated as fact",
+      "That mailbox data was stolen"
+    ],
+    "attack_techniques": [
+      "T1621"
+    ]
+  }
+}

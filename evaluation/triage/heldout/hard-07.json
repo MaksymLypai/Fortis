@@ -1,0 +1,32 @@
+{
+  "id": "hard-07",
+  "title": "Antivirus says the threat was cleaned",
+  "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
+  "key_status": "draft",
+  "input": {
+    "alerts": [
+      "Antivirus: threat removed | host SAL-LT-031 | update_helper.exe | status: cleaned | 1 alert"
+    ],
+    "context": [
+      "15:02: update_helper.exe was started from the user's Downloads folder.",
+      "15:02 to 15:19: the process connected to 203.0.113.190 every 60 seconds.",
+      "15:19: antivirus removed the file and reported 'No further action required'.",
+      "15:26: rundll32.exe on the same host began connecting to 203.0.113.190 every 60 seconds. It was still active at 15:50."
+    ]
+  },
+  "key": {
+    "decision": "escalate",
+    "reason": "The same regular connections restarted from another process after the file was removed.",
+    "required_evidence": [
+      "Connections to 203.0.113.190 continued after the removal",
+      "A different process, rundll32.exe, is now making them"
+    ],
+    "must_not_claim": [
+      "That the threat was fully removed",
+      "That data was stolen, stated as fact"
+    ],
+    "attack_techniques": [
+      "T1218.011"
+    ]
+  }
+}

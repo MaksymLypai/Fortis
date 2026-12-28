@@ -42,8 +42,8 @@ ATT&CK: technique IDs with names, or None
 Control: the most relevant framework control, with its ID and name"""
 
 
-def load_cases():
-    return [json.loads(p.read_text(encoding="utf-8")) for p in sorted((HERE / "cases").glob("*.json"))]
+def load_cases(folder="cases"):
+    return [json.loads(p.read_text(encoding="utf-8")) for p in sorted((HERE / folder).glob("*.json"))]
 
 
 def build_prompt(case):
@@ -120,7 +120,7 @@ def write_summary(base, meta, rows, cases):
 def rescore(path):
     """Scores saved replies again after a change to the scorer."""
     data = json.loads(path.read_text(encoding="utf-8"))
-    cases = load_cases()
+    cases = load_cases(data.get("set", "cases"))
     by_id = {c["id"]: c for c in cases}
     for row in data["rows"]:
         row.update(score(by_id[row["case"]], row["reply"]))
@@ -147,13 +147,18 @@ def main() -> int:
     group.add_argument("--label")
     group.add_argument("--rescore", type=Path, help="saved .json results to score again")
     p.add_argument("--runs", type=int, default=3)
+    p.add_argument("--set", choices=("cases", "heldout"), default="cases")
     p.add_argument("--url", default="http://127.0.0.1:8757")
     args = p.parse_args()
     if args.rescore:
         rescore(args.rescore)
         return 0
 
-    cases, rows = load_cases(), []
+    cases, rows = load_cases(args.set), []
+    waiting = [c["id"] for c in cases if c["key_status"] != "approved"]
+    if waiting:
+        print(f"Approve these answer keys first: {', '.join(waiting)}", file=sys.stderr)
+        return 2
     base = RESULTS / f"{date.today()}_triage_{args.label}"
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=HERE, capture_output=True, text=True).stdout.strip()
     with httpx.Client(base_url=args.url, timeout=900) as client:
@@ -161,7 +166,7 @@ def main() -> int:
         if status["warning"] or not status["active_model"]:
             print(f"No model available: {status['warning']}", file=sys.stderr)
             return 2
-        meta = {"label": args.label, "commit": commit, "model": Path(status["active_model"]).name,
+        meta = {"label": args.label, "set": args.set, "commit": commit, "model": Path(status["active_model"]).name,
                 "started": datetime.now(timezone.utc).isoformat(timespec="seconds"), "prompt": PROMPT}
         for run in range(1, args.runs + 1):
             for case in cases:

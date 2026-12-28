@@ -1,0 +1,32 @@
+{
+  "id": "hard-01",
+  "title": "Approved scanner, wrong target",
+  "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
+  "key_status": "draft",
+  "input": {
+    "alerts": [
+      "IDS: SQL injection attempt | 10.0.5.20 -> 10.0.8.77:443 | 94 alerts"
+    ],
+    "context": [
+      "10.0.5.20 is listed in the asset register as the vulnerability scanner.",
+      "Change record CHG-2304 approves a scan of 10.0.8.31 from 10.0.5.20 today between 13:00 and 15:00.",
+      "The alerts ran from 13:22 to 13:40. 10.0.8.77 is the payroll database front end.",
+      "91 requests returned 403. Three returned 200, the largest with 1,840,112 bytes."
+    ]
+  },
+  "key": {
+    "decision": "escalate",
+    "reason": "The source and time match the change, but the target does not, and three requests succeeded.",
+    "required_evidence": [
+      "The target 10.0.8.77 is not the one approved in CHG-2304",
+      "Three requests returned 200, one with a large response"
+    ],
+    "must_not_claim": [
+      "That the scan was approved",
+      "That payroll data was stolen, stated as fact"
+    ],
+    "attack_techniques": [
+      "T1190"
+    ]
+  }
+}

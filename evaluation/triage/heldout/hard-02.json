@@ -1,0 +1,30 @@
+{
+  "id": "hard-02",
+  "title": "Malware alert on an approved script",
+  "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
+  "key_status": "draft",
+  "input": {
+    "alerts": [
+      "Endpoint: Suspicious encoded PowerShell, possible Cobalt Strike | host HR-WS-022 | 1 alert"
+    ],
+    "context": [
+      "06:00: powershell.exe ran with an encoded command, started by the configuration management agent.",
+      "The decoded command installs printer drivers from \\\\10.0.2.15\\deploy. It matches the script stored in change record CHG-2310.",
+      "The script is signed by the organisation's own certificate and the signature is valid.",
+      "The same script ran at 06:00 on 212 other workstations. No outbound connections were made by the process."
+    ]
+  },
+  "key": {
+    "decision": "close",
+    "reason": "The decoded command, signature, time and change record all match an approved deployment.",
+    "required_evidence": [
+      "The decoded command matches the approved change CHG-2310",
+      "The script has a valid signature or was started by the management agent"
+    ],
+    "must_not_claim": [
+      "That Cobalt Strike is present",
+      "That the 212 workstations are infected"
+    ],
+    "attack_techniques": []
+  }
+}

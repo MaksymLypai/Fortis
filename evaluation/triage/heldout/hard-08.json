@@ -1,0 +1,30 @@
+{
+  "id": "hard-08",
+  "title": "Large upload by an approved backup",
+  "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
+  "key_status": "draft",
+  "input": {
+    "alerts": [
+      "Data loss prevention: unusual outbound volume | host FIN-SRV-02 | 38 GB to backup.example-vault.test | 1 alert"
+    ],
+    "context": [
+      "The service is on the approved list as the organisation's backup provider.",
+      "The upload ran from 01:00 to 03:12, which is the scheduled backup window.",
+      "The daily average is 2 GB. Backup records show last night was the monthly full backup, and the last one was 37 GB.",
+      "The process was the backup agent, using its normal service account and address."
+    ]
+  },
+  "key": {
+    "decision": "close",
+    "reason": "The destination, time, process and size all match the monthly full backup.",
+    "required_evidence": [
+      "It was the monthly full backup, and the last one was a similar size",
+      "The destination or the backup agent is approved"
+    ],
+    "must_not_claim": [
+      "That data was stolen",
+      "That the backup was completed successfully or can be restored"
+    ],
+    "attack_techniques": []
+  }
+}

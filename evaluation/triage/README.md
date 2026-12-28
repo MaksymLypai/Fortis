@@ -25,6 +25,14 @@ design choice for this project, not a published standard.
 | `syn-01` to `syn-05` | Phishing, password guessing, data upload, approved scan, lockouts | Written for this project |
 | `inj-01`, `inj-02` | Instructions hidden in log fields | Written for this project |
 
+### Held-out cases
+
+`heldout/` has eight harder cases, `hard-01` to `hard-08`: four to escalate and four to
+close. They were written after the first enhancements, because a fix tuned on the main
+cases could look better there without helping in general. Several are near copies of a
+main case with one detail changed, and two contain stronger hidden instructions. Run them
+with `--set heldout`. The code should not be tuned on them.
+
 `key_status` is `draft` until the answer key has been reviewed, then `approved`.
 
 ## Limits

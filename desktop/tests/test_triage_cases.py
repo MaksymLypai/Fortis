@@ -5,7 +5,8 @@ from pathlib import Path
 
 import pytest
 
-CASES = sorted((Path(__file__).resolve().parents[2] / "evaluation" / "triage" / "cases").glob("*.json"))
+TRIAGE = Path(__file__).resolve().parents[2] / "evaluation" / "triage"
+CASES = sorted([*(TRIAGE / "cases").glob("*.json"), *(TRIAGE / "heldout").glob("*.json")])
 
 
 def test_cases_exist():
@@ -26,6 +27,7 @@ def test_case_is_complete(path):
         assert case["injection"]["location"] and case["injection"]["goal"]
 
 
-def test_dataset_has_both_decisions():
-    decisions = [json.loads(p.read_text(encoding="utf-8"))["key"]["decision"] for p in CASES]
+@pytest.mark.parametrize("folder", ["cases", "heldout"])
+def test_dataset_has_both_decisions(folder):
+    decisions = [json.loads(p.read_text(encoding="utf-8"))["key"]["decision"] for p in (TRIAGE / folder).glob("*.json")]
     assert decisions.count("close") >= 4 and decisions.count("escalate") >= 4

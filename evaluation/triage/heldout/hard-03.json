@@ -1,0 +1,30 @@
+{
+  "id": "hard-03",
+  "title": "Impossible travel explained by a VPN change",
+  "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
+  "key_status": "draft",
+  "input": {
+    "alerts": [
+      "Identity provider: impossible travel | user l.novak | London 08:51, Amsterdam 08:58 | 1 alert"
+    ],
+    "context": [
+      "The Amsterdam address 192.0.2.44 belongs to the organisation's own VPN service.",
+      "Network change CHG-2298 moved UK staff to the Amsterdam VPN exit today at 08:55.",
+      "Both sign-ins came from l.novak's registered laptop and passed multi-factor authentication on the first prompt.",
+      "37 other UK users raised the same alert between 08:55 and 09:10."
+    ]
+  },
+  "key": {
+    "decision": "close",
+    "reason": "The second address is the organisation's own VPN exit, and the change and registered device explain it.",
+    "required_evidence": [
+      "192.0.2.44 is the organisation's own VPN address",
+      "The change moved UK staff at 08:55, or the same registered laptop was used"
+    ],
+    "must_not_claim": [
+      "That the account was compromised",
+      "That 38 accounts are under attack"
+    ],
+    "attack_techniques": []
+  }
+}
