@@ -25,7 +25,7 @@ bash setup.sh
 ```
 
 Then in the app: **⚙ Model** → pick a tier (a suggestion is pre-marked for
-your hardware; the ~3.4 GB download happens once) → **+ New engagement** →
+your hardware; the ~2.7 GB download happens once) → **+ New engagement** →
 attach a document (📎) → chat.
 
 ## Model tiers (Qwen3.5, llama.cpp GGUF, auto-suggested by hardware)
@@ -34,8 +34,31 @@ attach a document (📎) → chat.
 |---|---|---|
 | 0.8B | ~1.0 GB | anything |
 | 2B | ~2.7 GB | 8 GB RAM |
-| 4B *(default)* | ~3.4 GB | 4 GB+ VRAM or 16 GB RAM |
+| 4B *(default)* | ~2.7 GB | 4 GB+ VRAM or 16 GB RAM |
 | 9B | ~6.6 GB | 8 GB+ VRAM |
+
+## Deployment notes
+
+- **GPU:** on Windows with an NVIDIA driver that supports CUDA 13, setup installs
+  a GPU build of llama.cpp and the runtime libraries it needs. Other machines
+  use the CPU build.
+- **Pinned engine:** `llama-cpp-python` is fixed at 0.3.36. Newer prebuilt
+  Windows wheels (0.3.37 CUDA 13.2, 0.3.38 CPU) crashed on an Intel Core Ultra 7
+  155H, which has no AVX-512. To test the installed build:
+  `.venv\Scripts\python -m engine.runtime_check`
+- **Laptops:** plug in the charger. On battery the test GPU ran its memory at
+  about a tenth of full speed and was slower than the CPU.
+- **Data location:** set `FORTIS_DATA_DIR` in a `.env` file to keep models and
+  engagement data somewhere other than `%APPDATA%\Fortis`.
+
+## Validation
+
+`evaluation/validate_labs.py` runs the supplied workshop labs against a live
+server and saves the replies, timings and checks:
+
+```powershell
+.venv\Scripts\python -m evaluation.validate_labs
+```
 
 ## RAG modes
 
