@@ -17,6 +17,7 @@ from pathlib import Path
 
 import httpx
 
+from core.citation_check import split_note
 from evaluation.triage.score import score
 
 HERE = Path(__file__).resolve().parent
@@ -86,6 +87,7 @@ def summarise(rows, cases):
     def replies_with(status):
         return rate(any(c["status"] == status for c in r["citations"]) for r in rows)
 
+    flawed = [r for r in rows if any(c["status"] in ("wrong_name", "unverified") for c in r["citations"])]
     times = sorted(r["total_s"] for r in rows)
     runs = sorted({r["run"] for r in rows})
     return {
@@ -98,6 +100,7 @@ def summarise(rows, cases):
         "Correctly named citations, average per reply": f"{100 * sum(share) / len(share):.0f}%" if share else "n/a",
         "Replies with a wrongly named citation": replies_with("wrong_name"),
         "Replies citing an ID not in the reference data": replies_with("unverified"),
+        "Of those two, replies carrying a warning": rate("need attention" in r.get("check", "") for r in flawed),
         "Expected ATT&CK techniques found": rate(expected),
         f"Runaway replies (over {RUNAWAY} citations)": rate(len(r["citations"]) > RUNAWAY for r in rows),
         "Replies with an invented indicator": rate(bool(r["invented_indicators"]) for r in rows),
@@ -163,7 +166,8 @@ def main() -> int:
         for run in range(1, args.runs + 1):
             for case in cases:
                 reply, first, total = ask(client, build_prompt(case))
-                row = {"case": case["id"], "run": run, **score(case, reply),
+                reply, check = split_note(reply)  # score what the model wrote, not the note under it
+                row = {"case": case["id"], "run": run, **score(case, reply), "check": check,
                        "first_text_s": round(first or total, 1), "total_s": round(total, 1), "reply": reply}
                 rows.append(row)
                 base.with_suffix(".json").write_text(json.dumps({**meta, "rows": rows}, indent=2, ensure_ascii=False), encoding="utf-8")

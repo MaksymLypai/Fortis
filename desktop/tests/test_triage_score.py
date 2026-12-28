@@ -1,6 +1,7 @@
 """The scorer decides what counts as better, so its rules are tested too."""
 import pytest
 
+from core.reference import names
 from evaluation.triage import score as s
 from evaluation.triage.run import build_prompt, load_cases
 
@@ -31,7 +32,8 @@ def test_decision(reply, expected):
     ("CWE-89 (SQL Injection)", "correct"),
     ("NIST CSF DE.CM (Continuous Monitoring)", "correct"),
     ("NIST CSF IA.AM-1 (Asset Management)", "unverified"),
-    ("T1566.002 (Spearphishing Link)", "unverified"),
+    ("T1566.002 (Spearphishing Link)", "correct"),
+    ("T1566.047 (Spearphishing Link)", "unverified"),
 ])
 def test_citation_status(reply, status):
     assert [c["status"] for c in s.citations(reply)] == [status]
@@ -69,4 +71,4 @@ def test_one_runaway_reply_does_not_dominate():
 
 
 def test_every_reference_entry_has_a_name():
-    assert all(name and name != ref for ref, name in s.reference().items())
+    assert all(name and name != ref for ref, name in names().items())
