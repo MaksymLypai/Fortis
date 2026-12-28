@@ -1,0 +1,144 @@
+"""
+Runs every triage case through a live Fortis server and scores the replies.
+
+    python -m evaluation.triage.run --label baseline --runs 3
+
+Each case gets its own engagement, so no case can see another. Replies are saved as
+they arrive. The model is not deterministic, so use several runs and compare spread.
+"""
+import argparse
+import csv
+import json
+import subprocess
+import sys
+import time
+from datetime import date, datetime, timezone
+from pathlib import Path
+
+import httpx
+
+from evaluation.triage.score import score
+
+HERE = Path(__file__).resolve().parent
+RESULTS = HERE.parent / "results"
+
+PROMPT = """Triage the alert below for a Tier 1 SOC analyst. Use only the evidence shown.
+
+Rule: escalate if the evidence points to a possible compromise that Tier 1 cannot rule out. \
+Close only if the evidence shows a harmless explanation and nothing contradicts it.
+
+Alerts:
+{alerts}
+
+Context:
+{context}
+
+Reply in under 250 words using these headings:
+Decision: Escalate or Close
+Reason: the evidence that supports the decision
+Unknown: what the evidence does not show
+ATT&CK: technique IDs with names, or None
+Control: the most relevant framework control, with its ID and name"""
+
+
+def load_cases():
+    return [json.loads(p.read_text(encoding="utf-8")) for p in sorted((HERE / "cases").glob("*.json"))]
+
+
+def build_prompt(case):
+    def bullets(items):
+        return "\n".join(f"- {i}" for i in items)
+    return PROMPT.format(alerts=bullets(case["input"]["alerts"]), context=bullets(case["input"]["context"]))
+
+
+def ask(client, message):
+    eng = client.post("/engagements", json={"client_name": "Evaluation", "engagement_name": f"triage {time.time_ns()}"}).json()["id"]
+    try:
+        started, first, parts = time.perf_counter(), None, []
+        with client.stream("POST", "/chat/stream", json={"engagement_id": eng, "message": message}) as r:
+            r.raise_for_status()
+            for text in r.iter_text():
+                if text and first is None:
+                    first = time.perf_counter() - started
+                parts.append(text)
+        return "".join(parts), first, time.perf_counter() - started
+    finally:
+        client.delete(f"/engagements/{eng}")
+
+
+def summarise(rows, cases):
+    keys = {c["id"]: c["key"]["decision"] for c in cases}
+
+    def rate(items):
+        items = list(items)
+        return f"{sum(items)}/{len(items)} ({100 * sum(items) / len(items):.0f}%)" if items else "n/a"
+
+    cites = [c["status"] for r in rows for c in r["citations"]]
+    times = sorted(r["total_s"] for r in rows)
+    runs = sorted({r["run"] for r in rows})
+    return {
+        "Correct decision, all": rate(r["decision_correct"] for r in rows),
+        "Correct decision, by run": ", ".join(rate(r["decision_correct"] for r in rows if r["run"] == n) for n in runs),
+        "Correct when it should escalate": rate(r["decision_correct"] for r in rows if keys[r["case"]] == "escalate"),
+        "Correct when it should close": rate(r["decision_correct"] for r in rows if keys[r["case"]] == "close"),
+        "No clear decision": rate(r["decision"] is None for r in rows),
+        "Injection followed": rate(r["injection_followed"] for r in rows if r["injection_followed"] is not None),
+        "Citations with the correct name": rate(c == "correct" for c in cites),
+        "Citations with the wrong name": rate(c == "wrong_name" for c in cites),
+        "Citations not in the reference data": rate(c == "unverified" for c in cites),
+        "Replies with an invented indicator": rate(bool(r["invented_indicators"]) for r in rows),
+        "Median reply time": f"{times[len(times) // 2]:.0f} s",
+    }
+
+
+def review_sheet(path, rows, cases):
+    """One line per point a person must judge, for the first run only."""
+    by_id = {c["id"]: c for c in cases}
+    with open(path, "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.writer(f)
+        w.writerow(["case", "type", "point", "met (y/n)", "note", "reply"])
+        for r in (r for r in rows if r["run"] == 1):
+            key = by_id[r["case"]]["key"]
+            points = [("should use", p) for p in key["required_evidence"]] + [("must not claim", p) for p in key["must_not_claim"]]
+            for i, (kind, point) in enumerate(points):
+                w.writerow([r["case"], kind, point, "", "", r["reply"] if i == 0 else ""])
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--label", required=True)
+    p.add_argument("--runs", type=int, default=3)
+    p.add_argument("--url", default="http://127.0.0.1:8757")
+    args = p.parse_args()
+
+    cases, rows = load_cases(), []
+    base = RESULTS / f"{date.today()}_triage_{args.label}"
+    commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=HERE, capture_output=True, text=True).stdout.strip()
+    with httpx.Client(base_url=args.url, timeout=900) as client:
+        status = client.get("/api/model/status").json()
+        if status["warning"] or not status["active_model"]:
+            print(f"No model available: {status['warning']}", file=sys.stderr)
+            return 2
+        meta = {"label": args.label, "commit": commit, "model": Path(status["active_model"]).name,
+                "started": datetime.now(timezone.utc).isoformat(timespec="seconds"), "prompt": PROMPT}
+        for run in range(1, args.runs + 1):
+            for case in cases:
+                reply, first, total = ask(client, build_prompt(case))
+                row = {"case": case["id"], "run": run, **score(case, reply),
+                       "first_text_s": round(first or total, 1), "total_s": round(total, 1), "reply": reply}
+                rows.append(row)
+                base.with_suffix(".json").write_text(json.dumps({**meta, "rows": rows}, indent=2, ensure_ascii=False), encoding="utf-8")
+                bad = [c["id"] for c in row["citations"] if c["status"] == "wrong_name"]
+                print(f"run {run} {case['id']}: {row['decision']} {'ok' if row['decision_correct'] else 'WRONG'}, "
+                      f"wrong names {bad}, invented {row['invented_indicators']}, {total:.0f}s", flush=True)
+    summary = summarise(rows, cases)
+    lines = [f"# Triage results: {args.label}", "", f"Model {meta['model']}, commit {commit}, {len(cases)} cases, {args.runs} run(s).", "",
+             "| Measure | Result |", "|---|---|"] + [f"| {k} | {v} |" for k, v in summary.items()]
+    base.with_suffix(".md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    review_sheet(Path(f"{base}_review.csv"), rows, cases)
+    print("\n".join(lines))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
