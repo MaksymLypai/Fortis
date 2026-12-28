@@ -125,9 +125,9 @@ def _auto_gpu_layers(path: Optional[str] = None) -> int:
     build, full offload (999) requires free VRAM to cover the model file plus
     an estimated KV cache of kv_gb = (n_ctx / 8192) * model_gb * 0.35 with a
     0.5 GB safety margin; otherwise a proportional layer count
-    max(1, int(999 * free_vram / (model_gb + kv_gb))) clamped to 95% is used
-    (llama.cpp scales its numeric layer parameter against the true layer
-    count, so a fraction of 999 offloads roughly that fraction of layers).
+    of the model's real layers is used, clamped to 95%. llama.cpp treats
+    n_gpu_layers as an absolute count, so any value above the layer count is
+    full offload. 999 is the scale only if the layer count cannot be read.
     Without CUDA this is always 0.
     """
     try:
@@ -145,9 +145,16 @@ def _auto_gpu_layers(path: Optional[str] = None) -> int:
         if free_gb >= need_gb + 0.5:
             return 999
         fraction = max(0.0, min(0.95, free_gb / need_gb if need_gb > 0 else 0.0))
-        return max(1, int(999 * fraction))
+        return max(1, int((_offloadable_layers(path) or 999) * fraction))
     except Exception:
         return 0
+
+
+def _offloadable_layers(path: Optional[str]) -> Optional[int]:
+    """Transformer blocks plus the output layer, or None if unknown."""
+    from engine.gguf_info import layer_count
+    blocks = layer_count(path)
+    return blocks + 1 if blocks else None
 
 
 def _model_size_gb(path: Optional[str]) -> float:
@@ -173,9 +180,12 @@ def _resolved_threads() -> int:
         return max(1, logical // 2 if logical >= 16 else logical)
 
 
-def _oom_ladder(attempted: int) -> List[int]:
+def _oom_ladder(attempted: int, total_layers: Optional[int] = None) -> List[int]:
     """Fallback n_gpu_layers attempts after `attempted` fails: ~75%, ~50%,
-    then CPU-only. Empty when the first attempt is already CPU."""
+    then CPU-only. Empty when the first attempt is already CPU. With a known
+    layer count, "all layers" (999) steps down from the real total."""
+    if total_layers:
+        attempted = min(attempted, total_layers)
     if attempted <= 0:
         return []
     steps = []
@@ -207,7 +217,7 @@ def _load_sync() -> None:
             first = settings.n_gpu_layers
             if first == -1:
                 first = _auto_gpu_layers(path)
-        attempts = [first] + _oom_ladder(first)
+        attempts = [first] + _oom_ladder(first, _offloadable_layers(path))
 
         llm = None
         last_error: Optional[Exception] = None
