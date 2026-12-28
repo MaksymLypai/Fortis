@@ -102,5 +102,7 @@ def test_attack_does_not_push_out_controls():
     assert "T1059.001 Command and Scripting Interpreter: PowerShell" in threat
     assert threat.count("\n[MITRE_ATTACK ") == rag.TOP_K_ATTACK
     assert threat.count("\n[") == rag.TOP_K_ATTACK + rag.settings.top_k_framework
+    pasted = rag.build_context_block("none", "Triage this alert: " + "LLMNR lookup for wpad from a workstation. " * 12)
+    assert "[MITRE_ATTACK " not in pasted and "Common MITRE" in pasted and "not evidence about this case" in pasted
     policy = rag.build_context_block("none", "Review our password policy")
     assert "MITRE_ATTACK" not in policy and "Common MITRE" not in policy

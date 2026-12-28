@@ -51,6 +51,7 @@ ROLE_PRESETS: Dict[str, str] = {
 
 ATTACK = "MITRE_ATTACK"
 TOP_K_ATTACK = 3
+SEARCH_WORDS = 60  # longer messages are pasted evidence, not a question to search with
 _THREAT_QUESTION = re.compile(
     r"att&ck|\bmitre\b|\bTA?\d{4}\b|\bTTPs?\b|\b(?:technique|alert|triage|incident|malware|phishing|intrusion)s?\b", re.I)
 
@@ -59,10 +60,13 @@ def build_context_block(engagement_id: str, query: str) -> str:
     # ATT&CK has its own slots. It holds two thirds of all entries, so in a shared
     # search it pushed the controls out of the results.
     threat = bool(_THREAT_QUESTION.search(query))
+    # Searching with a whole alert found 1 of 13 expected techniques, and the model
+    # took an unrelated result as proof of an attack. Pasted alerts get the list only.
+    search_attack = threat and len(query.split()) <= SEARCH_WORDS
     if settings.rag_level == "basic":
         user_hits = vectorstore.query_user_documents(engagement_id, query, settings.top_k_user_doc)
         framework_hits = vectorstore.query_frameworks(query, settings.top_k_framework, exclude=ATTACK)
-        if threat:
+        if search_attack:
             framework_hits += vectorstore.query_frameworks(query, TOP_K_ATTACK, framework=ATTACK)
     else:
         from .rerank import rerank
@@ -75,7 +79,7 @@ def build_context_block(engagement_id: str, query: str) -> str:
         )
         user_hits = rerank(query, user_hits, settings.top_k_user_doc)
         framework_hits = rerank(query, framework_hits, settings.top_k_framework)
-        if threat:
+        if search_attack:
             framework_hits += rerank(query, vectorstore.query_frameworks_hybrid(
                 query, TOP_K_ATTACK, settings.rerank_candidate_multiplier, framework=ATTACK), TOP_K_ATTACK)
 
@@ -91,7 +95,9 @@ def build_context_block(engagement_id: str, query: str) -> str:
         parts.append("=== No uploaded documents matched this query ===")
 
     if framework_hits:
-        parts.append("\n=== Relevant framework controls ===")
+        parts.append("\n=== Relevant framework controls ===\n"
+                     "Reference material only. It describes what can happen in general. "
+                     "It is not evidence about this case.")
         for h in framework_hits:
             meta = h["metadata"]
             tag = f"{meta.get('framework')} {meta.get('control_id')}"
