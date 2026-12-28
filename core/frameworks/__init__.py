@@ -1,32 +1,19 @@
-import json
-import os
-
+from ..reference import FILES, load, official_name
 from ..vectorstore import seed_framework_chunks
-
-_DIR = os.path.dirname(__file__)
-
-_FILES = {
-    "NIST_CSF": "nist_csf.json",
-    "OWASP_TOP10": "owasp_top10.json",
-    "CIS_CONTROLS": "cis_controls.json",
-    "MITRE_ATTACK": "mitre_attack.json",
-    "CIS_BENCHMARKS": "cis_benchmarks.json",
-    "ISO_27001": "iso_27001.json",
-    "PCI_DSS": "pci_dss.json",
-    "SOC_2": "soc2_tsc.json",
-    "GDPR": "gdpr.json",
-    "HIPAA": "hipaa_security_rule.json",
-    "NIST_800-53": "nist_800_53.json",
-    "CWE_TOP25": "cwe_top25.json",
-}
 
 
 def seed_all_frameworks() -> None:
-    for framework, filename in _FILES.items():
-        path = os.path.join(_DIR, filename)
-        with open(path) as f:
-            entries = json.load(f)
+    for framework in FILES:
+        entries = []
+        for entry in load(framework):
+            # The name goes in the searchable text. Without it the model saw only an
+            # ID and a description, and had to guess what the control was called.
+            name = official_name(entry)
+            text = entry["text"]
+            if name and name.lower() not in text[: len(name) + 20].lower():
+                text = f"{name}. {text}"
+            entries.append({**entry, "text": text})
         seed_framework_chunks(framework, entries)
 
 
-FRAMEWORK_NAMES = list(_FILES.keys())
+FRAMEWORK_NAMES = list(FILES)

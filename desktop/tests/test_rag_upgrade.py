@@ -115,7 +115,7 @@ def test_standard_level_calls_hybrid_and_rerank(monkeypatch):
         captured["user"] = (engagement_id, query, top_k, candidate_multiplier)
         return list(user_hits)
 
-    def fake_framework_hybrid(query, top_k, candidate_multiplier=4, framework=None):
+    def fake_framework_hybrid(query, top_k, candidate_multiplier=4, framework=None, exclude=None):
         captured["framework"] = (query, top_k, candidate_multiplier)
         return list(framework_hits)
 

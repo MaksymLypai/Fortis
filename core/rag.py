@@ -1,7 +1,9 @@
+import re
 from typing import List, Dict
 
 from .config import settings
 from . import vectorstore
+from .reference import common_techniques
 
 SYSTEM_PERSONA = """You are Fortis, a senior cybersecurity consultant AI. You help clients \
 with security work: reviewing documents, configurations, code, and logs; explaining \
@@ -47,10 +49,21 @@ ROLE_PRESETS: Dict[str, str] = {
 }
 
 
+ATTACK = "MITRE_ATTACK"
+TOP_K_ATTACK = 3
+_THREAT_QUESTION = re.compile(
+    r"att&ck|\bmitre\b|\bTA?\d{4}\b|\bTTPs?\b|\b(?:technique|alert|triage|incident|malware|phishing|intrusion)s?\b", re.I)
+
+
 def build_context_block(engagement_id: str, query: str) -> str:
+    # ATT&CK has its own slots. It holds two thirds of all entries, so in a shared
+    # search it pushed the controls out of the results.
+    threat = bool(_THREAT_QUESTION.search(query))
     if settings.rag_level == "basic":
         user_hits = vectorstore.query_user_documents(engagement_id, query, settings.top_k_user_doc)
-        framework_hits = vectorstore.query_frameworks(query, settings.top_k_framework)
+        framework_hits = vectorstore.query_frameworks(query, settings.top_k_framework, exclude=ATTACK)
+        if threat:
+            framework_hits += vectorstore.query_frameworks(query, TOP_K_ATTACK, framework=ATTACK)
     else:
         from .rerank import rerank
 
@@ -58,10 +71,13 @@ def build_context_block(engagement_id: str, query: str) -> str:
             engagement_id, query, settings.top_k_user_doc, settings.rerank_candidate_multiplier
         )
         framework_hits = vectorstore.query_frameworks_hybrid(
-            query, settings.top_k_framework, settings.rerank_candidate_multiplier
+            query, settings.top_k_framework, settings.rerank_candidate_multiplier, exclude=ATTACK
         )
         user_hits = rerank(query, user_hits, settings.top_k_user_doc)
         framework_hits = rerank(query, framework_hits, settings.top_k_framework)
+        if threat:
+            framework_hits += rerank(query, vectorstore.query_frameworks_hybrid(
+                query, TOP_K_ATTACK, settings.rerank_candidate_multiplier, framework=ATTACK), TOP_K_ATTACK)
 
     parts = []
     if user_hits:
@@ -82,6 +98,10 @@ def build_context_block(engagement_id: str, query: str) -> str:
             version = meta.get("version")
             suffix = f" ({version})" if version else ""
             parts.append(f"[{tag}{suffix}] {h['text']}")
+
+    if threat:
+        parts.append("\n=== Common MITRE ATT&CK techniques: ID and official name ===\n"
+                     "Use one only if the evidence shows it.\n" + common_techniques())
 
     return "\n\n".join(parts)
 

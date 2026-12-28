@@ -47,8 +47,8 @@ def query_user_documents(engagement_id: str, query: str, top_k: int) -> List[Dic
     return _flatten(result)
 
 
-def query_frameworks(query: str, top_k: int, framework: Optional[str] = None) -> List[Dict]:
-    where = {"framework": framework} if framework else None
+def query_frameworks(query: str, top_k: int, framework: Optional[str] = None, exclude: Optional[str] = None) -> List[Dict]:
+    where = {"framework": framework} if framework else {"framework": {"$ne": exclude}} if exclude else None
     result = _frameworks.query(
         query_embeddings=[embed_query(query)],
         n_results=top_k,
@@ -61,14 +61,19 @@ def seed_framework_chunks(framework: str, chunks: List[Dict[str, str]], force: b
     """chunks: list of dicts with at least {"id": control_id, "text": control_text}.
     Optional keys (title, version, source_url, function, category) are carried
     through into Chroma metadata for citation/transparency in reports.
+    Built-in entries are replaced when the shipped text has changed, so an existing
+    install picks up new data. An official document loaded by the user is kept.
     If force=True, replaces any existing entries for this framework (used when
     loading verbatim official text over the built-in paraphrased seed)."""
     if not chunks:
         return
     existing = _frameworks.get(where={"framework": framework})
     if existing["ids"]:
-        if not force:
-            return  # already seeded, leave as-is
+        stored = dict(zip(existing["ids"], existing["documents"]))
+        unchanged = stored == {f"{framework}::{c['id']}": c["text"] for c in chunks}
+        user_supplied = any((m or {}).get("source_type") != "built_in" for m in existing["metadatas"])
+        if not force and (unchanged or user_supplied):
+            return
         _frameworks.delete(ids=existing["ids"])
 
     ids = [f"{framework}::{c['id']}" for c in chunks]
@@ -179,14 +184,16 @@ def query_user_documents_hybrid(
 
 
 def query_frameworks_hybrid(
-    query: str, top_k: int, candidate_multiplier: int = 4, framework: Optional[str] = None
+    query: str, top_k: int, candidate_multiplier: int = 4, framework: Optional[str] = None,
+    exclude: Optional[str] = None,
 ) -> List[Dict]:
     """Hybrid retrieval against the framework collection; optional framework
     filter applies to both the dense where clause and the BM25 predicate."""
-    dense = query_frameworks(query, top_k * candidate_multiplier, framework=framework)
+    dense = query_frameworks(query, top_k * candidate_multiplier, framework=framework, exclude=exclude)
 
     def _pred(meta) -> bool:
-        return framework is None or (meta or {}).get("framework") == framework
+        name = (meta or {}).get("framework")
+        return name != exclude and (framework is None or name == framework)
 
     def _getter():
         return _frameworks.get()
