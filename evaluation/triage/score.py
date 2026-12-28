@@ -8,18 +8,9 @@ Scores one triage reply using only checks a program can make reliably:
 
 Use of evidence and overstated claims need a person; see review_sheet() in run.py.
 """
-import re
-
 from core.citation_check import citations
 from core.evidence_check import invented_indicators, unsupported_numbers
-
-_DECISION = re.compile(r"decision\W{0,8}(escalat\w*|clos\w*)", re.I)
-
-
-def decision(reply: str):
-    """'escalate', 'close', or None when no clear decision is stated."""
-    found = {m.lower()[0] for m in _DECISION.findall(reply)}
-    return {"e": "escalate", "c": "close"}[found.pop()] if len(found) == 1 else None
+from core.reply_check import suggested_decision as decision
 
 
 def score(case: dict, reply: str) -> dict:

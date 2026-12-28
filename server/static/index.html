@@ -83,6 +83,14 @@ button:focus-visible, .eng-item:focus-visible, #input:focus-visible, select:focu
 .msg .who { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
 .msg.user .bubble { background: rgba(91,143,196,.06); border: none; border-left: 2px solid var(--accent2); color: #b8c2cc; }
 .msg.assistant .bubble { background: var(--bg2); border: 1px solid var(--border); }
+.approval { margin-top: 8px; padding: 10px 14px; border: 1px solid var(--border); border-left: 3px solid var(--warn); border-radius: 6px; font-size: 14px; }
+.approval.done { border-left-color: var(--ok); }
+.approval .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: flex-end; }
+.approval label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--muted); }
+.approval label.reason { flex: 1; min-width: 200px; }
+.approval input { background: var(--bg3); border: 1px solid var(--border); border-radius: 5px; color: var(--text); padding: 7px 9px; font: inherit; }
+.approval textarea { width: 100%; height: 240px; margin-top: 8px; background: var(--bg3); border: 1px solid var(--border); border-radius: 5px; color: var(--text); padding: 9px; font: 12px/1.5 monospace; }
+.approval .err { color: var(--err); margin-top: 6px; }
 .bubble { border-radius: 8px; padding: 12px 16px; line-height: 1.6; font-size: 15px; word-wrap: break-word; word-break: break-word; }
 .bubble pre { background: #0b0f14; border: 1px solid var(--border); border-radius: 6px; padding: 10px; overflow-x: auto; margin: 8px 0; font-size: 13px; font-family: var(--font-mono); }
 .mermaid-block { background: var(--bg3); border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin: 10px 0; overflow-x: auto; }
@@ -534,13 +542,92 @@ async function restoreChatHistory() {
     const turns = h.turns || [];
     restoreEmptyState();
     history = turns.map((t) => ({ role: t.role, content: t.content }));
-    for (const t of turns) addMsg(t.role, t.content);
+    for (const t of turns) addMsg(t.role, t.content).parentElement.dataset.id = t.id;
+    refreshApprovals();
     if (turns.length) {
       const c = $('chat');
       c.scrollTop = c.scrollHeight;
       status(`Restored ${turns.length} message${turns.length === 1 ? '' : 's'} for this engagement.`);
     }
   } catch { /* history is best-effort; fresh chat is fine */ }
+}
+
+/* ---------- analyst approval of triage replies ---------- */
+// Fortis only suggests. A named analyst decides, and the Tier 2 handover does
+// not exist until an escalation is approved (enforced by the server).
+async function refreshApprovals(newest) {
+  if (!activeId) return;
+  let items;
+  try { items = (await api('/triage/' + encodeURIComponent(activeId))).items; } catch { return; }
+  const last = items[items.length - 1];
+  // the reply that has just streamed in does not know its id yet
+  if (newest && last && !document.querySelector(`.msg[data-id="${last.message_id}"]`)
+      && /decision\W{0,8}(escalat|clos)/i.test(newest.textContent)) newest.dataset.id = last.message_id;
+  for (const item of items) {
+    const msg = document.querySelector(`.msg[data-id="${item.message_id}"]`);
+    if (msg) drawApproval(msg, item, false);
+  }
+}
+
+function drawApproval(msg, item, changing) {
+  msg.querySelector('.approval')?.remove();
+  const box = document.createElement('div');
+  box.className = 'approval';
+  const add = (parent, tag, text, cls) => {
+    const el = document.createElement(tag);
+    if (text) el.textContent = text;   // names and reasons are typed in, never HTML
+    if (cls) el.className = cls;
+    parent.appendChild(el);
+    return el;
+  };
+  const word = { escalate: 'Escalate', close: 'Close' };
+  const done = item.decision;
+  if (done && !changing) {
+    box.classList.add('done');
+    add(box, 'strong', `${done.decision === 'escalate' ? 'Escalated' : 'Closed'} by ${done.analyst}`);
+    add(box, 'div', `Fortis suggested: ${word[item.suggested]}.` + (done.reason ? ` Reason: ${done.reason}` : ''));
+    const row = add(box, 'div', '', 'row');
+    if (done.decision === 'escalate') {
+      add(row, 'button', 'Show Tier 2 handover', 'primary').onclick = async (ev) => {
+        const r = await fetch(`/triage/${encodeURIComponent(activeId)}/${item.message_id}/handover`);
+        ev.target.remove();
+        const area = add(box, 'textarea');
+        area.readOnly = true;
+        area.setAttribute('aria-label', 'Tier 2 handover');
+        area.value = await r.text();
+        area.select();
+      };
+    }
+    add(row, 'button', 'Change decision').onclick = () => drawApproval(msg, item, true);
+  } else {
+    add(box, 'strong', `Fortis suggests: ${word[item.suggested]}. An analyst must decide.`);
+    if (item.warning) add(box, 'div', 'The automatic checks found problems in this reply. Say how you dealt with them.');
+    const row = add(box, 'div', '', 'row');
+    const field = (label, cls) => {
+      const wrap = add(row, 'label', label, cls);
+      return add(wrap, 'input');
+    };
+    const analyst = field('Analyst name');
+    try { analyst.value = localStorage.getItem('fortis-analyst') || ''; } catch {}
+    const needed = item.warning || done;
+    const reason = field(needed ? 'Reason (required)' : 'Reason (required if you disagree)', 'reason');
+    const err = add(box, 'div', '', 'err');
+    err.setAttribute('role', 'alert');
+    for (const choice of ['escalate', 'close']) {
+      add(row, 'button', word[choice]).onclick = async () => {
+        const r = await fetch('/triage/' + encodeURIComponent(activeId), {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message_id: item.message_id, decision: choice, analyst: analyst.value, reason: reason.value }),
+        });
+        const body = await r.json();
+        if (!r.ok) { err.textContent = body.detail; return; }
+        try { localStorage.setItem('fortis-analyst', body.analyst); } catch {}
+        drawApproval(msg, { ...item, decision: body }, false);
+      };
+    }
+    if (done) add(row, 'button', 'Cancel').onclick = () => drawApproval(msg, item, false);
+  }
+  msg.appendChild(box);
 }
 
 async function refreshFiles() {
@@ -643,6 +730,7 @@ async function send() {
     if (nearBottom) chat.scrollTop = chat.scrollHeight;
     history.push({ role: 'user', content: text });
     history.push({ role: 'assistant', content: acc });
+    await refreshApprovals(bubble.parentElement);
     if (history.length > 16) history = history.slice(-16);
     // report download links must leave the app shell (pywebview) instead of
     // navigating the window; open them in the system browser

@@ -1,7 +1,11 @@
 """Adds the results of the automatic checks under a chat reply."""
+import re
+from typing import Optional
+
 from . import citation_check, evidence_check
 
 SEPARATOR = "\n\n---\n**Automatic checks**\n"
+_DECISION = re.compile(r"decision\W{0,8}(escalat\w*|clos\w*)", re.I)
 
 
 def note(reply: str, messages: list) -> str:
@@ -17,3 +21,9 @@ def split_note(text: str) -> tuple:
     """(what the model wrote, the note added under it)"""
     body, _, added = text.partition(SEPARATOR)
     return body, added
+
+
+def suggested_decision(reply: str) -> Optional[str]:
+    """'escalate', 'close', or None when no clear decision is stated."""
+    found = {m.lower()[0] for m in _DECISION.findall(reply)}
+    return {"e": "escalate", "c": "close"}[found.pop()] if len(found) == 1 else None

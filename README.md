@@ -91,6 +91,17 @@ steps in `core/frameworks/build_attack.py`. ATT&CK is used under MITRE's licence
 (c) 2026 The MITRE Corporation. This work is reproduced and distributed with the
 permission of The MITRE Corporation.
 
+## Analyst approval
+
+When a chat reply contains a triage decision, Fortis asks an analyst to confirm it.
+A name is always needed. A reason is needed when the analyst disagrees, changes an
+earlier decision, or the automatic checks found a problem. The Tier 2 handover is
+only available once an escalation is approved.
+
+Decisions are added to a log and never edited. Deleting an engagement removes the
+alert, reply and reasons from the log but keeps who decided what and when. Fortis has
+no user accounts, so the name is typed in and is not proof of identity.
+
 ## Architecture
 
 ```

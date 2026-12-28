@@ -54,6 +54,22 @@ CREATE TABLE IF NOT EXISTS chat_messages (
 
 CREATE INDEX IF NOT EXISTS idx_chat_messages_engagement
     ON chat_messages(engagement_id, id);
+
+-- No foreign key: the decision log outlives a deleted engagement (see
+-- delete_engagement, which removes the client text but keeps who decided what).
+CREATE TABLE IF NOT EXISTS triage_decisions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    engagement_id TEXT NOT NULL,
+    message_id INTEGER NOT NULL,
+    suggested TEXT NOT NULL,
+    decision TEXT NOT NULL,
+    analyst TEXT NOT NULL,
+    reason TEXT NOT NULL,
+    warning INTEGER NOT NULL,
+    alert TEXT NOT NULL,
+    reply TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
 """
 
 
@@ -200,6 +216,8 @@ def delete_engagement(engagement_id: str) -> None:
     with _conn() as conn:
         conn.execute("DELETE FROM active_engagement WHERE engagement_id = ?", (clean(engagement_id),))
         conn.execute("DELETE FROM chat_messages WHERE engagement_id = ?", (clean(engagement_id),))
+        conn.execute("UPDATE triage_decisions SET alert = '', reply = '', reason = '' WHERE engagement_id = ?",
+                     (clean(engagement_id),))
         conn.execute("DELETE FROM engagements WHERE id = ?", (clean(engagement_id),))
 
 
@@ -261,7 +279,7 @@ def get_chat_history(engagement_id: str, limit: int = CHAT_HISTORY_CAP) -> List[
         raise KeyError(f"Engagement '{engagement_id}' not found.")
     with _conn() as conn:
         rows = conn.execute(
-            "SELECT role, content, created_at FROM ("
+            "SELECT id, role, content, created_at FROM ("
             "  SELECT id, role, content, created_at FROM chat_messages"
             "  WHERE engagement_id = ? ORDER BY id DESC LIMIT ?"
             ") ORDER BY id ASC",
@@ -278,3 +296,27 @@ def clear_chat_history(engagement_id: str) -> int:
             "DELETE FROM chat_messages WHERE engagement_id = ?", (clean(engagement_id),)
         )
         return cur.rowcount
+
+
+# ---- Analyst decisions on triage replies ----------------------------------
+
+def add_triage_decision(engagement_id: str, message_id: int, suggested: str, decision: str, analyst: str,
+                        reason: str, warning: bool, alert: str, reply: str) -> Dict:
+    """Adds a record. There is deliberately no function to edit or delete one."""
+    record = {"engagement_id": clean(engagement_id), "message_id": message_id, "suggested": suggested,
+              "decision": decision, "analyst": analyst, "reason": reason, "warning": int(warning),
+              "alert": alert, "reply": reply, "created_at": _now()}
+    with _conn() as conn:
+        cur = conn.execute(
+            f"INSERT INTO triage_decisions ({', '.join(record)}) VALUES ({', '.join('?' * len(record))})",
+            tuple(record.values()),
+        )
+        return {"id": cur.lastrowid, **record}
+
+
+def get_triage_decisions(engagement_id: str) -> List[Dict]:
+    """Oldest first."""
+    with _conn() as conn:
+        rows = conn.execute("SELECT * FROM triage_decisions WHERE engagement_id = ? ORDER BY id",
+                            (clean(engagement_id),)).fetchall()
+        return [dict(r) for r in rows]
