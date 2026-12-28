@@ -9,8 +9,6 @@ import re
 
 from .reference import names, retired_attack
 
-HEADING = "**Citation check**"
-_SEPARATOR = f"\n\n---\n{HEADING}\n"
 MAX_LISTED = 8
 
 _ID = re.compile(
@@ -108,14 +106,8 @@ def note(reply: str) -> str:
         return ""
     problems = [_explain(c) for c in found if c["status"] in ("wrong_name", "unverified")]
     if not problems:
-        return f"{_SEPARATOR}All {len(found)} framework IDs match Fortis's reference data. This does not show that they fit the evidence."
+        return f"All {len(found)} framework IDs match Fortis's reference data. This does not show that they fit the evidence."
     lines = [f"- {p}" for p in problems[:MAX_LISTED]]
     if len(problems) > MAX_LISTED:
         lines.append(f"- {len(problems) - MAX_LISTED} more IDs could not be confirmed. Do not rely on this list.")
-    return _SEPARATOR + f"{len(problems)} of {len(found)} citations need attention before use:\n" + "\n".join(lines)
-
-
-def split_note(text: str) -> tuple:
-    """(what the model wrote, the note added under it)"""
-    body, _, added = text.partition(_SEPARATOR)
-    return body, added
+    return f"{len(problems)} of {len(found)} citations need attention before use:\n" + "\n".join(lines)

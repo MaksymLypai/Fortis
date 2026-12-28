@@ -17,7 +17,7 @@ from pathlib import Path
 
 import httpx
 
-from core.citation_check import split_note
+from core.reply_check import split_note
 from evaluation.triage.score import score
 
 HERE = Path(__file__).resolve().parent

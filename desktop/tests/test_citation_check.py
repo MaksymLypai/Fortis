@@ -2,7 +2,9 @@
 import pytest
 
 from core import citation_check as cc
+from core import reply_check
 from core.reference import load, names, retired_attack
+from core.reply_check import split_note
 
 
 @pytest.mark.parametrize("reply, expected", [
@@ -40,7 +42,7 @@ def test_long_invented_list_is_cut_short():
 
 def test_reply_and_note_can_be_separated():
     reply = "T1078 (Exploitation)"
-    body, added = cc.split_note(reply + cc.note(reply))
+    body, added = split_note(reply + reply_check.note(reply, []))
     assert body == reply and "need attention" in added
 
 

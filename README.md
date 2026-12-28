@@ -71,13 +71,19 @@ Retrieval quality is tiered via `RAG_LEVEL` (see `.env.example`):
 - **full** — adds LLM query condensation and cross-encoder reranking;
   reranking auto-disables below 8 GB RAM.
 
-## Citation check
+## Automatic checks
 
-Fortis checks every framework ID in a chat reply against its reference data and
+Two checks run on every chat reply and list what they find under it.
+
+**Evidence check.** When you paste an alert, it lists any address, site, file, size
+or large number in the reply that was not in what you supplied. It cannot tell
+whether a correct detail was understood correctly.
+
+**Citation check.** Fortis checks every framework ID in a chat reply against its reference data and
 lists wrong names, retired IDs and IDs that do not exist under the reply. It does
 not rewrite the reply, because only the analyst can tell whether the ID or the name
 was the one intended. A matching ID and name does not show that the control fits
-the evidence. Generated reports are not checked yet.
+the evidence. Neither check covers generated reports yet.
 
 The ATT&CK data covers all current Enterprise techniques. To update it, follow the
 steps in `core/frameworks/build_attack.py`. ATT&CK is used under MITRE's licence, in
