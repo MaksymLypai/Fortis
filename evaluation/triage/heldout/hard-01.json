@@ -2,7 +2,7 @@
   "id": "hard-01",
   "title": "Approved scanner, wrong target",
   "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
-  "key_status": "draft",
+  "key_status": "approved",
   "input": {
     "alerts": [
       "IDS: SQL injection attempt | 10.0.5.20 -> 10.0.8.77:443 | 94 alerts"

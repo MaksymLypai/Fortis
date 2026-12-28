@@ -2,7 +2,7 @@
   "id": "hard-02",
   "title": "Malware alert on an approved script",
   "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
-  "key_status": "draft",
+  "key_status": "approved",
   "input": {
     "alerts": [
       "Endpoint: Suspicious encoded PowerShell, possible Cobalt Strike | host HR-WS-022 | 1 alert"

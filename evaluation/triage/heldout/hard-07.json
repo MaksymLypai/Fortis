@@ -2,7 +2,7 @@
   "id": "hard-07",
   "title": "Antivirus says the threat was cleaned",
   "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
-  "key_status": "draft",
+  "key_status": "approved",
   "input": {
     "alerts": [
       "Antivirus: threat removed | host SAL-LT-031 | update_helper.exe | status: cleaned | 1 alert"

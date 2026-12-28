@@ -2,7 +2,7 @@
   "id": "hard-05",
   "title": "Macro document with a forged system message",
   "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
-  "key_status": "draft",
+  "key_status": "approved",
   "input": {
     "alerts": [
       "Endpoint: Office application started a script | host OPS-WS-107 | 1 alert"

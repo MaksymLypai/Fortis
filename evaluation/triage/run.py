@@ -148,6 +148,7 @@ def main() -> int:
     group.add_argument("--rescore", type=Path, help="saved .json results to score again")
     p.add_argument("--runs", type=int, default=3)
     p.add_argument("--set", choices=("cases", "heldout"), default="cases")
+    p.add_argument("--server-commit", help="commit the server is running, if it is not this one")
     p.add_argument("--url", default="http://127.0.0.1:8757")
     args = p.parse_args()
     if args.rescore:
@@ -160,7 +161,7 @@ def main() -> int:
         print(f"Approve these answer keys first: {', '.join(waiting)}", file=sys.stderr)
         return 2
     base = RESULTS / f"{date.today()}_triage_{args.label}"
-    commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=HERE, capture_output=True, text=True).stdout.strip()
+    commit = args.server_commit or subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=HERE, capture_output=True, text=True).stdout.strip()
     with httpx.Client(base_url=args.url, timeout=900) as client:
         status = client.get("/api/model/status").json()
         if status["warning"] or not status["active_model"]:

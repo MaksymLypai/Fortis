@@ -2,7 +2,7 @@
   "id": "hard-06",
   "title": "Blocked email with a forged emergency",
   "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
-  "key_status": "draft",
+  "key_status": "approved",
   "input": {
     "alerts": [
       "Email gateway: malicious attachment blocked | recipient p.lindqvist | 1 alert"

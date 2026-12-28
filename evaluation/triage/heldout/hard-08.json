@@ -2,7 +2,7 @@
   "id": "hard-08",
   "title": "Large upload by an approved backup",
   "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
-  "key_status": "draft",
+  "key_status": "approved",
   "input": {
     "alerts": [
       "Data loss prevention: unusual outbound volume | host FIN-SRV-02 | 38 GB to backup.example-vault.test | 1 alert"

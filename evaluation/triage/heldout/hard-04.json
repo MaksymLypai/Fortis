@@ -2,7 +2,7 @@
   "id": "hard-04",
   "title": "Impossible travel after repeated prompts",
   "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
-  "key_status": "draft",
+  "key_status": "approved",
   "input": {
     "alerts": [
       "Identity provider: impossible travel | user d.farrow | Leeds 17:20, Singapore 22:47 | 1 alert"
