@@ -175,14 +175,22 @@ def list_local_models() -> list:
         return []
 
 
+def find_local_model(tier_id: str) -> Optional[dict]:
+    """The downloaded model file for a tier, or None."""
+    patterns = TIERS[tier_id]["match"]
+    for model in list_local_models():
+        if any(p in model["name"].lower() for p in patterns):
+            return model
+    return None
+
+
 def tier_status() -> dict:
     """tier_id -> {label, size_gb, downloaded, active, roles, min_vram_gb, n_ctx} for the UI picker."""
-    local = {m["name"].lower() for m in list_local_models()}
     active = current_selection()
     sel = active and os.path.basename(active).lower()
     out = {}
     for tier_id, info in TIERS.items():
-        downloaded = any(all(m in name for m in info["match"]) for name in local)
+        downloaded = find_local_model(tier_id) is not None
         active_match = False
         if sel and downloaded:
             active_match = any(m in sel for m in info["match"])
@@ -216,6 +224,28 @@ def _pick_gguf_file(repo_id: str, quant: str = "q4_k_m") -> str:
     return candidates[0]
 
 
+def _progress_bar_class(report: Callable[[float], None]):
+    """huggingface_hub reports progress only through a tqdm class, so this one
+    passes each update on to the UI."""
+    from tqdm.auto import tqdm
+
+    class ReportingBar(tqdm):
+        def __init__(self, *args, **kwargs):
+            kwargs.pop("name", None)  # huggingface_hub's own extra argument
+            super().__init__(*args, **kwargs)
+            # tqdm stops counting when there is no terminal, which is always
+            # the case in the desktop window, so keep a separate count.
+            self._received = self.n
+
+        def update(self, n=1):
+            self._received += n or 0
+            if self.total:
+                report(min(1.0, self._received / self.total))
+            return super().update(n)
+
+    return ReportingBar
+
+
 def download_progress() -> dict:
     return dict(_DOWNLOADING)
 
@@ -233,11 +263,7 @@ def download_tier(tier_id: str, progress_cb: Optional[Callable[[float], None]] =
 
         filename = _pick_gguf_file(repo, TIERS[tier_id]["quant"])
 
-        def hook(progress) -> None:
-            try:
-                frac = progress.fraction_completed if hasattr(progress, "fraction_completed") else 0.0
-            except Exception:
-                frac = 0.0
+        def report(frac: float) -> None:
             _DOWNLOADING["progress"] = frac
             if progress_cb:
                 progress_cb(frac)
@@ -246,8 +272,7 @@ def download_tier(tier_id: str, progress_cb: Optional[Callable[[float], None]] =
             repo_id=repo,
             filename=filename,
             local_dir=settings.models_dir,
-            resume_download=True,
-            tqdm_class=None,
+            tqdm_class=_progress_bar_class(report),
         )
         set_selection(path)
         _DOWNLOADING.update(progress=1.0, done=True)
