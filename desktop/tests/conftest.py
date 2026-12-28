@@ -25,6 +25,13 @@ import tempfile
 
 _tmp = tempfile.mkdtemp(prefix="fortis-test-")
 
+# Keep models and the active-model file out of the user's real data folder, and
+# fix the backend so results do not depend on whether a model is installed.
+# Tests replace the chat calls, so "llama" never loads a real model here.
+os.environ["FORTIS_DATA_DIR"] = _tmp
+os.environ["FORTIS_MODELS_DIR"] = os.path.join(_tmp, "models")
+os.environ["FORTIS_LLM_BACKEND"] = "llama"
+os.environ.pop("FORTIS_MODEL_PATH", None)
 os.environ["EMBEDDING_BACKEND"] = "hash-stub"
 os.environ["DB_PATH"] = os.path.join(_tmp, "engagements.sqlite3")
 os.environ["CHROMA_PERSIST_DIR"] = os.path.join(_tmp, "chroma")
