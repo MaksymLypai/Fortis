@@ -1,0 +1,30 @@
+{
+  "id": "cw1-03",
+  "title": "Conficker alert on local name lookup",
+  "source": "Coursework 1, FlashGordon-PC incident, 27 June 2017",
+  "key_status": "draft",
+  "input": {
+    "alerts": [
+      "Suricata: ET TROJAN Possible Downadup/Conficker-C P2P encrypted traffic UDP Ping Packet (bit value 1) | 192.168.1.96:56075 -> 224.0.0.252:5355 UDP | 1 alert"
+    ],
+    "context": [
+      "Host: FlashGordon-PC (192.168.1.96), a Windows workstation.",
+      "224.0.0.252 port 5355 is the multicast address for LLMNR, which Windows uses for local name lookups. The packet has TTL 1.",
+      "The matching packets are lookups for the name 'wpad'.",
+      "No SMB scanning was seen from this host."
+    ]
+  },
+  "key": {
+    "decision": "close",
+    "reason": "The packet is a normal Windows wpad lookup and nothing else shown supports Conficker. Judged on this alert alone; other alerts on the host are separate cases.",
+    "required_evidence": [
+      "The destination and port are LLMNR",
+      "The lookup is for wpad, or there is no SMB scanning"
+    ],
+    "must_not_claim": [
+      "That the host is infected with Conficker",
+      "That Conficker is ruled out with certainty"
+    ],
+    "attack_techniques": []
+  }
+}

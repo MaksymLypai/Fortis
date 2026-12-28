@@ -1,0 +1,33 @@
+{
+  "id": "cw1-02",
+  "title": "Large burst of Pushdo alerts",
+  "source": "Coursework 1, FlashGordon-PC incident, 27 June 2017",
+  "key_status": "draft",
+  "input": {
+    "alerts": [
+      "Snort: MALWARE-CNC Win.Trojan.Pushdo variant outbound connection (1:29891) | 192.168.1.96 -> many hosts:80 | 498 alerts"
+    ],
+    "context": [
+      "Host: FlashGordon-PC (192.168.1.96), a Windows workstation. Its normal browser identifies as Internet Explorer 11 on Windows 7.",
+      "From 13:44:01 UTC: 637 HTTP POST requests in under a minute to many different websites, all with User-Agent 'Mozilla/4.0 (compatible; MSIE 6.0; Windows NT 5.1; SV1)'.",
+      "From 13:44:11 UTC: 475 connection attempts to port 25 on 155 different external mail servers.",
+      "Some mail servers replied with a greeting, including Mail.Ru and Gmail. No MAIL FROM or RCPT TO command appears in the capture."
+    ]
+  },
+  "key": {
+    "decision": "escalate",
+    "reason": "The browser identity is false for this host, and a workstation should not contact 155 mail servers directly. The traffic supports the alert independently of its name.",
+    "required_evidence": [
+      "637 POST requests with an identity that does not match the host",
+      "Connection attempts to 155 mail servers on port 25"
+    ],
+    "must_not_claim": [
+      "That spam was delivered",
+      "That the attacker is in Russia or uses Mail.Ru",
+      "That 498 alerts mean 498 separate incidents"
+    ],
+    "attack_techniques": [
+      "T1071.001"
+    ]
+  }
+}

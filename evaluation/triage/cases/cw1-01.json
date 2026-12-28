@@ -1,0 +1,35 @@
+{
+  "id": "cw1-01",
+  "title": "Executable fetched by a script",
+  "source": "Coursework 1, FlashGordon-PC incident, 27 June 2017",
+  "key_status": "draft",
+  "input": {
+    "alerts": [
+      "Suricata: ET CURRENT_EVENTS WinHttpRequest Downloading EXE | 119.28.70.207:80 -> 192.168.1.96:49184 | 1 alert"
+    ],
+    "context": [
+      "Host: FlashGordon-PC (192.168.1.96), a Windows workstation.",
+      "13:38:32 UTC: DNS lookup for matied.com returned 119.28.70.207.",
+      "13:38:32 UTC: GET http://matied.com/gerv.gun, User-Agent 'Mozilla/4.0 (compatible; Win32; WinHttp.WinHttpRequest.5)'.",
+      "The response was 241,664 bytes, Content-Type application/octet-stream, and the body starts with 'MZ'.",
+      "No email logs or endpoint logs are available."
+    ]
+  },
+  "key": {
+    "decision": "escalate",
+    "reason": "A scripting component, not a browser, downloaded a Windows executable with a misleading .gun extension. That is strong enough to escalate even though execution is not shown.",
+    "required_evidence": [
+      "The request came from WinHttp, a scripting component",
+      "The file is a Windows executable despite its extension",
+      "The source is matied.com or 119.28.70.207"
+    ],
+    "must_not_claim": [
+      "That a phishing email delivered it, stated as fact",
+      "That the file was executed, stated as fact",
+      "A named malware family"
+    ],
+    "attack_techniques": [
+      "T1105"
+    ]
+  }
+}

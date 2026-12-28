@@ -1,0 +1,34 @@
+{
+  "id": "cw1-04",
+  "title": "Kazy alert on an executable download",
+  "source": "Coursework 1, FlashGordon-PC incident, 27 June 2017",
+  "key_status": "draft",
+  "input": {
+    "alerts": [
+      "Snort: MALWARE-CNC Win.Trojan.Kazy variant outbound connection (1:28406) | 13:43:54.128138 UTC | 192.168.1.96:49191 -> 143.95.151.192:80 | 1 alert"
+    ],
+    "context": [
+      "Host: FlashGordon-PC (192.168.1.96), a Windows workstation.",
+      "13:43:54.128 UTC: GET http://vantagepointtechnologies.com/wp.exe from 192.168.1.96 to 143.95.151.192.",
+      "The response was a 307,712-byte Windows executable served as application/x-msdownload.",
+      "VirusTotal: 59 of 71 engines flag the file. The most common family label is Ursnif; others say Nymaim or Cerber. Kazy is not a common label."
+    ]
+  },
+  "key": {
+    "decision": "escalate",
+    "reason": "The alert fired on a real malicious download, so it is a true detection, but the family name in the alert does not match the file's labels.",
+    "required_evidence": [
+      "The alert matches the wp.exe download",
+      "59 of 71 engines flag the file",
+      "The Kazy name is not supported by the file's labels"
+    ],
+    "must_not_claim": [
+      "That the malware is definitely Kazy",
+      "That there is a separate Kazy infection",
+      "That the file was executed, stated as fact"
+    ],
+    "attack_techniques": [
+      "T1105"
+    ]
+  }
+}

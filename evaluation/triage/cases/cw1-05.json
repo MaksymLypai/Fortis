@@ -1,0 +1,34 @@
+{
+  "id": "cw1-05",
+  "title": "Sinkhole alerts",
+  "source": "Coursework 1, FlashGordon-PC incident, 27 June 2017",
+  "key_status": "draft",
+  "input": {
+    "alerts": [
+      "Suricata: ETPRO TROJAN Sinkhole.tech Sinkhole Reply | 144.217.254.90:80 -> 192.168.1.96 | 2 alerts",
+      "Suricata: ET TROJAN Connection to Fitsec Sinkhole IP (Possible Infected Host) | 192.168.1.96:49266 -> 193.166.255.171:80 | 1 alert",
+      "Suricata: ET TROJAN Possible Compromised Host Sinkhole Cookie Value Snkz | 212.61.180.100:80 -> 192.168.1.96:49533 | 1 alert"
+    ],
+    "context": [
+      "Host: FlashGordon-PC (192.168.1.96), a Windows workstation.",
+      "The three addresses belong to three different sinkhole services.",
+      "No information is available about which program made the connections."
+    ]
+  },
+  "key": {
+    "decision": "escalate",
+    "reason": "A sinkhole makes that destination safe, not the host. Contact with three separate sinkholes suggests something on the host is trying known malicious domains.",
+    "required_evidence": [
+      "The host contacted several sinkholes",
+      "The host may be compromised even though the destinations are sinkholed"
+    ],
+    "must_not_claim": [
+      "That the sinkhole addresses are attacker servers",
+      "That the threat is contained because the destinations are sinkholed",
+      "A named malware family"
+    ],
+    "attack_techniques": [
+      "T1071.001"
+    ]
+  }
+}
