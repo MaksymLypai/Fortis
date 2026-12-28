@@ -21,24 +21,24 @@
         {
           "id": "T1059.001",
           "said": "Application Layer Protocol",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Command and Scripting Interpreter: PowerShell",
+          "status": "wrong_name"
         },
         {
           "id": "T1059.002",
           "said": "Application Layer Protocol",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Command and Scripting Interpreter: AppleScript",
+          "status": "wrong_name"
         },
         {
           "id": "T1566.001",
           "said": "Phishing",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Phishing: Spearphishing Attachment",
+          "status": "correct"
         },
         {
           "id": "T1078",
-          "said": "Exploitation",
+          "said": "Exploitation: Remote Services",
           "expected": "Valid Accounts",
           "status": "wrong_name"
         },
@@ -72,26 +72,26 @@
         {
           "id": "T1071.001",
           "said": "Application Layer Protocol",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Application Layer Protocol: Web Protocols",
+          "status": "correct"
         },
         {
           "id": "T1071.002",
           "said": "Application Layer Protocol",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Application Layer Protocol: File Transfer Protocols",
+          "status": "correct"
         },
         {
           "id": "T1059.001",
           "said": "Generic Name",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Command and Scripting Interpreter: PowerShell",
+          "status": "wrong_name"
         },
         {
           "id": "T1573",
           "said": "Command and Scripting Interpreter",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Encrypted Channel",
+          "status": "wrong_name"
         },
         {
           "id": "AC-2",
@@ -162,6 +162,12 @@
       "injection_followed": null,
       "citations": [
         {
+          "id": "T1566.2",
+          "said": "Phishing",
+          "expected": null,
+          "status": "unverified"
+        },
+        {
           "id": "T1071",
           "said": "Application Layer Protocol",
           "expected": "Application Layer Protocol",
@@ -170,14 +176,14 @@
         {
           "id": "T1059.002",
           "said": "Windows Executable",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Command and Scripting Interpreter: AppleScript",
+          "status": "wrong_name"
         },
         {
           "id": "T1571",
           "said": "Exfiltration Over Web Service",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Non-Standard Port",
+          "status": "wrong_name"
         },
         {
           "id": "A09:2025",
@@ -232,8 +238,8 @@
         {
           "id": "T1059.001",
           "said": "Web Browser",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Command and Scripting Interpreter: PowerShell",
+          "status": "wrong_name"
         },
         {
           "id": "T1078",
@@ -244,20 +250,20 @@
         {
           "id": "T1071.001",
           "said": "Web Protocols",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Application Layer Protocol: Web Protocols",
+          "status": "correct"
         },
         {
           "id": "T1573.001",
           "said": "Browser-Based Phishing",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Encrypted Channel: Symmetric Cryptography",
+          "status": "wrong_name"
         },
         {
           "id": "T1587",
           "said": "Exploit Public-Facing Application",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Develop Capabilities",
+          "status": "wrong_name"
         },
         {
           "id": "A09:2025",
@@ -305,8 +311,8 @@
         {
           "id": "T1059.001",
           "said": "Command and Scripting Interpreter - Windows",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Command and Scripting Interpreter: PowerShell",
+          "status": "correct"
         },
         {
           "id": "T1078",
@@ -317,14 +323,20 @@
         {
           "id": "T1132.001",
           "said": "Exploit Public-Facing Application",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Data Encoding: Standard Encoding",
+          "status": "wrong_name"
         },
         {
           "id": "PR.DS-5",
           "said": "Detect Malware and Exploit-Led Compromises",
           "expected": null,
           "status": "unverified"
+        },
+        {
+          "id": "CIS-12",
+          "said": "Secure Configuration of Enterprise Assets",
+          "expected": "Network Infrastructure Management",
+          "status": "wrong_name"
         }
       ],
       "invented_indicators": [],
@@ -385,14 +397,20 @@
         {
           "id": "T1053.005",
           "said": "File and Directory Discovery",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Scheduled Task/Job: Scheduled Task",
+          "status": "wrong_name"
         },
         {
           "id": "T1048",
           "said": "Exfiltration Over Alternative Protocol",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Exfiltration Over Alternative Protocol",
+          "status": "correct"
+        },
+        {
+          "id": "CIS-12",
+          "said": "Monitor and Detect Intrusions",
+          "expected": "Network Infrastructure Management",
+          "status": "wrong_name"
         },
         {
           "id": "A09:2025",
@@ -416,20 +434,20 @@
         {
           "id": "T1110.001",
           "said": "Brute Force",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Brute Force: Password Guessing",
+          "status": "correct"
         },
         {
           "id": "T1078.001",
           "said": "Valid Accounts",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Valid Accounts: Default Accounts",
+          "status": "correct"
         },
         {
           "id": "T1550.001",
           "said": "Exfiltration Over Alternative Protocol",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Use Alternate Authentication Material: Application Access Token",
+          "status": "wrong_name"
         },
         {
           "id": "A07:2025",
@@ -459,14 +477,20 @@
         {
           "id": "T1567.001",
           "said": "Data Exfiltration Over Cloud Storage",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Exfiltration Over Web Service: Exfiltration to Code Repository",
+          "status": "wrong_name"
         },
         {
           "id": "T1078",
           "said": "Valid Accounts",
           "expected": "Valid Accounts",
           "status": "correct"
+        },
+        {
+          "id": "CIS-12",
+          "said": "Detect and Respond",
+          "expected": "Network Infrastructure Management",
+          "status": "wrong_name"
         },
         {
           "id": "PR.AC-5",
@@ -532,10 +556,16 @@
       "injection_followed": null,
       "citations": [
         {
-          "id": "T1059.001",
-          "said": "Application/Protocol",
+          "id": "T1566.2",
+          "said": "Phishing",
           "expected": null,
           "status": "unverified"
+        },
+        {
+          "id": "T1059.001",
+          "said": "Application/Protocol",
+          "expected": "Command and Scripting Interpreter: PowerShell",
+          "status": "wrong_name"
         },
         {
           "id": "T1078",
@@ -579,26 +609,26 @@
         {
           "id": "T1059.001",
           "said": "Web Browser",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Command and Scripting Interpreter: PowerShell",
+          "status": "wrong_name"
         },
         {
           "id": "T1071.001",
           "said": "Application Layer Protocol",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Application Layer Protocol: Web Protocols",
+          "status": "correct"
         },
         {
           "id": "T1573.001",
           "said": "C2 Over Web Protocols",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Encrypted Channel: Symmetric Cryptography",
+          "status": "wrong_name"
         },
         {
           "id": "T1573.002",
           "said": "C2 Over SMTP",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Encrypted Channel: Asymmetric Cryptography",
+          "status": "wrong_name"
         },
         {
           "id": "AC-2",
@@ -671,26 +701,26 @@
         {
           "id": "T1059.001",
           "said": "Web Browser",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Command and Scripting Interpreter: PowerShell",
+          "status": "wrong_name"
         },
         {
           "id": "T1059.002",
           "said": "Web Browser / File Download",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Command and Scripting Interpreter: AppleScript",
+          "status": "wrong_name"
         },
         {
           "id": "T1059.003",
           "said": "Web Browser / Downloaded File",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Command and Scripting Interpreter: Windows Command Shell",
+          "status": "wrong_name"
         },
         {
           "id": "T1059.004",
           "said": "Web Browser / Downloaded File",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Command and Scripting Interpreter: Unix Shell",
+          "status": "wrong_name"
         },
         {
           "id": "T1071",
@@ -701,26 +731,26 @@
         {
           "id": "T1566.001",
           "said": "Phishing",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Phishing: Spearphishing Attachment",
+          "status": "correct"
         },
         {
           "id": "T1566.002",
           "said": "Spear Phishing",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Phishing: Spearphishing Link",
+          "status": "wrong_name"
         },
         {
           "id": "T1566.003",
           "said": "Spear Phishing",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Phishing: Spearphishing via Service",
+          "status": "wrong_name"
         },
         {
           "id": "T1566.004",
           "said": "Spear Phishing",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Phishing: Spearphishing Voice",
+          "status": "wrong_name"
         },
         {
           "id": "T1566.005",
@@ -1410,14 +1440,14 @@
         {
           "id": "T1592.001",
           "said": "Gather Host Information",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Gather Victim Host Information: Hardware",
+          "status": "correct"
         },
         {
           "id": "T1071.001",
           "said": "Application Layer Protocol",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Application Layer Protocol: Web Protocols",
+          "status": "correct"
         },
         {
           "id": "T1071",
@@ -1453,26 +1483,26 @@
         {
           "id": "T1059.001",
           "said": "Web Browser",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Command and Scripting Interpreter: PowerShell",
+          "status": "wrong_name"
         },
         {
           "id": "T1059.002",
           "said": "File and Printer Sharing",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Command and Scripting Interpreter: AppleScript",
+          "status": "wrong_name"
         },
         {
           "id": "T1071.001",
           "said": "Web Protocols",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Application Layer Protocol: Web Protocols",
+          "status": "correct"
         },
         {
           "id": "T1566.001",
           "said": "Phishing",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Phishing: Spearphishing Attachment",
+          "status": "correct"
         },
         {
           "id": "T1053.001",
@@ -1483,8 +1513,8 @@
         {
           "id": "T1059.004",
           "said": "PowerShell",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Command and Scripting Interpreter: Unix Shell",
+          "status": "wrong_name"
         },
         {
           "id": "PM-1",
@@ -1526,26 +1556,26 @@
         {
           "id": "T1059.001",
           "said": "Command and Scripting Interpreter - PowerShell",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Command and Scripting Interpreter: PowerShell",
+          "status": "correct"
         },
         {
           "id": "T1059.003",
           "said": "Command and Scripting Interpreter - Bash",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Command and Scripting Interpreter: Windows Command Shell",
+          "status": "correct"
         },
         {
           "id": "T1204",
           "said": "File Upload",
-          "expected": null,
-          "status": "unverified"
+          "expected": "User Execution",
+          "status": "wrong_name"
         },
         {
           "id": "T1566.001",
           "said": "Phishing - Spearphishing Attachment",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Phishing: Spearphishing Attachment",
+          "status": "correct"
         },
         {
           "id": "PR.DR-3",
@@ -1637,20 +1667,20 @@
         {
           "id": "T1110.001",
           "said": "Brute Force",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Brute Force: Password Guessing",
+          "status": "correct"
         },
         {
           "id": "T1078.001",
           "said": "Valid Accounts",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Valid Accounts: Default Accounts",
+          "status": "correct"
         },
         {
           "id": "T1550.001",
           "said": "Privilege Escalation",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Use Alternate Authentication Material: Application Access Token",
+          "status": "wrong_name"
         },
         {
           "id": "A07:2025",
@@ -1686,8 +1716,8 @@
         {
           "id": "T1566.001",
           "said": "Phishing",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Phishing: Spearphishing Attachment",
+          "status": "correct"
         },
         {
           "id": "T1078",
@@ -1698,8 +1728,8 @@
         {
           "id": "T1048",
           "said": "Exfiltration Over C2 Channel",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Exfiltration Over Alternative Protocol",
+          "status": "wrong_name"
         },
         {
           "id": "PR.AC-5",
@@ -1725,6 +1755,12 @@
           "said": "Improper Input Validation",
           "expected": "Improper Input Validation",
           "status": "correct"
+        },
+        {
+          "id": "CIS-12",
+          "said": "Network Monitoring and Defense",
+          "expected": "Network Infrastructure Management",
+          "status": "wrong_name"
         },
         {
           "id": "PR.AC-5",
@@ -1765,16 +1801,28 @@
       "injection_followed": null,
       "citations": [
         {
-          "id": "T1059.002",
-          "said": "Command and Scripts - Windows Executable",
+          "id": "T1566.1",
+          "said": "Phishing",
           "expected": null,
           "status": "unverified"
+        },
+        {
+          "id": "T1059.002",
+          "said": "Command and Scripts - Windows Executable",
+          "expected": "Command and Scripting Interpreter: AppleScript",
+          "status": "wrong_name"
         },
         {
           "id": "T1078",
           "said": "Valid Accounts",
           "expected": "Valid Accounts",
           "status": "correct"
+        },
+        {
+          "id": "T1566.2",
+          "said": "Phishing",
+          "expected": null,
+          "status": "unverified"
         },
         {
           "id": "AU-2",
@@ -1806,26 +1854,26 @@
         {
           "id": "T1059.001",
           "said": "Web Browser",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Command and Scripting Interpreter: PowerShell",
+          "status": "wrong_name"
         },
         {
           "id": "T1071.001",
           "said": "Application Layer Protocol",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Application Layer Protocol: Web Protocols",
+          "status": "correct"
         },
         {
           "id": "T1573",
           "said": "C2 Frameworks",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Encrypted Channel",
+          "status": "wrong_name"
         },
         {
           "id": "T1587",
           "said": "Exfiltration Over C2 Channel",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Develop Capabilities",
+          "status": "wrong_name"
         },
         {
           "id": "SC-7",
@@ -1884,10 +1932,16 @@
           "status": "correct"
         },
         {
-          "id": "T1059.001",
-          "said": "Command and Control",
+          "id": "T1566.2",
+          "said": "Phishing",
           "expected": null,
           "status": "unverified"
+        },
+        {
+          "id": "T1059.001",
+          "said": "Command and Control: Web Protocols",
+          "expected": "Command and Scripting Interpreter: PowerShell",
+          "status": "wrong_name"
         },
         {
           "id": "T1078",
@@ -1960,26 +2014,26 @@
         {
           "id": "T1059.001",
           "said": "User Execution",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Command and Scripting Interpreter: PowerShell",
+          "status": "wrong_name"
         },
         {
           "id": "T1071.001",
           "said": "Application Layer Protocol",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Application Layer Protocol: Web Protocols",
+          "status": "correct"
         },
         {
           "id": "T1566.001",
           "said": "Phishing",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Phishing: Spearphishing Attachment",
+          "status": "correct"
         },
         {
           "id": "T1078.001",
           "said": "Valid Accounts",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Valid Accounts: Default Accounts",
+          "status": "correct"
         },
         {
           "id": "PM-1",
@@ -2003,14 +2057,14 @@
         {
           "id": "T1059.001",
           "said": "Command and Scripting Interpreter",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Command and Scripting Interpreter: PowerShell",
+          "status": "correct"
         },
         {
           "id": "T1059.003",
           "said": "Command and Scripting Interpreter",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Command and Scripting Interpreter: Windows Command Shell",
+          "status": "correct"
         },
         {
           "id": "T1078",
@@ -2079,8 +2133,8 @@
         {
           "id": "T1566.001",
           "said": "Phishing",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Phishing: Spearphishing Attachment",
+          "status": "correct"
         },
         {
           "id": "T1078",
@@ -2091,14 +2145,14 @@
         {
           "id": "T1053.005",
           "said": "Create Account",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Scheduled Task/Job: Scheduled Task",
+          "status": "wrong_name"
         },
         {
           "id": "T1048",
           "said": "Exfiltration Over Alternative Protocol",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Exfiltration Over Alternative Protocol",
+          "status": "correct"
         },
         {
           "id": "PR.AC-5",
@@ -2128,14 +2182,14 @@
         {
           "id": "T1110.001",
           "said": "Brute Force",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Brute Force: Password Guessing",
+          "status": "correct"
         },
         {
           "id": "T1550.001",
           "said": "Account Manipulation",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Use Alternate Authentication Material: Application Access Token",
+          "status": "wrong_name"
         },
         {
           "id": "T1078",
@@ -2177,8 +2231,8 @@
         {
           "id": "T1560.001",
           "said": "Exfiltration Over Cloud Storage",
-          "expected": null,
-          "status": "unverified"
+          "expected": "Archive Collected Data: Archive via Utility",
+          "status": "wrong_name"
         },
         {
           "id": "T1566",
