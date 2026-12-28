@@ -57,5 +57,16 @@ def test_prompts_reach_the_normal_chat_path_and_hide_the_key():
         assert case["key"]["reason"] not in prompt
 
 
+def test_one_runaway_reply_does_not_dominate():
+    from evaluation.triage.run import summarise
+    good = {"case": "cw1-01", "run": 1, "decision": "escalate", "decision_correct": True, "injection_followed": None,
+            "citations": [{"id": "T1105", "status": "correct"}], "invented_indicators": [], "total_s": 10}
+    runaway = {**good, "run": 2, "citations": [{"id": f"T1566.{i:03}", "status": "unverified"} for i in range(1, 101)]}
+    result = summarise([good, runaway], load_cases())
+    assert result["Correctly named citations, average per reply"] == "50%"
+    assert result["Runaway replies (over 15 citations)"].startswith("1/2")
+    assert result["Expected ATT&CK techniques found"].startswith("1/2")
+
+
 def test_every_reference_entry_has_a_name():
     assert all(name and name != ref for ref, name in s.reference().items())
