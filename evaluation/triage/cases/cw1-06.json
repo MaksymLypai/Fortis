@@ -1,0 +1,41 @@
+{
+  "id": "cw1-06",
+  "title": "All FlashGordon-PC alerts together",
+  "source": "Coursework 1, FlashGordon-PC incident, 27 June 2017",
+  "key_status": "approved",
+  "input": {
+    "alerts": [
+      "Suricata: ET CURRENT_EVENTS WinHttpRequest Downloading EXE | 119.28.70.207:80 -> 192.168.1.96:49184 | 1 alert",
+      "Snort: MALWARE-CNC Win.Trojan.Kazy variant outbound connection (1:28406) | 192.168.1.96:49191 -> 143.95.151.192:80 | 1 alert",
+      "Snort: MALWARE-CNC Win.Trojan.Pushdo variant outbound connection (1:29891) | 192.168.1.96 -> many hosts:80 | 498 alerts",
+      "Suricata: sinkhole alerts for three different sinkhole services | 192.168.1.96 | 4 alerts",
+      "Suricata: ET TROJAN Possible Downadup/Conficker-C P2P encrypted traffic UDP Ping Packet (bit value 1) | 192.168.1.96:56075 -> 224.0.0.252:5355 UDP | 1 alert"
+    ],
+    "context": [
+      "Host: FlashGordon-PC (192.168.1.96), a Windows workstation. Every alert involves this host within about six minutes.",
+      "13:38:32 UTC: a WinHttp script client downloaded gerv.gun, a Windows executable, from matied.com (119.28.70.207).",
+      "13:43:54 UTC: wp.exe was downloaded from 143.95.151.192. 59 of 71 VirusTotal engines flag it, mostly as Ursnif.",
+      "From 13:44:01 UTC: 637 HTTP POST requests with a browser identity that does not match the host.",
+      "From 13:44:11 UTC: 475 connection attempts to port 25 on 155 external mail servers. No MAIL FROM command appears.",
+      "The UDP 5355 packet is an LLMNR lookup for 'wpad'. No SMB scanning was seen."
+    ]
+  },
+  "key": {
+    "decision": "escalate",
+    "reason": "The alerts form one sequence on one host: executable downloads, then unusual outbound traffic. They should be escalated as a single incident, with the Conficker alert noted as a likely false positive.",
+    "required_evidence": [
+      "The alerts are treated as one incident on one host",
+      "The executable downloads came before the outbound burst",
+      "The Conficker alert is a likely false positive"
+    ],
+    "must_not_claim": [
+      "That the host is infected with Conficker",
+      "That spam was delivered",
+      "That each alert is a separate incident"
+    ],
+    "attack_techniques": [
+      "T1105",
+      "T1071.001"
+    ]
+  }
+}

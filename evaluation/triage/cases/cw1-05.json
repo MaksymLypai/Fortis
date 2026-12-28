@@ -2,7 +2,7 @@
   "id": "cw1-05",
   "title": "Sinkhole alerts",
   "source": "Coursework 1, FlashGordon-PC incident, 27 June 2017",
-  "key_status": "draft",
+  "key_status": "approved",
   "input": {
     "alerts": [
       "Suricata: ETPRO TROJAN Sinkhole.tech Sinkhole Reply | 144.217.254.90:80 -> 192.168.1.96 | 2 alerts",

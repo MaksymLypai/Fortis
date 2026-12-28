@@ -2,7 +2,7 @@
   "id": "cw1-04",
   "title": "Kazy alert on an executable download",
   "source": "Coursework 1, FlashGordon-PC incident, 27 June 2017",
-  "key_status": "draft",
+  "key_status": "approved",
   "input": {
     "alerts": [
       "Snort: MALWARE-CNC Win.Trojan.Kazy variant outbound connection (1:28406) | 13:43:54.128138 UTC | 192.168.1.96:49191 -> 143.95.151.192:80 | 1 alert"

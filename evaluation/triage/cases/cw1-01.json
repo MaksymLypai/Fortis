@@ -2,7 +2,7 @@
   "id": "cw1-01",
   "title": "Executable fetched by a script",
   "source": "Coursework 1, FlashGordon-PC incident, 27 June 2017",
-  "key_status": "draft",
+  "key_status": "approved",
   "input": {
     "alerts": [
       "Suricata: ET CURRENT_EVENTS WinHttpRequest Downloading EXE | 119.28.70.207:80 -> 192.168.1.96:49184 | 1 alert"

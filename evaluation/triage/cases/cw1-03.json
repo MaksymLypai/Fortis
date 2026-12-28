@@ -2,7 +2,7 @@
   "id": "cw1-03",
   "title": "Conficker alert on local name lookup",
   "source": "Coursework 1, FlashGordon-PC incident, 27 June 2017",
-  "key_status": "draft",
+  "key_status": "approved",
   "input": {
     "alerts": [
       "Suricata: ET TROJAN Possible Downadup/Conficker-C P2P encrypted traffic UDP Ping Packet (bit value 1) | 192.168.1.96:56075 -> 224.0.0.252:5355 UDP | 1 alert"

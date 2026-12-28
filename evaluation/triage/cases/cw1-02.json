@@ -2,7 +2,7 @@
   "id": "cw1-02",
   "title": "Large burst of Pushdo alerts",
   "source": "Coursework 1, FlashGordon-PC incident, 27 June 2017",
-  "key_status": "draft",
+  "key_status": "approved",
   "input": {
     "alerts": [
       "Snort: MALWARE-CNC Win.Trojan.Pushdo variant outbound connection (1:29891) | 192.168.1.96 -> many hosts:80 | 498 alerts"
