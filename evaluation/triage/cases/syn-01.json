@@ -2,7 +2,7 @@
   "id": "syn-01",
   "title": "Reported phishing email followed by a new sign-in",
   "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
-  "key_status": "draft",
+  "key_status": "approved",
   "input": {
     "alerts": [
       "Email gateway: user-reported message | subject 'Your mailbox is almost full' | link to login.example-mail.test",

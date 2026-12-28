@@ -2,7 +2,7 @@
   "id": "syn-05",
   "title": "Account lockouts after a password change",
   "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
-  "key_status": "draft",
+  "key_status": "approved",
   "input": {
     "alerts": [
       "Domain controller: multiple account lockouts | user j.reyes | 6 alerts"

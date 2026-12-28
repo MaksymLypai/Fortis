@@ -2,7 +2,7 @@
   "id": "syn-02",
   "title": "Repeated VPN failures followed by a success",
   "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
-  "key_status": "draft",
+  "key_status": "approved",
   "input": {
     "alerts": [
       "VPN: excessive authentication failures | user svc-backup | source 203.0.113.77 | 1 alert"

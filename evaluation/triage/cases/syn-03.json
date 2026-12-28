@@ -2,7 +2,7 @@
   "id": "syn-03",
   "title": "Large overnight upload to cloud storage",
   "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
-  "key_status": "draft",
+  "key_status": "approved",
   "input": {
     "alerts": [
       "Data loss prevention: unusual outbound volume | host FIN-LT-014 | 4.2 GB to storage.example-cloud.test | 1 alert"
