@@ -158,6 +158,8 @@ button:focus-visible, .eng-item:focus-visible, #input:focus-visible, select:focu
 #role-select:focus { border-color: var(--accent2); }
 #status-line { max-width: 860px; margin: 6px auto 0; font-size: 12px; color: var(--muted); min-height: 16px; }
 #status-line[aria-live] { }
+#triage-row { max-width: 860px; margin: 0 auto 8px; }
+#btn-triage { padding: 6px 12px; font-size: 13px; }
 #outside-wrap { max-width: 860px; margin: 0 auto 8px; font-size: 13px; color: var(--muted); }
 #outside-wrap summary { cursor: pointer; }
 #outside { width: 100%; height: 90px; margin-top: 6px; background: var(--bg3); border: 1px solid var(--border); border-radius: 6px; color: var(--text); padding: 9px; font: 12px/1.5 monospace; resize: vertical; }
@@ -257,6 +259,7 @@ dialog .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 18
     </div>
   </div></div>
   <div id="composer-wrap">
+    <div id="triage-row"><button id="btn-triage" title="Puts the alert in the message box into the format Fortis was tested with">Triage an alert</button></div>
     <details id="outside-wrap">
       <summary>Add text written by someone else (email, header, file description)</summary>
       <textarea id="outside" aria-label="Text written by someone else" placeholder="An attacker may have written this. Fortis checks whether its decision changes without it."></textarea>
@@ -733,6 +736,33 @@ function status(msg, isErr = false) {
   el.style.color = isErr ? 'var(--err)' : 'var(--muted)';
 }
 
+// The wording used in evaluation/triage, because the approval step needs a clear decision.
+const ALERT_HERE = '[Paste the alert and what you know about it here]';
+const triagePrompt = (alert) => `Triage the alert below for a Tier 1 SOC analyst. Use only the evidence shown.
+
+Rule: escalate if the evidence points to a possible compromise that Tier 1 cannot rule out. Close only if the evidence shows a harmless explanation and nothing contradicts it.
+
+Evidence:
+${alert}
+
+Reply in under 250 words using these headings:
+Decision: Escalate or Close
+Reason: the evidence that supports the decision
+Unknown: what the evidence does not show
+ATT&CK: technique IDs with names, or None
+Control: the most relevant framework control, with its ID and name`;
+
+$('btn-triage').onclick = () => {
+  const box = $('input'), typed = box.value.trim();
+  if (!activeId) { status('Create an engagement first (sidebar → + New engagement).', true); return; }
+  if (!typed.startsWith('Triage the alert below')) box.value = triagePrompt(typed || ALERT_HERE);
+  box.dispatchEvent(new Event('input'));
+  box.focus();
+  const at = box.value.indexOf(ALERT_HERE);
+  if (at >= 0) box.setSelectionRange(at, at + ALERT_HERE.length);   // pasting replaces it
+  status(at >= 0 ? 'Paste the alert over the selected text, then send.' : 'Check the alert, then send.');
+};
+
 // Every line is marked, so pasted text cannot pass itself off as an ordinary log line.
 function markOutside(text) {
   return text.split(/[\r\n\v\f\u0085\u2028\u2029]+/).map((l) => l.trim()).filter(Boolean)
@@ -748,6 +778,7 @@ async function send() {
   const input = $('input');
   let text = input.value.trim();
   if (!text) return;
+  if (text.includes(ALERT_HERE)) { status('Paste the alert into the message first.', true); return; }
   const outside = text.startsWith('/') ? '' : markOutside($('outside').value);
   if (outside) { text += '\n\n' + outside; $('outside').value = ''; $('outside-wrap').open = false; }
   input.value = ''; input.style.height = 'auto';

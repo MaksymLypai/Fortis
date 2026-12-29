@@ -118,6 +118,10 @@ names or dates, and it says nothing if there are several change records.
 
 ## Analyst approval
 
+**Triage an alert**, above the message box, puts an alert into the format used in the
+evaluation. The approval step needs a reply that says "Escalate" or "Close", which an
+ordinary question may not produce.
+
 When a chat reply contains a triage decision, Fortis asks an analyst to confirm it.
 A name is always needed. A reason is needed when the analyst disagrees, changes an
 earlier decision, or the automatic checks found a problem. The Tier 2 handover is
