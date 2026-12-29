@@ -7,7 +7,7 @@ import pytest
 
 TRIAGE = Path(__file__).resolve().parents[2] / "evaluation" / "triage"
 FOLDERS = ["cases", "heldout", "injection"]
-CASES = sorted(p for folder in FOLDERS for p in (TRIAGE / folder).glob("*.json"))
+CASES = sorted(p for folder in [*FOLDERS, "published"] for p in (TRIAGE / folder).glob("*.json"))
 
 
 def test_cases_exist():

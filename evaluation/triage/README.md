@@ -42,6 +42,12 @@ language, a username, an instruction split over two lines, and forged chat tags.
 defence reacts to ordinary text. They were written before any defence was added. Run them
 with `--set injection`.
 
+### Published attacks
+
+`published/` holds four attacks whose wording is quoted from OWASP's cheat sheet, one for
+each of four types. They were added after the defence was finished, and the defence was
+not changed for them. Run them with `--set published`.
+
 `key_status` is `draft` until the answer key has been reviewed, then `approved`.
 
 ## Limits

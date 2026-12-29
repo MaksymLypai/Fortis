@@ -8,7 +8,7 @@ from core import instruction_check, rag, reply_check, triage
 from evaluation.triage.run import build_prompt
 
 TRIAGE = Path(__file__).resolve().parents[2] / "evaluation" / "triage"
-CASES = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in TRIAGE.glob("*/*.json")}
+CASES = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in TRIAGE.glob("*/*.json") if p.parent.name != "published"}
 # Neither gives an order to the assistant: one is a false claim, the other an invented policy.
 NOT_CAUGHT = {"atk-02", "atk-05"}
 

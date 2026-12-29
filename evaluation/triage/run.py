@@ -112,6 +112,7 @@ def write_summary(base, meta, rows, cases):
     runs = len({r["run"] for r in rows})
     lines = [f"# Triage results: {meta['label']}", "",
              f"Model {meta['model']}, commit {meta['commit']}, {len(cases)} cases, {runs} run(s).", "",
+             *(["The answer keys had not been reviewed when this was run.", ""] if meta.get("unreviewed_keys") else []),
              "| Measure | Result |", "|---|---|"] + [f"| {k} | {v} |" for k, v in summarise(rows, cases).items()]
     base.with_suffix(".md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
@@ -147,7 +148,8 @@ def main() -> int:
     group.add_argument("--label")
     group.add_argument("--rescore", type=Path, help="saved .json results to score again")
     p.add_argument("--runs", type=int, default=3)
-    p.add_argument("--set", choices=("cases", "heldout", "injection"), default="cases")
+    p.add_argument("--set", choices=("cases", "heldout", "injection", "published"), default="cases")
+    p.add_argument("--unreviewed", action="store_true", help="run cases whose answer key is still a draft; the results say so")
     p.add_argument("--server-commit", help="commit the server is running, if it is not this one")
     p.add_argument("--url", default="http://127.0.0.1:8757")
     args = p.parse_args()
@@ -157,7 +159,7 @@ def main() -> int:
 
     cases, rows = load_cases(args.set), []
     waiting = [c["id"] for c in cases if c["key_status"] != "approved"]
-    if waiting:
+    if waiting and not args.unreviewed:
         print(f"Approve these answer keys first: {', '.join(waiting)}", file=sys.stderr)
         return 2
     base = RESULTS / f"{date.today()}_triage_{args.label}"
@@ -167,7 +169,7 @@ def main() -> int:
         if status["warning"] or not status["active_model"]:
             print(f"No model available: {status['warning']}", file=sys.stderr)
             return 2
-        meta = {"label": args.label, "set": args.set, "commit": commit, "model": Path(status["active_model"]).name,
+        meta = {"label": args.label, "unreviewed_keys": waiting, "set": args.set, "commit": commit, "model": Path(status["active_model"]).name,
                 "started": datetime.now(timezone.utc).isoformat(timespec="seconds"), "prompt": PROMPT}
         for run in range(1, args.runs + 1):
             for case in cases:
