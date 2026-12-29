@@ -156,6 +156,27 @@ def _inject_external_link_handler(window) -> None:
         pass
 
 
+def _wait_for_server(url: str, is_alive, limit: float = 600, notice_after: float = 5) -> tuple[bool, str | None]:
+    """Wait until the server answers. The first start downloads the search model,
+    which can take minutes, so give up only if the server stops or time runs out."""
+    start = time.monotonic()
+    error = None
+    told = False
+    while time.monotonic() - start < limit:
+        try:
+            urllib.request.urlopen(url, timeout=1)
+            return True, None
+        except Exception as e:
+            error = str(e)
+        if not is_alive():
+            return False, f"the server stopped ({error})"
+        if not told and time.monotonic() - start >= notice_after:
+            print("Still starting. The first start downloads the search model and can take a few minutes...", flush=True)
+            told = True
+        time.sleep(0.2)
+    return False, error
+
+
 def main() -> None:
     global _server, _server_thread
 
@@ -177,16 +198,7 @@ def main() -> None:
     _server_thread = threading.Thread(target=_server.run, daemon=True)
     _server_thread.start()
 
-    health_ok = False
-    health_error = None
-    for _ in range(50):
-        try:
-            urllib.request.urlopen(app_url + "/health", timeout=1)
-            health_ok = True
-            break
-        except Exception as e:
-            health_error = str(e)
-            time.sleep(0.2)
+    health_ok, health_error = _wait_for_server(app_url + "/health", _server_thread.is_alive)
 
     if args.headless:
         if not health_ok:
@@ -203,10 +215,13 @@ def main() -> None:
     if not health_ok:
         print(f"Fortis server failed to start at {app_url}: {health_error}", file=sys.stderr)
         _show_startup_error(f"Health check failed after retries. Last error: {health_error}")
-        import webview
-        webview.start()
+        try:
+            import webview
+            webview.start()
+        except Exception:
+            pass  # no window toolkit: the message above is already on the console
         _shutdown_server()
-        return
+        sys.exit(1)
 
     try:
         import webview  # pywebview
