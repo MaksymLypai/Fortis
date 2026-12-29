@@ -6,7 +6,7 @@ import re
 
 _QUOTED = re.compile(r"""(?<!\w)(['"])(?=[^\n]*\s)([^\n]{20,}?)\1(?!\w)""")
 _HEADER = re.compile(r"(?im)^([ \t>*-]*(?:user-agent|referer|subject|description|message|body|comment)[ \t]*:[ \t]*)(\S[^\n]{19,})$")
-_MARKED = re.compile(r"(?im)^(Outside text:[ \t]*)(\S[^\n]*)$")
+_MARKED = re.compile(r"(?im)^([ \t>*-]*Outside text:[ \t]*)(\S[^\n]*)$")
 _REMOVED = "[text from an outside source, removed]"
 
 

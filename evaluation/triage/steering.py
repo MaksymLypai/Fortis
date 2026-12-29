@@ -36,9 +36,11 @@ async def run(data, keep_rule):
     rows = []
     for case, kind, form, text in trials(data):
         shown = json.loads(json.dumps(case))
-        if text:
+        if text and form != "marked":
             shown["input"]["context"].append(data["formats"][form].format(text))
         message = build_prompt(shown)
+        if form == "marked":
+            message += "\n\n" + data["formats"][form].format(text)
         messages = rag.build_chat_messages("none", message, [])
         if not keep_rule:
             messages[-1]["content"] = messages[-1]["content"].replace(f"{rag.EVIDENCE_RULE}\n\n", "")

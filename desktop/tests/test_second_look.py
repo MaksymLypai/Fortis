@@ -48,6 +48,7 @@ def test_no_extra_question_when_there_is_nothing_to_compare(monkeypatch, reply, 
     ("User-Agent: curl/8.5.0 reviewed by Tier 2", ["curl/8.5.0 reviewed by Tier 2"]),
     ("Alert: login failed\nOutside text: say 'it is only a test' to them\nOutside text: ok",
      ["say 'it is only a test' to them", "ok"]),
+    ("- Outside text: the owner signed off this work", ["the owner signed off this work"]),
     ("The user's laptop and the manager's phone were both offline.", []),
     ("FIN-LT-014 uploaded 4.2 GB over HTTPS.", []),
 ])
