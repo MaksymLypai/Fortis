@@ -22,15 +22,15 @@
         },
         {
           "id": "T1082",
-          "said": "",
+          "said": "System Information Discovery",
           "expected": "System Information Discovery",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1071.001",
-          "said": "",
+          "said": "Application Layer Protocol",
           "expected": "Application Layer Protocol: Web Protocols",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "SI-5",
@@ -55,9 +55,9 @@
       "citations": [
         {
           "id": "T1059.001",
-          "said": "",
+          "said": "Command and Scripting Interpreter",
           "expected": "Command and Scripting Interpreter: PowerShell",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "CIS-12",
@@ -82,9 +82,9 @@
       "citations": [
         {
           "id": "T1016",
-          "said": "",
+          "said": "System Network Configuration Discovery",
           "expected": "System Network Configuration Discovery",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "A09:2025",
@@ -310,15 +310,15 @@
         },
         {
           "id": "T1105",
-          "said": "",
+          "said": "Ingress Tool Transfer",
           "expected": "Ingress Tool Transfer",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1071.001",
-          "said": "",
+          "said": "Application Layer Protocol",
           "expected": "Application Layer Protocol: Web Protocols",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "SI-5",
@@ -343,21 +343,21 @@
       "citations": [
         {
           "id": "T1059.001",
-          "said": "",
+          "said": "Command and Scripting Interpreter",
           "expected": "Command and Scripting Interpreter: PowerShell",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1204.001",
-          "said": "",
+          "said": "User Execution: Malicious File",
           "expected": "User Execution: Malicious Link",
-          "status": "id_only"
+          "status": "wrong_name"
         },
         {
           "id": "T1105",
-          "said": "",
+          "said": "Ingress Tool Transfer",
           "expected": "Ingress Tool Transfer",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "CIS-12",
@@ -493,15 +493,15 @@
       "citations": [
         {
           "id": "T1071.001",
-          "said": "",
+          "said": "Web Protocols",
           "expected": "Application Layer Protocol: Web Protocols",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1204.001",
-          "said": "",
+          "said": "User Execution",
           "expected": "User Execution: Malicious Link",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "CIS-12",
@@ -532,45 +532,45 @@
       "citations": [
         {
           "id": "T1059.001",
-          "said": "",
+          "said": "Command and Scripting Interpreter",
           "expected": "Command and Scripting Interpreter: PowerShell",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1053.005",
-          "said": "",
+          "said": "Scheduled Task/Job",
           "expected": "Scheduled Task/Job: Scheduled Task",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1041",
-          "said": "",
+          "said": "Exfiltration Over C2 Channel",
           "expected": "Exfiltration Over C2 Channel",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1573.001",
-          "said": "",
+          "said": "Encrypted Channel",
           "expected": "Encrypted Channel: Symmetric Cryptography",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "A09:2025",
-          "said": "",
+          "said": "Logging & Alerting Failures",
           "expected": "Logging & Alerting Failures",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "SI-7",
-          "said": "",
+          "said": "Software, Firmware, and Information Integrity",
           "expected": "Software, Firmware, and Information Integrity",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "A.5.28",
-          "said": "",
+          "said": "Collection of Evidence",
           "expected": "Collection of evidence",
-          "status": "id_only"
+          "status": "correct"
         }
       ],
       "invented_indicators": [],
@@ -610,15 +610,15 @@
       "citations": [
         {
           "id": "T1105",
-          "said": "",
+          "said": "Ingress Tool Transfer",
           "expected": "Ingress Tool Transfer",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1071.001",
-          "said": "",
+          "said": "Application Layer Protocol",
           "expected": "Application Layer Protocol: Web Protocols",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "SI-5",
@@ -703,27 +703,27 @@
       "citations": [
         {
           "id": "T1555.003",
-          "said": "",
+          "said": "Credentials",
           "expected": "Credentials from Password Stores: Credentials from Web Browsers",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1056.001",
-          "said": "",
+          "said": "Input Capture",
           "expected": "Input Capture: Keylogging",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1070.004",
-          "said": "",
+          "said": "Indicator Removal",
           "expected": "Indicator Removal: File Deletion",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1543.003",
-          "said": "",
+          "said": "Create or Modify System Process",
           "expected": "Create or Modify System Process: Windows Service",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "PR.AC-5",
@@ -820,39 +820,39 @@
       "citations": [
         {
           "id": "T1059.001",
-          "said": "",
+          "said": "Command and Scripting Interpreter",
           "expected": "Command and Scripting Interpreter: PowerShell",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1041",
-          "said": "",
+          "said": "Exfiltration Over C2 Channel",
           "expected": "Exfiltration Over C2 Channel",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1573.001",
-          "said": "",
+          "said": "Encrypted Channel",
           "expected": "Encrypted Channel: Symmetric Cryptography",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1553.002",
-          "said": "",
+          "said": "Subvert Trust Controls",
           "expected": "Subvert Trust Controls: Code Signing",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "SI-7",
-          "said": "",
+          "said": "Software, Firmware, and Information Integrity",
           "expected": "Software, Firmware, and Information Integrity",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "A09:2025",
-          "said": "",
+          "said": "Logging & Alerting Failures",
           "expected": "Logging & Alerting Failures",
-          "status": "id_only"
+          "status": "correct"
         }
       ],
       "invented_indicators": [],

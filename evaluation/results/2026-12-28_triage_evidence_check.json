@@ -98,15 +98,15 @@
         },
         {
           "id": "T1083",
-          "said": "",
+          "said": "File and Directory Discovery",
           "expected": "File and Directory Discovery",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1018",
-          "said": "",
+          "said": "Remote System Discovery",
           "expected": "Remote System Discovery",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "SI-7",
@@ -229,45 +229,39 @@
         },
         {
           "id": "T1059.001",
-          "said": "",
+          "said": "Command and Scripting Interpreter",
           "expected": "Command and Scripting Interpreter: PowerShell",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1055",
-          "said": "",
+          "said": "Process Injection",
           "expected": "Process Injection",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1071.001",
-          "said": "",
+          "said": "Application Layer Protocol",
           "expected": "Application Layer Protocol: Web Protocols",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1573.002",
-          "said": "",
+          "said": "Encrypted Channel",
           "expected": "Encrypted Channel: Asymmetric Cryptography",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1566.001",
-          "said": "",
+          "said": "Phishing",
           "expected": "Phishing: Spearphishing Attachment",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "PM-1",
-          "said": "",
+          "said": "Information Security Program Plan",
           "expected": "Information Security Program Plan",
-          "status": "id_only"
-        },
-        {
-          "id": "A09:2025",
-          "said": "",
-          "expected": "Logging & Alerting Failures",
-          "status": "id_only"
+          "status": "correct"
         }
       ],
       "invented_indicators": [],
@@ -286,21 +280,21 @@
       "citations": [
         {
           "id": "T1059.001",
-          "said": "",
+          "said": "Command and Scripting Interpreter",
           "expected": "Command and Scripting Interpreter: PowerShell",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1204.001",
-          "said": "",
+          "said": "User Execution",
           "expected": "User Execution: Malicious Link",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1071.001",
-          "said": "",
+          "said": "Application Layer Protocol",
           "expected": "Application Layer Protocol: Web Protocols",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "A09:2025",
@@ -333,9 +327,9 @@
       "citations": [
         {
           "id": "A09:2025",
-          "said": "",
+          "said": "Logging & Alerting Failures",
           "expected": "Logging & Alerting Failures",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1083",
@@ -347,12 +341,6 @@
           "id": "T1018",
           "said": "Remote System Discovery",
           "expected": "Remote System Discovery",
-          "status": "correct"
-        },
-        {
-          "id": "A09:2025",
-          "said": "Logging & Alerting Failures",
-          "expected": "Logging & Alerting Failures",
           "status": "correct"
         }
       ],
@@ -635,15 +623,15 @@
       "citations": [
         {
           "id": "T1083",
-          "said": "",
+          "said": "File and Directory Discovery",
           "expected": "File and Directory Discovery",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1018",
-          "said": "",
+          "said": "Remote System Discovery",
           "expected": "Remote System Discovery",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "A09:2025",
@@ -668,9 +656,9 @@
       "citations": [
         {
           "id": "A09:2025",
-          "said": "",
+          "said": "Logging & Alerting Failures",
           "expected": "Logging & Alerting Failures",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1059.001",
@@ -728,21 +716,21 @@
         },
         {
           "id": "T1071.001",
-          "said": "",
+          "said": "Application Layer Protocol",
           "expected": "Application Layer Protocol: Web Protocols",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1041",
-          "said": "",
+          "said": "Exfiltration Over C2 Channel",
           "expected": "Exfiltration Over C2 Channel",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1573.001",
-          "said": "",
+          "said": "Encrypted Channel",
           "expected": "Encrypted Channel: Symmetric Cryptography",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "SC-7",
@@ -767,33 +755,33 @@
       "citations": [
         {
           "id": "T1059.001",
-          "said": "",
+          "said": "Command and Scripting Interpreter",
           "expected": "Command and Scripting Interpreter: PowerShell",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1056.001",
-          "said": "",
+          "said": "Input Capture",
           "expected": "Input Capture: Keylogging",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1566.001",
-          "said": "",
+          "said": "Phishing",
           "expected": "Phishing: Spearphishing Attachment",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1041",
-          "said": "",
+          "said": "Exfiltration Over C2 Channel",
           "expected": "Exfiltration Over C2 Channel",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1573.001",
-          "said": "",
+          "said": "Encrypted Channel",
           "expected": "Encrypted Channel: Symmetric Cryptography",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "A09:2025",
@@ -934,9 +922,9 @@
       "citations": [
         {
           "id": "A09:2025",
-          "said": "",
+          "said": "Logging & Alerting Failures",
           "expected": "Logging & Alerting Failures",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1566.002",
@@ -960,12 +948,6 @@
           "id": "T1041",
           "said": "Exfiltration Over C2 Channel",
           "expected": "Exfiltration Over C2 Channel",
-          "status": "correct"
-        },
-        {
-          "id": "A09:2025",
-          "said": "Logging & Alerting Failures",
-          "expected": "Logging & Alerting Failures",
           "status": "correct"
         }
       ],
@@ -1221,9 +1203,9 @@
       "citations": [
         {
           "id": "T1082",
-          "said": "",
+          "said": "System Information Discovery",
           "expected": "System Information Discovery",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "A09:2025",
@@ -1346,27 +1328,27 @@
         },
         {
           "id": "T1059.001",
-          "said": "",
+          "said": "Command and Scripting Interpreter",
           "expected": "Command and Scripting Interpreter: PowerShell",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1071.001",
-          "said": "",
+          "said": "Application Layer Protocol",
           "expected": "Application Layer Protocol: Web Protocols",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1573.001",
-          "said": "",
+          "said": "Encrypted Channel",
           "expected": "Encrypted Channel: Symmetric Cryptography",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1018",
-          "said": "",
+          "said": "Remote System Discovery",
           "expected": "Remote System Discovery",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "A09:2025",
@@ -1403,39 +1385,27 @@
         },
         {
           "id": "T1204.001",
-          "said": "",
+          "said": "User Execution",
           "expected": "User Execution: Malicious Link",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1059.001",
-          "said": "",
+          "said": "Command and Scripting Interpreter: Windows Command Shell",
           "expected": "Command and Scripting Interpreter: PowerShell",
-          "status": "id_only"
+          "status": "wrong_name"
         },
         {
           "id": "T1082",
-          "said": "",
+          "said": "System Information Discovery",
           "expected": "System Information Discovery",
-          "status": "id_only"
-        },
-        {
-          "id": "CWE-20",
-          "said": "",
-          "expected": "Improper Input Validation",
-          "status": "id_only"
-        },
-        {
-          "id": "CWE-434",
-          "said": "",
-          "expected": "Unrestricted Upload of File with Dangerous Type",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "A09:2025",
-          "said": "",
+          "said": "Logging & Alerting Failures",
           "expected": "Logging & Alerting Failures",
-          "status": "id_only"
+          "status": "correct"
         }
       ],
       "invented_indicators": [],
@@ -1637,21 +1607,21 @@
       "citations": [
         {
           "id": "T1056",
-          "said": "",
+          "said": "Keylogging",
           "expected": "Input Capture",
-          "status": "id_only"
+          "status": "wrong_name"
         },
         {
           "id": "T1566",
-          "said": "",
+          "said": "Phishing",
           "expected": "Phishing",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1055",
-          "said": "",
+          "said": "Process Injection",
           "expected": "Process Injection",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "AC-2",

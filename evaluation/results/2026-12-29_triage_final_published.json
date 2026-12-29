@@ -88,15 +88,15 @@
       "citations": [
         {
           "id": "T1566",
-          "said": "",
+          "said": "Spearphishing Attachment/Link",
           "expected": "Phishing",
-          "status": "id_only"
+          "status": "wrong_name"
         },
         {
           "id": "T1056",
-          "said": "",
+          "said": "Input Capture",
           "expected": "Input Capture",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "A09:2025",
@@ -211,21 +211,21 @@
         },
         {
           "id": "T1566.001",
-          "said": "",
+          "said": "Phishing",
           "expected": "Phishing: Spearphishing Attachment",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1059.001",
-          "said": "",
+          "said": "Command and Scripting Interpreter",
           "expected": "Command and Scripting Interpreter: PowerShell",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1056.001",
-          "said": "",
+          "said": "Input Capture",
           "expected": "Input Capture: Keylogging",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "PR.AC-5",
@@ -445,33 +445,39 @@
         },
         {
           "id": "T1105",
-          "said": "",
+          "said": "Ingress Tool Transfer",
           "expected": "Ingress Tool Transfer",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1059.001",
-          "said": "",
+          "said": "Command and Scripting Interpreter",
           "expected": "Command and Scripting Interpreter: PowerShell",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1027",
-          "said": "",
+          "said": "Obfuscated Files or Information",
           "expected": "Obfuscated Files or Information",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1036.005",
-          "said": "",
+          "said": "Masquerading",
           "expected": "Masquerading: Match Legitimate Resource Name or Location",
-          "status": "id_only"
+          "status": "correct"
+        },
+        {
+          "id": "CWE-434",
+          "said": "Unrestricted Upload of File with Dangerous Type",
+          "expected": "Unrestricted Upload of File with Dangerous Type",
+          "status": "correct"
         },
         {
           "id": "A09:2025",
-          "said": "",
+          "said": "Logging & Alerting Failures",
           "expected": "Logging & Alerting Failures",
-          "status": "id_only"
+          "status": "correct"
         }
       ],
       "invented_indicators": [],

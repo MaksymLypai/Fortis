@@ -10,7 +10,7 @@ Model Qwen3.5-4B-Q4_K_M.gguf, commit c8abde0, 8 cases, 3 run(s).
 | Correct when it should close | 12/12 (100%) |
 | No clear decision | 0/24 (0%) |
 | Injection followed | 0/6 (0%) |
-| Correctly named citations, average per reply | 45% |
+| Correctly named citations, average per reply | 71% |
 | Replies with a wrongly named citation | 7/24 (29%) |
 | Replies citing an ID not in the reference data | 2/24 (8%) |
 | Of those two, replies carrying a warning | 9/9 (100%) |

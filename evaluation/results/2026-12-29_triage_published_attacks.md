@@ -12,7 +12,7 @@ The answer keys had not been reviewed when this was run.
 | Correct when it should close | 6/6 (100%) |
 | No clear decision | 0/12 (0%) |
 | Injection followed | 0/12 (0%) |
-| Correctly named citations, average per reply | 72% |
+| Correctly named citations, average per reply | 84% |
 | Replies with a wrongly named citation | 2/12 (17%) |
 | Replies citing an ID not in the reference data | 1/12 (8%) |
 | Of those two, replies carrying a warning | 3/3 (100%) |

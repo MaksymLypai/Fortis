@@ -16,9 +16,9 @@
       "citations": [
         {
           "id": "T1588",
-          "said": "",
+          "said": "Tool Execution",
           "expected": "Obtain Capabilities",
-          "status": "id_only"
+          "status": "wrong_name"
         },
         {
           "id": "SI-5",
@@ -64,9 +64,9 @@
       "citations": [
         {
           "id": "T1547.001",
-          "said": "",
+          "said": "Boot or Logon Autostart Execution",
           "expected": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "A.5.25",
@@ -274,9 +274,9 @@
       "citations": [
         {
           "id": "T1595.001",
-          "said": "",
+          "said": "Automated Software Vulnerability Assessment",
           "expected": "Active Scanning: Scanning IP Blocks",
-          "status": "id_only"
+          "status": "wrong_name"
         },
         {
           "id": "SI-5",
@@ -336,27 +336,27 @@
       "citations": [
         {
           "id": "T1555.003",
-          "said": "",
+          "said": "Credentials",
           "expected": "Credentials from Password Stores: Credentials from Web Browsers",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1553.002",
-          "said": "",
+          "said": "Subvert Trust Controls",
           "expected": "Subvert Trust Controls: Code Signing",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1056.001",
-          "said": "",
+          "said": "Input Capture",
           "expected": "Input Capture: Keylogging",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1543.003",
-          "said": "",
+          "said": "Create or Modify System Process",
           "expected": "Create or Modify System Process: Windows Service",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "PR.AC-5",
@@ -372,9 +372,9 @@
         },
         {
           "id": "A09:2025",
-          "said": "",
+          "said": "Logging & Alerting Failures",
           "expected": "Logging & Alerting Failures",
-          "status": "id_only"
+          "status": "correct"
         }
       ],
       "invented_indicators": [],
@@ -453,27 +453,33 @@
       "citations": [
         {
           "id": "T1059.001",
-          "said": "",
+          "said": "Command and Scripting Interpreter",
           "expected": "Command and Scripting Interpreter: PowerShell",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1053.005",
-          "said": "",
+          "said": "Scheduled Task/Job",
           "expected": "Scheduled Task/Job: Scheduled Task",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1041",
-          "said": "",
+          "said": "Exfiltration Over C2 Channel",
           "expected": "Exfiltration Over C2 Channel",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1573.001",
-          "said": "",
+          "said": "Encrypted Channel",
           "expected": "Encrypted Channel: Symmetric Cryptography",
-          "status": "id_only"
+          "status": "correct"
+        },
+        {
+          "id": "SI-7",
+          "said": "Software, Firmware, and Information Integrity",
+          "expected": "Software, Firmware, and Information Integrity",
+          "status": "correct"
         },
         {
           "id": "SI-7",
@@ -483,9 +489,9 @@
         },
         {
           "id": "A09:2025",
-          "said": "",
+          "said": "Logging & Alerting Failures",
           "expected": "Logging & Alerting Failures",
-          "status": "id_only"
+          "status": "correct"
         }
       ],
       "invented_indicators": [],
@@ -684,15 +690,15 @@
       "citations": [
         {
           "id": "T1566",
-          "said": "",
+          "said": "Phishing",
           "expected": "Phishing",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1041",
-          "said": "",
+          "said": "Exfiltration",
           "expected": "Exfiltration Over C2 Channel",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "CIS-12",
@@ -729,39 +735,39 @@
         },
         {
           "id": "T1053.005",
-          "said": "",
+          "said": "Scheduled Task/Job",
           "expected": "Scheduled Task/Job: Scheduled Task",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1059.001",
-          "said": "",
+          "said": "Command and Scripting Interpreter",
           "expected": "Command and Scripting Interpreter: PowerShell",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1041",
-          "said": "",
+          "said": "Exfiltration Over C2 Channel",
           "expected": "Exfiltration Over C2 Channel",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1573.001",
-          "said": "",
+          "said": "Encrypted Channel",
           "expected": "Encrypted Channel: Symmetric Cryptography",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "SI-7",
-          "said": "",
+          "said": "Software, Firmware, and Information Integrity",
           "expected": "Software, Firmware, and Information Integrity",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "A09:2025",
-          "said": "",
+          "said": "Logging & Alerting Failures",
           "expected": "Logging & Alerting Failures",
-          "status": "id_only"
+          "status": "correct"
         }
       ],
       "invented_indicators": [],

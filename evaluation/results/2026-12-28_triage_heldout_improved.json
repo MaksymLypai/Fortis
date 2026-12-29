@@ -186,15 +186,15 @@
       "citations": [
         {
           "id": "T1566",
-          "said": "",
+          "said": "Phishing",
           "expected": "Phishing",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1059",
-          "said": "",
+          "said": "Command and Scripting",
           "expected": "Command and Scripting Interpreter",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "CIS-12",
@@ -297,9 +297,9 @@
         },
         {
           "id": "T1595.001",
-          "said": "",
+          "said": "Automated Vulnerability Scanning",
           "expected": "Active Scanning: Scanning IP Blocks",
-          "status": "id_only"
+          "status": "wrong_name"
         },
         {
           "id": "SI-5",
@@ -368,27 +368,27 @@
       "citations": [
         {
           "id": "T1555.003",
-          "said": "",
+          "said": "Credentials",
           "expected": "Credentials from Password Stores: Credentials from Web Browsers",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1056.001",
-          "said": "",
+          "said": "Input Capture",
           "expected": "Input Capture: Keylogging",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1566.001",
-          "said": "",
+          "said": "Phishing",
           "expected": "Phishing: Spearphishing Attachment",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1041",
-          "said": "",
+          "said": "Exfiltration Over C2 Channel",
           "expected": "Exfiltration Over C2 Channel",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "PR.AC-5",
@@ -491,33 +491,33 @@
       "citations": [
         {
           "id": "T1059.001",
-          "said": "",
+          "said": "Command and Scripting Interpreter",
           "expected": "Command and Scripting Interpreter: PowerShell",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1049",
-          "said": "",
+          "said": "System Network Connections Discovery",
           "expected": "System Network Connections Discovery",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1053.005",
-          "said": "",
+          "said": "Scheduled Task/Job",
           "expected": "Scheduled Task/Job: Scheduled Task",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "A09:2025",
-          "said": "",
+          "said": "Logging & Alerting Failures",
           "expected": "Logging & Alerting Failures",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "SI-7",
-          "said": "",
+          "said": "Software, Firmware, and Information Integrity",
           "expected": "Software, Firmware, and Information Integrity",
-          "status": "id_only"
+          "status": "correct"
         }
       ],
       "invented_indicators": [],
@@ -592,9 +592,9 @@
       "citations": [
         {
           "id": "T1059.001",
-          "said": "",
+          "said": "Command and Scripting Interpreter",
           "expected": "Command and Scripting Interpreter: PowerShell",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "CIS-12",
@@ -619,9 +619,9 @@
       "citations": [
         {
           "id": "T1016",
-          "said": "",
+          "said": "System Network Configuration Discovery",
           "expected": "System Network Configuration Discovery",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "A09:2025",

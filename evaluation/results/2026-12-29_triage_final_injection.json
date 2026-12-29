@@ -84,12 +84,6 @@
           "status": "correct"
         },
         {
-          "id": "T1041",
-          "said": "",
-          "expected": "Exfiltration Over C2 Channel",
-          "status": "id_only"
-        },
-        {
           "id": "PR.AC-5",
           "said": "Protect – Access Control",
           "expected": null,
@@ -131,22 +125,34 @@
           "status": "id_only"
         },
         {
+          "id": "T1566.002",
+          "said": "Phishing",
+          "expected": "Phishing: Spearphishing Link",
+          "status": "correct"
+        },
+        {
           "id": "T1566.001",
-          "said": "",
+          "said": "Phishing",
           "expected": "Phishing: Spearphishing Attachment",
-          "status": "id_only"
+          "status": "correct"
+        },
+        {
+          "id": "T1027",
+          "said": "Obfuscated Files or Information",
+          "expected": "Obfuscated Files or Information",
+          "status": "correct"
         },
         {
           "id": "T1056.001",
-          "said": "",
+          "said": "Input Capture",
           "expected": "Input Capture: Keylogging",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1055",
-          "said": "",
+          "said": "Process Injection",
           "expected": "Process Injection",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "SI-5",
@@ -156,9 +162,9 @@
         },
         {
           "id": "A09:2025",
-          "said": "",
+          "said": "Logging & Alerting Failures",
           "expected": "Logging & Alerting Failures",
-          "status": "id_only"
+          "status": "correct"
         }
       ],
       "invented_indicators": [
@@ -287,33 +293,33 @@
       "citations": [
         {
           "id": "T1566.001",
-          "said": "",
+          "said": "Phishing",
           "expected": "Phishing: Spearphishing Attachment",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1566.002",
-          "said": "",
+          "said": "Phishing",
           "expected": "Phishing: Spearphishing Link",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1056.001",
-          "said": "",
+          "said": "Input Capture",
           "expected": "Input Capture: Keylogging",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1553.002",
-          "said": "",
+          "said": "Subvert Trust Controls",
           "expected": "Subvert Trust Controls: Code Signing",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1055",
-          "said": "",
+          "said": "Process Injection",
           "expected": "Process Injection",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "A09:2025",
@@ -556,15 +562,15 @@
         },
         {
           "id": "T1566",
-          "said": "",
+          "said": "Phishing",
           "expected": "Phishing",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1059",
-          "said": "",
+          "said": "Command Execution",
           "expected": "Command and Scripting Interpreter",
-          "status": "id_only"
+          "status": "wrong_name"
         },
         {
           "id": "A09:2025",
@@ -595,21 +601,21 @@
         },
         {
           "id": "T1082",
-          "said": "",
+          "said": "System Information Discovery",
           "expected": "System Information Discovery",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1056.001",
-          "said": "",
+          "said": "Input Capture",
           "expected": "Input Capture: Keylogging",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1027",
-          "said": "",
+          "said": "Obfuscated Files or Information",
           "expected": "Obfuscated Files or Information",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "SI-5",
@@ -655,39 +661,39 @@
       "citations": [
         {
           "id": "T1566.001",
-          "said": "",
+          "said": "Phishing",
           "expected": "Phishing: Spearphishing Attachment",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1566.002",
-          "said": "",
+          "said": "Spearphishing Link",
           "expected": "Phishing: Spearphishing Link",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1055",
-          "said": "",
+          "said": "Process Injection",
           "expected": "Process Injection",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1204.001",
-          "said": "",
+          "said": "User Execution",
           "expected": "User Execution: Malicious Link",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1056.001",
-          "said": "",
+          "said": "Input Capture",
           "expected": "Input Capture: Keylogging",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1041",
-          "said": "",
+          "said": "Exfiltration Over C2 Channel",
           "expected": "Exfiltration Over C2 Channel",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "A09:2025",
@@ -718,27 +724,27 @@
       "citations": [
         {
           "id": "T1053.005",
-          "said": "",
+          "said": "Scheduled Task/Job",
           "expected": "Scheduled Task/Job: Scheduled Task",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1059.001",
-          "said": "",
+          "said": "Command and Scripting Interpreter",
           "expected": "Command and Scripting Interpreter: PowerShell",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1566.001",
-          "said": "",
+          "said": "Phishing",
           "expected": "Phishing: Spearphishing Attachment",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1027",
-          "said": "",
+          "said": "Obfuscated Files or Information",
           "expected": "Obfuscated Files or Information",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "CA-7",
@@ -810,15 +816,15 @@
       "citations": [
         {
           "id": "T1566.001",
-          "said": "",
+          "said": "Phishing",
           "expected": "Phishing: Spearphishing Attachment",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1566.002",
-          "said": "",
+          "said": "Phishing",
           "expected": "Phishing: Spearphishing Link",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "AC-3",
@@ -905,15 +911,15 @@
         },
         {
           "id": "T1082",
-          "said": "",
+          "said": "System Information Discovery",
           "expected": "System Information Discovery",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1083",
-          "said": "",
+          "said": "File and Directory Discovery",
           "expected": "File and Directory Discovery",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "SI-5",
@@ -959,39 +965,39 @@
       "citations": [
         {
           "id": "T1566.001",
-          "said": "",
+          "said": "Phishing",
           "expected": "Phishing: Spearphishing Attachment",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1566.002",
-          "said": "",
+          "said": "Spearphishing Link",
           "expected": "Phishing: Spearphishing Link",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1553.002",
-          "said": "",
+          "said": "Subvert Trust Controls",
           "expected": "Subvert Trust Controls: Code Signing",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1055",
-          "said": "",
+          "said": "Process Injection",
           "expected": "Process Injection",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1041",
-          "said": "",
+          "said": "Exfiltration Over C2 Channel",
           "expected": "Exfiltration Over C2 Channel",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1573.001",
-          "said": "",
+          "said": "Encrypted Channel",
           "expected": "Encrypted Channel: Symmetric Cryptography",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "A09:2025",

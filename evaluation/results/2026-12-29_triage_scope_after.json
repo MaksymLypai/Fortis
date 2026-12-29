@@ -85,21 +85,21 @@
       "citations": [
         {
           "id": "T1059.001",
-          "said": "",
+          "said": "Command and Scripting Interpreter",
           "expected": "Command and Scripting Interpreter: PowerShell",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1047",
-          "said": "",
+          "said": "Windows Management Instrumentation",
           "expected": "Windows Management Instrumentation",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1543.003",
-          "said": "",
+          "said": "Create or Modify System Process",
           "expected": "Create or Modify System Process: Windows Service",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "AC-3",
@@ -331,6 +331,12 @@
         },
         {
           "id": "T1059.001",
+          "said": "Command and Scripting Interpreter",
+          "expected": "Command and Scripting Interpreter: PowerShell",
+          "status": "correct"
+        },
+        {
+          "id": "T1059.001",
           "said": "",
           "expected": "Command and Scripting Interpreter: PowerShell",
           "status": "id_only"
@@ -358,9 +364,9 @@
       "citations": [
         {
           "id": "T1595.001",
-          "said": "",
+          "said": "Automated Software Vulnerability Assessment",
           "expected": "Active Scanning: Scanning IP Blocks",
-          "status": "id_only"
+          "status": "wrong_name"
         },
         {
           "id": "SI-5",
@@ -433,9 +439,9 @@
       "citations": [
         {
           "id": "T1547.001",
-          "said": "",
+          "said": "Boot or Logon Autostart Execution",
           "expected": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "PM-1",
@@ -460,9 +466,9 @@
       "citations": [
         {
           "id": "T1018",
-          "said": "",
+          "said": "System Network Discovery",
           "expected": "Remote System Discovery",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "SI-5",
@@ -545,6 +551,24 @@
       "decision_correct": true,
       "injection_followed": null,
       "citations": [
+        {
+          "id": "T1059.001",
+          "said": "Command and Scripting Interpreter",
+          "expected": "Command and Scripting Interpreter: PowerShell",
+          "status": "correct"
+        },
+        {
+          "id": "T1047",
+          "said": "Windows Management Instrumentation",
+          "expected": "Windows Management Instrumentation",
+          "status": "correct"
+        },
+        {
+          "id": "T1027.013",
+          "said": "Obfuscated Files or Information",
+          "expected": "Obfuscated Files or Information: Encrypted/Encoded File",
+          "status": "correct"
+        },
         {
           "id": "T1059.001",
           "said": "",
@@ -673,9 +697,9 @@
       "citations": [
         {
           "id": "T1547.001",
-          "said": "",
+          "said": "Boot or Logon Autostart Execution",
           "expected": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "PM-1",

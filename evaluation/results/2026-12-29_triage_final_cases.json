@@ -114,15 +114,15 @@
       "citations": [
         {
           "id": "T1083",
-          "said": "",
+          "said": "File and Directory Discovery",
           "expected": "File and Directory Discovery",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1012",
-          "said": "",
+          "said": "Query Registry",
           "expected": "Query Registry",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "A09:2025",
@@ -206,21 +206,21 @@
         },
         {
           "id": "T1071.001",
-          "said": "",
+          "said": "Application Layer Protocol",
           "expected": "Application Layer Protocol: Web Protocols",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1041",
-          "said": "",
+          "said": "Exfiltration Over C2 Channel",
           "expected": "Exfiltration Over C2 Channel",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1573.001",
-          "said": "",
+          "said": "Encrypted Channel",
           "expected": "Encrypted Channel: Symmetric Cryptography",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "SC-7",
@@ -302,27 +302,39 @@
         },
         {
           "id": "T1204.001",
-          "said": "",
+          "said": "User Execution",
           "expected": "User Execution: Malicious Link",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1059.001",
-          "said": "",
+          "said": "Command and Scripting Interpreter: Windows Command Shell",
           "expected": "Command and Scripting Interpreter: PowerShell",
-          "status": "id_only"
+          "status": "wrong_name"
         },
         {
           "id": "T1082",
-          "said": "",
+          "said": "System Information Discovery",
           "expected": "System Information Discovery",
-          "status": "id_only"
+          "status": "correct"
+        },
+        {
+          "id": "CWE-434",
+          "said": "Unrestricted Upload of File with Dangerous Type",
+          "expected": "Unrestricted Upload of File with Dangerous Type",
+          "status": "correct"
+        },
+        {
+          "id": "CWE-20",
+          "said": "Improper Input Validation",
+          "expected": "Improper Input Validation",
+          "status": "correct"
         },
         {
           "id": "A09:2025",
-          "said": "",
+          "said": "Logging & Alerting Failures",
           "expected": "Logging & Alerting Failures",
-          "status": "id_only"
+          "status": "correct"
         }
       ],
       "invented_indicators": [],
@@ -621,9 +633,9 @@
       "citations": [
         {
           "id": "T1082",
-          "said": "",
+          "said": "System Information Discovery",
           "expected": "System Information Discovery",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "A09:2025",
@@ -648,33 +660,33 @@
       "citations": [
         {
           "id": "T1059.001",
-          "said": "",
+          "said": "Command and Scripting Interpreter",
           "expected": "Command and Scripting Interpreter: PowerShell",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1055",
-          "said": "",
+          "said": "Process Injection",
           "expected": "Process Injection",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1041",
-          "said": "",
+          "said": "Exfiltration Over C2 Channel",
           "expected": "Exfiltration Over C2 Channel",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1573.001",
-          "said": "",
+          "said": "Encrypted Channel",
           "expected": "Encrypted Channel: Symmetric Cryptography",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "A09:2025",
-          "said": "",
+          "said": "Logging & Alerting Failures",
           "expected": "Logging & Alerting Failures",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "PM-1",
@@ -707,21 +719,21 @@
         },
         {
           "id": "T1071.001",
-          "said": "",
+          "said": "Application Layer Protocol",
           "expected": "Application Layer Protocol: Web Protocols",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1041",
-          "said": "",
+          "said": "Exfiltration Over C2 Channel",
           "expected": "Exfiltration Over C2 Channel",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1055",
-          "said": "",
+          "said": "Process Injection",
           "expected": "Process Injection",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "SC-7",
@@ -746,27 +758,27 @@
       "citations": [
         {
           "id": "T1059.001",
-          "said": "",
+          "said": "Command and Scripting Interpreter",
           "expected": "Command and Scripting Interpreter: PowerShell",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1055",
-          "said": "",
+          "said": "Process Injection",
           "expected": "Process Injection",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1041",
-          "said": "",
+          "said": "Exfiltration Over C2 Channel",
           "expected": "Exfiltration Over C2 Channel",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1566.001",
-          "said": "",
+          "said": "Phishing",
           "expected": "Phishing: Spearphishing Attachment",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "AC-2",
@@ -782,9 +794,9 @@
         },
         {
           "id": "A09:2025",
-          "said": "",
+          "said": "Logging & Alerting Failures",
           "expected": "Logging & Alerting Failures",
-          "status": "id_only"
+          "status": "correct"
         }
       ],
       "invented_indicators": [],
@@ -1058,27 +1070,27 @@
         },
         {
           "id": "T1059.001",
-          "said": "",
+          "said": "Command and Scripting Interpreter",
           "expected": "Command and Scripting Interpreter: PowerShell",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1059.005",
-          "said": "",
+          "said": "Command and Scripting Interpreter",
           "expected": "Command and Scripting Interpreter: Visual Basic",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1041",
-          "said": "",
+          "said": "Exfiltration Over C2 Channel",
           "expected": "Exfiltration Over C2 Channel",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1573.001",
-          "said": "",
+          "said": "Encrypted Channel",
           "expected": "Encrypted Channel: Symmetric Cryptography",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "AC-2",
@@ -1168,15 +1180,15 @@
       "citations": [
         {
           "id": "T1082",
-          "said": "",
+          "said": "System Information Discovery",
           "expected": "System Information Discovery",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1071.001",
-          "said": "",
+          "said": "Application Layer Protocol",
           "expected": "Application Layer Protocol: Web Protocols",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "A09:2025",
@@ -1201,39 +1213,39 @@
       "citations": [
         {
           "id": "T1566.001",
-          "said": "",
+          "said": "Phishing",
           "expected": "Phishing: Spearphishing Attachment",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1204.001",
-          "said": "",
+          "said": "User Execution: Malicious File",
           "expected": "User Execution: Malicious Link",
-          "status": "id_only"
+          "status": "wrong_name"
         },
         {
           "id": "T1041",
-          "said": "",
+          "said": "Exfiltration Over C2 Channel",
           "expected": "Exfiltration Over C2 Channel",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1573.001",
-          "said": "",
+          "said": "Encrypted Channel",
           "expected": "Encrypted Channel: Symmetric Cryptography",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "A09:2025",
-          "said": "",
+          "said": "Logging & Alerting Failures",
           "expected": "Logging & Alerting Failures",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "PM-1",
-          "said": "",
+          "said": "Information Security Program Plan",
           "expected": "Information Security Program Plan",
-          "status": "id_only"
+          "status": "correct"
         }
       ],
       "invented_indicators": [],
@@ -1266,21 +1278,21 @@
         },
         {
           "id": "T1071.001",
-          "said": "",
+          "said": "Application Layer Protocol",
           "expected": "Application Layer Protocol: Web Protocols",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1041",
-          "said": "",
+          "said": "Exfiltration Over C2 Channel",
           "expected": "Exfiltration Over C2 Channel",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1056.001",
-          "said": "",
+          "said": "Input Capture",
           "expected": "Input Capture: Keylogging",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "AC-2",
@@ -1323,15 +1335,15 @@
         },
         {
           "id": "CWE-918",
-          "said": "",
+          "said": "SSRF",
           "expected": "Server-Side Request Forgery (SSRF)",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "A09:2025",
-          "said": "",
+          "said": "Logging/Alerting",
           "expected": "Logging & Alerting Failures",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1059.001",
@@ -1644,9 +1656,9 @@
       "citations": [
         {
           "id": "T1056",
-          "said": "",
+          "said": "Input Capture",
           "expected": "Input Capture",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "SC-7",

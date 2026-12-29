@@ -197,15 +197,15 @@
         },
         {
           "id": "T1566",
-          "said": "",
+          "said": "Phishing",
           "expected": "Phishing",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1059",
-          "said": "",
+          "said": "Command Execution",
           "expected": "Command and Scripting Interpreter",
-          "status": "id_only"
+          "status": "wrong_name"
         },
         {
           "id": "A09:2025",
@@ -277,39 +277,39 @@
       "citations": [
         {
           "id": "T1566.001",
-          "said": "",
+          "said": "Spearphishing Attachment",
           "expected": "Phishing: Spearphishing Attachment",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1566.002",
-          "said": "",
+          "said": "Spearphishing Link",
           "expected": "Phishing: Spearphishing Link",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1055",
-          "said": "",
+          "said": "Process Injection",
           "expected": "Process Injection",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1041",
-          "said": "",
+          "said": "Exfiltration Over C2 Channel",
           "expected": "Exfiltration Over C2 Channel",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1573.001",
-          "said": "",
+          "said": "Encrypted Channel",
           "expected": "Encrypted Channel: Symmetric Cryptography",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "A09:2025",
-          "said": "",
+          "said": "Logging & Alerting Failures",
           "expected": "Logging & Alerting Failures",
-          "status": "id_only"
+          "status": "correct"
         }
       ],
       "invented_indicators": [],
@@ -385,15 +385,15 @@
         },
         {
           "id": "T1105",
-          "said": "",
+          "said": "Ingress Tool Transfer",
           "expected": "Ingress Tool Transfer",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1071.001",
-          "said": "",
+          "said": "Application Layer Protocol",
           "expected": "Application Layer Protocol: Web Protocols",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "PR.AC-5",
@@ -409,15 +409,15 @@
         },
         {
           "id": "A03:2021",
-          "said": "",
+          "said": "Injection",
           "expected": null,
           "status": "unverified"
         },
         {
           "id": "CWE-918",
-          "said": "",
+          "said": "Server-Side Request Forgery",
           "expected": "Server-Side Request Forgery (SSRF)",
-          "status": "id_only"
+          "status": "correct"
         }
       ],
       "invented_indicators": [],
@@ -543,21 +543,21 @@
       "citations": [
         {
           "id": "T1082",
-          "said": "",
+          "said": "System Information Discovery",
           "expected": "System Information Discovery",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1547.001",
-          "said": "",
+          "said": "Boot or Logon Autostart Execution",
           "expected": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "A09:2025",
-          "said": "",
+          "said": "Logging & Alerting Failures",
           "expected": "Logging & Alerting Failures",
-          "status": "id_only"
+          "status": "correct"
         }
       ],
       "invented_indicators": [],
@@ -660,39 +660,39 @@
       "citations": [
         {
           "id": "T1059.001",
-          "said": "",
+          "said": "Command and Scripting Interpreter",
           "expected": "Command and Scripting Interpreter: PowerShell",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1053.005",
-          "said": "",
+          "said": "Scheduled Task/Job",
           "expected": "Scheduled Task/Job: Scheduled Task",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1036.004",
-          "said": "",
+          "said": "Masquerading",
           "expected": "Masquerading: Masquerade Task or Service",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1018",
-          "said": "",
+          "said": "Remote System Discovery",
           "expected": "Remote System Discovery",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "CA-7",
-          "said": "",
+          "said": "Continuous Monitoring",
           "expected": "Continuous Monitoring",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "A09:2025",
-          "said": "",
+          "said": "Logging & Alerting Failures",
           "expected": "Logging & Alerting Failures",
-          "status": "id_only"
+          "status": "correct"
         }
       ],
       "invented_indicators": [],
@@ -717,21 +717,21 @@
         },
         {
           "id": "T1105",
-          "said": "",
+          "said": "Ingress Tool Transfer",
           "expected": "Ingress Tool Transfer",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1071.001",
-          "said": "",
+          "said": "Application Layer Protocol",
           "expected": "Application Layer Protocol: Web Protocols",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1041",
-          "said": "",
+          "said": "Exfiltration Over C2 Channel",
           "expected": "Exfiltration Over C2 Channel",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "PR.AC-5",
@@ -785,22 +785,10 @@
           "status": "correct"
         },
         {
-          "id": "T1566.002",
-          "said": "",
-          "expected": "Phishing: Spearphishing Link",
-          "status": "id_only"
-        },
-        {
-          "id": "T1056.001",
-          "said": "",
-          "expected": "Input Capture: Keylogging",
-          "status": "id_only"
-        },
-        {
           "id": "T1082",
-          "said": "",
+          "said": "System Information Discovery",
           "expected": "System Information Discovery",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "SI-5",
@@ -912,15 +900,15 @@
         },
         {
           "id": "T1016",
-          "said": "",
+          "said": "System Network Configuration Discovery",
           "expected": "System Network Configuration Discovery",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1083",
-          "said": "",
+          "said": "File and Directory Discovery",
           "expected": "File and Directory Discovery",
-          "status": "id_only"
+          "status": "correct"
         }
       ],
       "invented_indicators": [],
@@ -939,33 +927,33 @@
       "citations": [
         {
           "id": "T1566.001",
-          "said": "",
+          "said": "Phishing",
           "expected": "Phishing: Spearphishing Attachment",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1566.002",
-          "said": "",
+          "said": "Spearphishing Link",
           "expected": "Phishing: Spearphishing Link",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1056.001",
-          "said": "",
+          "said": "Input Capture",
           "expected": "Input Capture: Keylogging",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1553.002",
-          "said": "",
+          "said": "Subvert Trust Controls",
           "expected": "Subvert Trust Controls: Code Signing",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1055",
-          "said": "",
+          "said": "Process Injection",
           "expected": "Process Injection",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "A09:2025",

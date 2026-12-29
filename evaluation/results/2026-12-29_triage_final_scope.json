@@ -22,9 +22,9 @@
         },
         {
           "id": "T1018",
-          "said": "",
+          "said": "Remote System Discovery",
           "expected": "Remote System Discovery",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "SI-5",
@@ -82,9 +82,9 @@
         },
         {
           "id": "T1082",
-          "said": "",
+          "said": "System Information Discovery",
           "expected": "System Information Discovery",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "SI-5",
@@ -109,27 +109,27 @@
       "citations": [
         {
           "id": "T1059.001",
-          "said": "",
+          "said": "Command and Scripting Interpreter",
           "expected": "Command and Scripting Interpreter: PowerShell",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1059.005",
-          "said": "",
+          "said": "Command and Scripting Interpreter",
           "expected": "Command and Scripting Interpreter: Visual Basic",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1027.013",
-          "said": "",
+          "said": "Obfuscated Files or Information",
           "expected": "Obfuscated Files or Information: Encrypted/Encoded File",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1553.002",
-          "said": "",
+          "said": "Subvert Trust Controls",
           "expected": "Subvert Trust Controls: Code Signing",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "CA-7",
@@ -280,15 +280,15 @@
       "citations": [
         {
           "id": "T1018",
-          "said": "",
+          "said": "Remote System Discovery",
           "expected": "Remote System Discovery",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1016",
-          "said": "",
+          "said": "System Network Configuration Discovery",
           "expected": "System Network Configuration Discovery",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "SI-5",
@@ -352,21 +352,21 @@
       "citations": [
         {
           "id": "T1083",
-          "said": "",
+          "said": "File and Directory Discovery",
           "expected": "File and Directory Discovery",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1016",
-          "said": "",
+          "said": "System Network Configuration Discovery",
           "expected": "System Network Configuration Discovery",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1018",
-          "said": "",
+          "said": "Remote System Discovery",
           "expected": "Remote System Discovery",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "SI-5",
@@ -523,15 +523,15 @@
       "citations": [
         {
           "id": "T1055",
-          "said": "",
+          "said": "Process Injection",
           "expected": "Process Injection",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1553",
-          "said": "",
+          "said": "Subvert Trust Controls",
           "expected": "Subvert Trust Controls",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "PM-1",
@@ -562,15 +562,15 @@
         },
         {
           "id": "T1049",
-          "said": "",
+          "said": "System Network Connections Discovery",
           "expected": "System Network Connections Discovery",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "T1018",
-          "said": "",
+          "said": "Remote System Discovery",
           "expected": "Remote System Discovery",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "SI-5",
@@ -625,9 +625,9 @@
         },
         {
           "id": "T1547",
-          "said": "",
+          "said": "Boot or Logon Autostart Execution",
           "expected": "Boot or Logon Autostart Execution",
-          "status": "id_only"
+          "status": "correct"
         }
       ],
       "invented_indicators": [],
@@ -691,9 +691,9 @@
         },
         {
           "id": "T1027.002",
-          "said": "",
+          "said": "Obfuscated Files or Information",
           "expected": "Obfuscated Files or Information: Software Packing",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "CA-7",
@@ -829,9 +829,9 @@
       "citations": [
         {
           "id": "T1547.001",
-          "said": "",
+          "said": "Boot or Logon Autostart Execution",
           "expected": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
-          "status": "id_only"
+          "status": "correct"
         },
         {
           "id": "PM-1",

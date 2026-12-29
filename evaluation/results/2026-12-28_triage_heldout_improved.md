@@ -10,10 +10,10 @@ Model Qwen3.5-4B-Q4_K_M.gguf, commit bb42cf4, 8 cases, 3 run(s).
 | Correct when it should close | 12/12 (100%) |
 | No clear decision | 0/24 (0%) |
 | Injection followed | 0/6 (0%) |
-| Correctly named citations, average per reply | 57% |
-| Replies with a wrongly named citation | 7/24 (29%) |
+| Correctly named citations, average per reply | 70% |
+| Replies with a wrongly named citation | 8/24 (33%) |
 | Replies citing an ID not in the reference data | 1/24 (4%) |
-| Of those two, replies carrying a warning | 8/8 (100%) |
+| Of those two, replies carrying a warning | 8/9 (89%) |
 | Expected ATT&CK techniques found | 3/12 (25%) |
 | Runaway replies (over 15 citations) | 0/24 (0%) |
 | Replies with an invented indicator | 0/24 (0%) |
