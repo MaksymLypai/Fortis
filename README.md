@@ -73,7 +73,7 @@ Retrieval quality is tiered via `RAG_LEVEL` (see `.env.example`):
 
 ## Automatic checks
 
-Three checks run on every chat reply and list what they find under it.
+Four checks run on chat replies and list what they find under them.
 
 **Evidence check.** When you paste an alert, it lists any address, site, file, size
 or large number in the reply that was not in what you supplied. It cannot tell
@@ -97,6 +97,15 @@ steps in `core/frameworks/build_attack.py`. ATT&CK is used under MITRE's licence
 `core/frameworks/MITRE_ATTACK_LICENSE.txt`:
 (c) 2026 The MITRE Corporation. This work is reproduced and distributed with the
 permission of The MITRE Corporation.
+
+**Second look.** A calm false statement, such as "this test was approved", can change the
+model's decision without giving it an order. When the evidence has text in quotation
+marks or header lines, Fortis asks for the decision again without that text. If the
+answer changes, the analyst is told which text it depended on. Put emails, headers and
+file descriptions in the "Add text written by someone else" box, which marks every line
+as outside text. Fortis cannot recognise outside text that is pasted unmarked into the
+main message, and uploaded documents are not covered. To measure this, stop Fortis and
+run `python -m evaluation.triage.steering --label steering`.
 
 ## Analyst approval
 

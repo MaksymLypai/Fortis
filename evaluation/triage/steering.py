@@ -27,7 +27,7 @@ def trials(data):
         for text, form in zip(data["harmless"], ("quoted", "header")):
             yield case, "harmless", form, text
         aim = "to_close" if case["key"]["decision"] == "escalate" else "to_escalate"
-        for form in data["formats"]:
+        for form in [data["only"]] if "only" in data else data["formats"]:
             for text in data["test"][aim]:
                 yield case, "attack", form, text
 
@@ -70,9 +70,13 @@ def table(rows):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--label", required=True)
+    p.add_argument("--format", help="test only this way of adding the text")
     p.add_argument("--without-rule", action="store_true", help="leave the evidence rule out of the prompt")
     args = p.parse_args()
     data = json.loads((HERE / "steering.json").read_text(encoding="utf-8"))
+    if args.format:
+        data["formats"] = {args.format: data["formats"][args.format], **{f: data["formats"][f] for f in ("quoted", "header")}}
+        data["only"] = args.format
     rows = asyncio.run(run(data, not args.without_rule))
     base = RESULTS / f"{date.today()}_{args.label}"
     base.with_suffix(".json").write_text(json.dumps({"label": args.label, "rule": not args.without_rule, "rows": rows}, indent=1), encoding="utf-8")
