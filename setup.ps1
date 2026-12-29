@@ -121,6 +121,7 @@ Write-Host "  [ok] Self-tests passed"
 
 Write-Host ""
 Write-Host "  Setup complete. Starting Fortis..." -ForegroundColor Green
-Write-Host "  (First chat message downloads the AI model - about 2.7 GB, one time.)"
+Write-Host "  (To download the AI model, click Model and choose one - about 2.7 GB, one time."
+Write-Host "   Until then, replies are placeholders.)"
 Write-Host ""
 & $venvPy desktop\app.py

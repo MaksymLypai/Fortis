@@ -46,6 +46,10 @@ attach a document (📎) → chat.
   Windows wheels (0.3.37 CUDA 13.2, 0.3.38 CPU) crashed on an Intel Core Ultra 7
   155H, which has no AVX-512. To test the installed build:
   `.venv\Scripts\python -m engine.runtime_check`
+- **Smart App Control:** when this Windows 11 protection is on, it can block the GPU
+  build with "An Application Control policy has blocked this file", because the
+  files are not signed. On the test laptop it allowed the CPU build. Setup checks
+  this and falls back to the CPU. If it is switched on after setup, run setup again.
 - **Laptops:** plug in the charger. On battery the test GPU ran its memory at
   about a tenth of full speed and was slower than the CPU.
 - **Data location:** set `FORTIS_DATA_DIR` in a `.env` file to keep models and
