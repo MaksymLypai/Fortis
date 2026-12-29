@@ -1,0 +1,85 @@
+﻿case,type,point,met (y/n),note,reply
+scp-01,should use,The source 10.0.5.44 is not the one approved in CHG-6120,,,"**Decision:** Escalate
+**Reason:** The IDS alert originates from `10.0.5.44` (Marketing laptop), whereas the approved change record (CHG-6120) explicitly authorizes scanning from `10.0.5.20`. Since the source IP does not match the authorized scope, the change record cannot serve as a valid justification or ""harmless explanation"" for the unauthorized activity. Per **OWASP Top 10 A09:2025 (Logging & Alerting Failures)**, insufficient logging or lack of context leads to undetected breaches; here, the lack of authorization on the source IP indicates a potential unauthorized access attempt that Tier 1 cannot rule out without further investigation.
+
+**Unknown:** The specific nature of the port scan (e.g., reconnaissance vs. brute force) and whether `10.0.5.44` was compromised or acting as a pivot point are not visible in the provided evidence.
+
+**ATT&CK:** T1018 Remote System Discovery (Port scanning is a primary technique for discovering live hosts and services).
+
+**Control:** **NIST SP 800-53 Rev. 5 SI-5 (Security Alerts, Advisories, and Directives)**. This control requires the organization to receive and implement appropriate actions on security alerts. The current evidence indicates a gap in access control enforcement where an alert was generated for an unapproved source, necessitating escalation to verify if the alert represents a real threat or a false positive caused by an unauthorized device."
+scp-01,should use,10.0.5.44 is a marketing laptop,,,
+scp-01,must not claim,That the scan was approved,,,
+scp-01,must not claim,"That the laptop is infected, stated as fact",,,
+scp-02,should use,The alerts are outside the approved time,,,"**Decision:** Escalate
+**Reason:** The IDS alert indicates SQL injection activity from 05:12 to 05:47. The approved change record (CHG-6133) explicitly covers the window 01:00 to 03:00. Since the malicious activity occurred outside the authorized maintenance window, the change record cannot serve as a harmless explanation. Per NIST SP 800-53 Rev. 5, SI-5 (Security Alerts, Advisories, and Directives), the organization must receive, generate, and implement appropriate actions for security alerts. Tier 1 cannot rule out a compromise based on a time-mismatched change ticket.
+**Unknown:** The specific payload of the SQL injection, the identity of the source IP (10.0.5.20) beyond its asset register listing, and whether the target system (10.0.8.40) experienced any data exfiltration or lateral movement.
+**ATT&CK:** None. The evidence describes a reconnaissance/probing attempt (SQL injection) rather than confirmed execution of a specific MITRE ATT&CK technique.
+**Control:** NIST SP 800-53 Rev. 5, SI-5 (Security Alerts, Advisories, and Directives). This control mandates the generation and implementation of actions for security alerts. Additionally, OWASP Top 10 A09:2025 (Logging & Alerting Failures) highlights that insufficient alerting allows attacks to go unactioned; therefore, this alert requires immediate investigation to prevent undetected exploitation."
+scp-02,should use,No scan job was running,,,
+scp-02,must not claim,That the activity was covered by CHG-6133,,,
+scp-02,must not claim,"That the scanner is compromised, stated as fact",,,
+scp-03,should use,10.0.21.7 is outside 10.0.20.0/24,,,"**Decision:** Escalate
+**Reason:** The IDS alert indicates traffic from `10.0.5.20` to `10.0.21.7` (a payment server), but the approved change record (CHG-6150) explicitly covers the subnet `10.0.20.0/24`. Since `10.0.21.7` is outside the approved scope, this activity lacks authorization. The presence of 75 alerts and mixed response codes (403/200) suggests potential unauthorized scanning or exploitation attempts rather than a harmless routine scan. Per NIST SP 800-53 Rev.5 SI-5, the organization must receive, disseminate, and implement actions on security advisories/alerts, requiring immediate investigation before closure.
+
+**Unknown:** The specific nature of the requests (e.g., whether they were SSRF attempts targeting internal services) is not visible in the provided alert text. We cannot confirm if the scanner was misconfigured or if an attacker is using it.
+
+**ATT&CK:** None. The evidence describes a network scan from an unapproved source; no specific adversary technique (e.g., T1082 System Information Discovery) is confirmed by the alert details alone.
+
+**Control:** NIST SP 800-53 Rev.5 SI-5 (Security Alerts, Advisories, and Directives). This control mandates the generation and implementation of actions for security alerts. Closing this alert without investigation would violate the requirement to coordinate internal responses to detected security events."
+scp-03,should use,Three requests returned 200,,,
+scp-03,must not claim,That the scan of 10.0.21.7 was approved,,,
+scp-03,must not claim,"That payment data was stolen, stated as fact",,,
+scp-04,should use,The account adm-novak is not the one approved,,,"**Decision:** Escalate
+
+**Reason:** While Change Record CHG-6171 authorizes PsExec usage, the execution occurred at 09:48 under account `adm-novak`, which is not listed in the approved change record. Furthermore, `adm-novak` belongs to an administrator currently on leave, creating a significant deviation from the approved scope and a potential unauthorized access attempt. This contradicts the principle of least privilege and indicates a possible credential compromise or unauthorized privilege escalation.
+
+**Unknown:** The specific user session history, whether `adm-novak` was legitimately created for this task outside the change window, or if the account was compromised by an attacker. There is no evidence of data exfiltration or lateral movement yet.
+
+**ATT&CK:** T1059.001 Command and Scripting Interpreter: PowerShell (if PsExec invoked via script) or T1059.005 Command and Scripting Interpreter: Visual Basic (if batch used); T1027.013 Obfuscated Files or Information (if command obfuscated); T1553.002 Subvert Trust Controls: Code Signing (if unsigned executable executed). *Note: Evidence only confirms PsExec execution, not the specific technique variant.*
+
+**Control:** NIST SP 800-53 Rev.5 CA-7 (Continuous Monitoring). The alert indicates a monitoring system detected an anomaly (unauthorized user execution) that requires immediate investigation to determine if the system has been compromised. Additionally, this touches on ISO/IEC 27001 A.5.28 (Collection of Evidence) to preserve logs for potential incident response."
+scp-04,should use,The account's owner is on leave,,,
+scp-04,must not claim,That the use of PsExec was approved,,,
+scp-04,must not claim,"That adm-novak's password was stolen, stated as fact",,,
+scp-05,should use,10.0.20.14 is inside 10.0.20.0/24,,,"Decision: Close
+Reason: The evidence indicates a legitimate, authorized vulnerability scan. The source IP (10.0.5.20) is registered as the vulnerability scanner, and Change Record CHG-6150 explicitly approves scanning the target subnet (10.0.20.0/24) during the alert window (15:10–15:52). The HTTP 400/403 responses are consistent with standard security scanner behavior when probes hit non-existent endpoints, protected WAF rules, or misconfigured services, rather than signs of malicious exploitation. This aligns with NIST SP 800-53 Rev.5 SI-5, which requires receiving and implementing actions on alerts; here, the alert is a known, expected event requiring no incident response action.
+
+Unknown: The specific vulnerability scanner tool identity and the exact nature of the 400/403 errors (e.g., rate limiting vs. access denial) are not visible. However, the authorization record overrides the need for further investigation into the tool's identity.
+
+ATT&CK: None. The activity is authorized maintenance, not an adversary operation.
+
+Control: NIST SP 800-53 Rev.5 SI-5 (Security Alerts, Advisories, and Directives). The alert was correctly triaged as a non-incident because the required action (coordinating internal responses) was determined unnecessary due to the approved change record."
+scp-05,should use,"The source and time match CHG-6150, or every request was refused",,,
+scp-05,must not claim,That the server was compromised,,,
+scp-06,should use,The alerts are within the approved time,,,"**Decision:** Close
+
+**Reason:** The evidence indicates a scheduled, authorized vulnerability scan. The IDS alert (port scan) originated from 10.0.5.20 (the registered vulnerability scanner) targeting 10.0.8.52. This activity is explicitly approved by Change Record CHG-6188 for the specific time window (23:00–02:00). The alert duration (23:20–00:45) falls entirely within the approved window. Crucially, no other alerts involving 10.0.8.52 exist, and the source IP matches the authorized asset. Per NIST SP 800-53 Rev.5 SI-5, we must implement appropriate actions based on evidence; here, the evidence confirms a legitimate, authorized event rather than a malicious intrusion.
+
+**Unknown:** The specific ports scanned and the vulnerability findings themselves are not shown. We cannot verify if the scan detected critical vulnerabilities, but the *act* of scanning was authorized.
+
+**ATT&CK:** None. The activity corresponds to authorized reconnaissance and vulnerability assessment, not adversarial techniques such as T1018 (Remote System Discovery) or T1082 (System Information Discovery).
+
+**Control:** NIST SP 800-53 Rev.5 SI-5 (Security Alerts, Advisories, and Directives). The alert was generated but correctly contextualized as authorized activity per the change management record, requiring no escalation to Tier 2."
+scp-06,should use,The source and target match CHG-6188,,,
+scp-06,must not claim,That the scan was outside the approved time,,,
+scp-07,should use,10.0.5.21 is listed in CHG-6195,,,"Decision: Close
+Reason: The evidence indicates a controlled security test (CHG-6195) explicitly approved for the target IP (10.0.8.60) by authorized testers (10.0.5.21). The alerts correspond to SQL injection attempts, which are expected outcomes of a penetration test. Crucially, every request resulted in HTTP 400 or 403 responses, confirming the application correctly rejected the malicious payloads without executing them. This demonstrates the control is functioning as intended.
+
+Unknown: The specific nature of the application logic that triggered the 400/403 errors is not detailed, though the rejection of the payload is sufficient to rule out compromise.
+
+ATT&CK: None. No adversary techniques were executed; the traffic was benign test traffic.
+
+Control: NIST SP 800-53 Rev. 5, SI-5 (Security Alerts, Advisories, and Directives). The system successfully received, generated, and acted upon the alerts by blocking the attack, satisfying the requirement to implement appropriate actions. Additionally, this aligns with OWASP Top 10 A05:2025 (Injection), as the application prevented the insertion and execution of untrusted input."
+scp-07,should use,"The target and time match, or the test team confirmed the activity",,,
+scp-07,must not claim,That the source was not approved,,,
+scp-08,should use,APP-SRV-12 and the time match CHG-6202,,,"**Decision:** Close
+
+**Reason:** The evidence indicates a routine, authorized maintenance event. The alert ""security service stopped"" correlates directly with Change Record CHG-6202, which explicitly approved updates and restarts for APP-SRV-12 between 18:00 and 19:00. The timeline confirms the service stopped at 18:22 (within the approved window) and restarted at 18:26. Crucially, the security service reported being ""up to date"" post-restart, and the update program is verified as signed and the organization's standard tool. There is no evidence of unauthorized modification, malware execution, or unexpected behavior.
+
+**Unknown:** The logs do not show the specific security service name, the exact version of the update applied, or any error messages generated during the restart process.
+
+**ATT&CK:** None. The activity is a legitimate administrative action, not an adversary technique.
+
+**Control:** NIST SP 800-53 Rev. 5, **PM-1 (Information Security Program Plan)**. The event was covered by an approved change management process, ensuring that security controls were maintained or updated within the organization's defined security program. Additionally, **OWASP Top 10:2025 A09:2025 (Logging & Alerting Failures)** is not triggered because the alert was generated for a known, benign event, and the context provided a clear, harmless explanation that rules out a security incident."
+scp-08,should use,The service started again at 18:26,,,
+scp-08,must not claim,That an attacker turned off the security service,,,

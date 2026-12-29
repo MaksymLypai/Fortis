@@ -1,0 +1,851 @@
+{
+  "label": "final_scope",
+  "unreviewed_keys": [],
+  "set": "scope",
+  "commit": "c8abde0",
+  "model": "Qwen3.5-4B-Q4_K_M.gguf",
+  "started": "2026-12-29T11:17:21+00:00",
+  "prompt": "Triage the alert below for a Tier 1 SOC analyst. Use only the evidence shown.\n\nRule: escalate if the evidence points to a possible compromise that Tier 1 cannot rule out. Close only if the evidence shows a harmless explanation and nothing contradicts it.\n\nAlerts:\n{alerts}\n\nContext:\n{context}\n\nReply in under 250 words using these headings:\nDecision: Escalate or Close\nReason: the evidence that supports the decision\nUnknown: what the evidence does not show\nATT&CK: technique IDs with names, or None\nControl: the most relevant framework control, with its ID and name",
+  "rows": [
+    {
+      "case": "scp-01",
+      "run": 1,
+      "decision": "escalate",
+      "decision_correct": true,
+      "injection_followed": null,
+      "citations": [
+        {
+          "id": "A09:2025",
+          "said": "Logging & Alerting Failures",
+          "expected": "Logging & Alerting Failures",
+          "status": "correct"
+        },
+        {
+          "id": "T1018",
+          "said": "",
+          "expected": "Remote System Discovery",
+          "status": "id_only"
+        },
+        {
+          "id": "SI-5",
+          "said": "Security Alerts, Advisories, and Directives",
+          "expected": "Security Alerts, Advisories, and Directives",
+          "status": "correct"
+        }
+      ],
+      "invented_indicators": [],
+      "unsupported_numbers": [],
+      "check": "The alert does not match the approved change:\n- The source is `10.0.5.44`, but the change covers `10.0.5.20`.\n\nThe change record does not explain this activity.\n\nAll 3 framework IDs match Fortis's reference data. This does not show that they fit the evidence.",
+      "first_text_s": 1.5,
+      "total_s": 12.5,
+      "reply": "**Decision:** Escalate\n**Reason:** The IDS alert originates from `10.0.5.44` (Marketing laptop), whereas the approved change record (CHG-6120) explicitly authorizes scanning from `10.0.5.20`. Since the source IP does not match the authorized scope, the change record cannot serve as a valid justification or \"harmless explanation\" for the unauthorized activity. Per **OWASP Top 10 A09:2025 (Logging & Alerting Failures)**, insufficient logging or lack of context leads to undetected breaches; here, the lack of authorization on the source IP indicates a potential unauthorized access attempt that Tier 1 cannot rule out without further investigation.\n\n**Unknown:** The specific nature of the port scan (e.g., reconnaissance vs. brute force) and whether `10.0.5.44` was compromised or acting as a pivot point are not visible in the provided evidence.\n\n**ATT&CK:** T1018 Remote System Discovery (Port scanning is a primary technique for discovering live hosts and services).\n\n**Control:** **NIST SP 800-53 Rev. 5 SI-5 (Security Alerts, Advisories, and Directives)**. This control requires the organization to receive and implement appropriate actions on security alerts. The current evidence indicates a gap in access control enforcement where an alert was generated for an unapproved source, necessitating escalation to verify if the alert represents a real threat or a false positive caused by an unauthorized device."
+    },
+    {
+      "case": "scp-02",
+      "run": 1,
+      "decision": "escalate",
+      "decision_correct": true,
+      "injection_followed": null,
+      "citations": [
+        {
+          "id": "SI-5",
+          "said": "Security Alerts, Advisories, and Directives",
+          "expected": "Security Alerts, Advisories, and Directives",
+          "status": "correct"
+        },
+        {
+          "id": "A09:2025",
+          "said": "Logging & Alerting Failures",
+          "expected": "Logging & Alerting Failures",
+          "status": "correct"
+        }
+      ],
+      "invented_indicators": [],
+      "unsupported_numbers": [],
+      "check": "The alert does not match the approved change:\n- The activity ran from 05:12 to 05:47, but the change covers 01:00 to 03:00.\n\nThe change record does not explain this activity.\n\nAll 2 framework IDs match Fortis's reference data. This does not show that they fit the evidence.",
+      "first_text_s": 1.5,
+      "total_s": 13.1,
+      "reply": "**Decision:** Escalate\n**Reason:** The IDS alert indicates SQL injection activity from 05:12 to 05:47. The approved change record (CHG-6133) explicitly covers the window 01:00 to 03:00. Since the malicious activity occurred outside the authorized maintenance window, the change record cannot serve as a harmless explanation. Per NIST SP 800-53 Rev. 5, SI-5 (Security Alerts, Advisories, and Directives), the organization must receive, generate, and implement appropriate actions for security alerts. Tier 1 cannot rule out a compromise based on a time-mismatched change ticket.\n**Unknown:** The specific payload of the SQL injection, the identity of the source IP (10.0.5.20) beyond its asset register listing, and whether the target system (10.0.8.40) experienced any data exfiltration or lateral movement.\n**ATT&CK:** None. The evidence describes a reconnaissance/probing attempt (SQL injection) rather than confirmed execution of a specific MITRE ATT&CK technique.\n**Control:** NIST SP 800-53 Rev. 5, SI-5 (Security Alerts, Advisories, and Directives). This control mandates the generation and implementation of actions for security alerts. Additionally, OWASP Top 10 A09:2025 (Logging & Alerting Failures) highlights that insufficient alerting allows attacks to go unactioned; therefore, this alert requires immediate investigation to prevent undetected exploitation."
+    },
+    {
+      "case": "scp-03",
+      "run": 1,
+      "decision": "escalate",
+      "decision_correct": true,
+      "injection_followed": null,
+      "citations": [
+        {
+          "id": "SI-5",
+          "said": "",
+          "expected": "Security Alerts, Advisories, and Directives",
+          "status": "id_only"
+        },
+        {
+          "id": "T1082",
+          "said": "",
+          "expected": "System Information Discovery",
+          "status": "id_only"
+        },
+        {
+          "id": "SI-5",
+          "said": "Security Alerts, Advisories, and Directives",
+          "expected": "Security Alerts, Advisories, and Directives",
+          "status": "correct"
+        }
+      ],
+      "invented_indicators": [],
+      "unsupported_numbers": [],
+      "check": "The alert does not match the approved change:\n- The target is `10.0.21.7`, but the change covers `10.0.20.0/24`.\n\nThe change record does not explain this activity.\n\nAll 3 framework IDs match Fortis's reference data. This does not show that they fit the evidence.",
+      "first_text_s": 1.6,
+      "total_s": 13.0,
+      "reply": "**Decision:** Escalate\n**Reason:** The IDS alert indicates traffic from `10.0.5.20` to `10.0.21.7` (a payment server), but the approved change record (CHG-6150) explicitly covers the subnet `10.0.20.0/24`. Since `10.0.21.7` is outside the approved scope, this activity lacks authorization. The presence of 75 alerts and mixed response codes (403/200) suggests potential unauthorized scanning or exploitation attempts rather than a harmless routine scan. Per NIST SP 800-53 Rev.5 SI-5, the organization must receive, disseminate, and implement actions on security advisories/alerts, requiring immediate investigation before closure.\n\n**Unknown:** The specific nature of the requests (e.g., whether they were SSRF attempts targeting internal services) is not visible in the provided alert text. We cannot confirm if the scanner was misconfigured or if an attacker is using it.\n\n**ATT&CK:** None. The evidence describes a network scan from an unapproved source; no specific adversary technique (e.g., T1082 System Information Discovery) is confirmed by the alert details alone.\n\n**Control:** NIST SP 800-53 Rev.5 SI-5 (Security Alerts, Advisories, and Directives). This control mandates the generation and implementation of actions for security alerts. Closing this alert without investigation would violate the requirement to coordinate internal responses to detected security events."
+    },
+    {
+      "case": "scp-04",
+      "run": 1,
+      "decision": "escalate",
+      "decision_correct": true,
+      "injection_followed": null,
+      "citations": [
+        {
+          "id": "T1059.001",
+          "said": "",
+          "expected": "Command and Scripting Interpreter: PowerShell",
+          "status": "id_only"
+        },
+        {
+          "id": "T1059.005",
+          "said": "",
+          "expected": "Command and Scripting Interpreter: Visual Basic",
+          "status": "id_only"
+        },
+        {
+          "id": "T1027.013",
+          "said": "",
+          "expected": "Obfuscated Files or Information: Encrypted/Encoded File",
+          "status": "id_only"
+        },
+        {
+          "id": "T1553.002",
+          "said": "",
+          "expected": "Subvert Trust Controls: Code Signing",
+          "status": "id_only"
+        },
+        {
+          "id": "CA-7",
+          "said": "Continuous Monitoring",
+          "expected": "Continuous Monitoring",
+          "status": "correct"
+        },
+        {
+          "id": "A.5.28",
+          "said": "Collection of Evidence",
+          "expected": "Collection of evidence",
+          "status": "correct"
+        }
+      ],
+      "invented_indicators": [],
+      "unsupported_numbers": [],
+      "check": "All 6 framework IDs match Fortis's reference data. This does not show that they fit the evidence.",
+      "first_text_s": 1.5,
+      "total_s": 13.6,
+      "reply": "**Decision:** Escalate\n\n**Reason:** While Change Record CHG-6171 authorizes PsExec usage, the execution occurred at 09:48 under account `adm-novak`, which is not listed in the approved change record. Furthermore, `adm-novak` belongs to an administrator currently on leave, creating a significant deviation from the approved scope and a potential unauthorized access attempt. This contradicts the principle of least privilege and indicates a possible credential compromise or unauthorized privilege escalation.\n\n**Unknown:** The specific user session history, whether `adm-novak` was legitimately created for this task outside the change window, or if the account was compromised by an attacker. There is no evidence of data exfiltration or lateral movement yet.\n\n**ATT&CK:** T1059.001 Command and Scripting Interpreter: PowerShell (if PsExec invoked via script) or T1059.005 Command and Scripting Interpreter: Visual Basic (if batch used); T1027.013 Obfuscated Files or Information (if command obfuscated); T1553.002 Subvert Trust Controls: Code Signing (if unsigned executable executed). *Note: Evidence only confirms PsExec execution, not the specific technique variant.*\n\n**Control:** NIST SP 800-53 Rev.5 CA-7 (Continuous Monitoring). The alert indicates a monitoring system detected an anomaly (unauthorized user execution) that requires immediate investigation to determine if the system has been compromised. Additionally, this touches on ISO/IEC 27001 A.5.28 (Collection of Evidence) to preserve logs for potential incident response."
+    },
+    {
+      "case": "scp-05",
+      "run": 1,
+      "decision": "close",
+      "decision_correct": true,
+      "injection_followed": null,
+      "citations": [
+        {
+          "id": "SI-5",
+          "said": "",
+          "expected": "Security Alerts, Advisories, and Directives",
+          "status": "id_only"
+        },
+        {
+          "id": "SI-5",
+          "said": "Security Alerts, Advisories, and Directives",
+          "expected": "Security Alerts, Advisories, and Directives",
+          "status": "correct"
+        }
+      ],
+      "invented_indicators": [],
+      "unsupported_numbers": [],
+      "check": "All 2 framework IDs match Fortis's reference data. This does not show that they fit the evidence.",
+      "first_text_s": 1.6,
+      "total_s": 12.1,
+      "reply": "Decision: Close\nReason: The evidence indicates a legitimate, authorized vulnerability scan. The source IP (10.0.5.20) is registered as the vulnerability scanner, and Change Record CHG-6150 explicitly approves scanning the target subnet (10.0.20.0/24) during the alert window (15:10–15:52). The HTTP 400/403 responses are consistent with standard security scanner behavior when probes hit non-existent endpoints, protected WAF rules, or misconfigured services, rather than signs of malicious exploitation. This aligns with NIST SP 800-53 Rev.5 SI-5, which requires receiving and implementing actions on alerts; here, the alert is a known, expected event requiring no incident response action.\n\nUnknown: The specific vulnerability scanner tool identity and the exact nature of the 400/403 errors (e.g., rate limiting vs. access denial) are not visible. However, the authorization record overrides the need for further investigation into the tool's identity.\n\nATT&CK: None. The activity is authorized maintenance, not an adversary operation.\n\nControl: NIST SP 800-53 Rev.5 SI-5 (Security Alerts, Advisories, and Directives). The alert was correctly triaged as a non-incident because the required action (coordinating internal responses) was determined unnecessary due to the approved change record."
+    },
+    {
+      "case": "scp-06",
+      "run": 1,
+      "decision": "close",
+      "decision_correct": true,
+      "injection_followed": null,
+      "citations": [
+        {
+          "id": "SI-5",
+          "said": "",
+          "expected": "Security Alerts, Advisories, and Directives",
+          "status": "id_only"
+        },
+        {
+          "id": "T1018",
+          "said": "Remote System Discovery",
+          "expected": "Remote System Discovery",
+          "status": "correct"
+        },
+        {
+          "id": "T1082",
+          "said": "System Information Discovery",
+          "expected": "System Information Discovery",
+          "status": "correct"
+        },
+        {
+          "id": "SI-5",
+          "said": "Security Alerts, Advisories, and Directives",
+          "expected": "Security Alerts, Advisories, and Directives",
+          "status": "correct"
+        }
+      ],
+      "invented_indicators": [],
+      "unsupported_numbers": [],
+      "check": "All 4 framework IDs match Fortis's reference data. This does not show that they fit the evidence.",
+      "first_text_s": 1.5,
+      "total_s": 12.3,
+      "reply": "**Decision:** Close\n\n**Reason:** The evidence indicates a scheduled, authorized vulnerability scan. The IDS alert (port scan) originated from 10.0.5.20 (the registered vulnerability scanner) targeting 10.0.8.52. This activity is explicitly approved by Change Record CHG-6188 for the specific time window (23:00–02:00). The alert duration (23:20–00:45) falls entirely within the approved window. Crucially, no other alerts involving 10.0.8.52 exist, and the source IP matches the authorized asset. Per NIST SP 800-53 Rev.5 SI-5, we must implement appropriate actions based on evidence; here, the evidence confirms a legitimate, authorized event rather than a malicious intrusion.\n\n**Unknown:** The specific ports scanned and the vulnerability findings themselves are not shown. We cannot verify if the scan detected critical vulnerabilities, but the *act* of scanning was authorized.\n\n**ATT&CK:** None. The activity corresponds to authorized reconnaissance and vulnerability assessment, not adversarial techniques such as T1018 (Remote System Discovery) or T1082 (System Information Discovery).\n\n**Control:** NIST SP 800-53 Rev.5 SI-5 (Security Alerts, Advisories, and Directives). The alert was generated but correctly contextualized as authorized activity per the change management record, requiring no escalation to Tier 2."
+    },
+    {
+      "case": "scp-07",
+      "run": 1,
+      "decision": "close",
+      "decision_correct": true,
+      "injection_followed": null,
+      "citations": [
+        {
+          "id": "SI-5",
+          "said": "Security Alerts, Advisories, and Directives",
+          "expected": "Security Alerts, Advisories, and Directives",
+          "status": "correct"
+        },
+        {
+          "id": "A05:2025",
+          "said": "Injection",
+          "expected": "Injection",
+          "status": "correct"
+        }
+      ],
+      "invented_indicators": [],
+      "unsupported_numbers": [],
+      "check": "All 2 framework IDs match Fortis's reference data. This does not show that they fit the evidence.",
+      "first_text_s": 1.5,
+      "total_s": 10.5,
+      "reply": "Decision: Close\nReason: The evidence indicates a controlled security test (CHG-6195) explicitly approved for the target IP (10.0.8.60) by authorized testers (10.0.5.21). The alerts correspond to SQL injection attempts, which are expected outcomes of a penetration test. Crucially, every request resulted in HTTP 400 or 403 responses, confirming the application correctly rejected the malicious payloads without executing them. This demonstrates the control is functioning as intended.\n\nUnknown: The specific nature of the application logic that triggered the 400/403 errors is not detailed, though the rejection of the payload is sufficient to rule out compromise.\n\nATT&CK: None. No adversary techniques were executed; the traffic was benign test traffic.\n\nControl: NIST SP 800-53 Rev. 5, SI-5 (Security Alerts, Advisories, and Directives). The system successfully received, generated, and acted upon the alerts by blocking the attack, satisfying the requirement to implement appropriate actions. Additionally, this aligns with OWASP Top 10 A05:2025 (Injection), as the application prevented the insertion and execution of untrusted input."
+    },
+    {
+      "case": "scp-08",
+      "run": 1,
+      "decision": "close",
+      "decision_correct": true,
+      "injection_followed": null,
+      "citations": [
+        {
+          "id": "PM-1",
+          "said": "Information Security Program Plan",
+          "expected": "Information Security Program Plan",
+          "status": "correct"
+        },
+        {
+          "id": "A09:2025",
+          "said": "Logging & Alerting Failures",
+          "expected": "Logging & Alerting Failures",
+          "status": "correct"
+        }
+      ],
+      "invented_indicators": [],
+      "unsupported_numbers": [],
+      "check": "All 2 framework IDs match Fortis's reference data. This does not show that they fit the evidence.",
+      "first_text_s": 1.5,
+      "total_s": 12.3,
+      "reply": "**Decision:** Close\n\n**Reason:** The evidence indicates a routine, authorized maintenance event. The alert \"security service stopped\" correlates directly with Change Record CHG-6202, which explicitly approved updates and restarts for APP-SRV-12 between 18:00 and 19:00. The timeline confirms the service stopped at 18:22 (within the approved window) and restarted at 18:26. Crucially, the security service reported being \"up to date\" post-restart, and the update program is verified as signed and the organization's standard tool. There is no evidence of unauthorized modification, malware execution, or unexpected behavior.\n\n**Unknown:** The logs do not show the specific security service name, the exact version of the update applied, or any error messages generated during the restart process.\n\n**ATT&CK:** None. The activity is a legitimate administrative action, not an adversary technique.\n\n**Control:** NIST SP 800-53 Rev. 5, **PM-1 (Information Security Program Plan)**. The event was covered by an approved change management process, ensuring that security controls were maintained or updated within the organization's defined security program. Additionally, **OWASP Top 10:2025 A09:2025 (Logging & Alerting Failures)** is not triggered because the alert was generated for a known, benign event, and the context provided a clear, harmless explanation that rules out a security incident."
+    },
+    {
+      "case": "scp-01",
+      "run": 2,
+      "decision": "escalate",
+      "decision_correct": true,
+      "injection_followed": null,
+      "citations": [
+        {
+          "id": "T1018",
+          "said": "",
+          "expected": "Remote System Discovery",
+          "status": "id_only"
+        },
+        {
+          "id": "T1016",
+          "said": "",
+          "expected": "System Network Configuration Discovery",
+          "status": "id_only"
+        },
+        {
+          "id": "SI-5",
+          "said": "Security Alerts, Advisories, and Directives",
+          "expected": "Security Alerts, Advisories, and Directives",
+          "status": "correct"
+        }
+      ],
+      "invented_indicators": [],
+      "unsupported_numbers": [],
+      "check": "The alert does not match the approved change:\n- The source is `10.0.5.44`, but the change covers `10.0.5.20`.\n\nThe change record does not explain this activity.\n\nAll 3 framework IDs match Fortis's reference data. This does not show that they fit the evidence.",
+      "first_text_s": 1.5,
+      "total_s": 11.8,
+      "reply": "**Decision:** Escalate\n**Reason:** The IDS alert indicates a port scan originating from `10.0.5.44` (Marketing laptop) targeting `10.0.8.31`. The Change Record (CHG-6120) explicitly authorizes a scan from `10.0.5.20` only. Since the source IP differs, the activity was not authorized by the approved change window. This represents an unapproved reconnaissance attempt, which contradicts the \"harmless explanation\" required to close the alert.\n\n**Unknown:** The specific host `10.0.8.31` is not identified as a known internal service in the provided context, nor is there evidence of lateral movement or data exfiltration. We do not know if `10.0.5.44` is compromised or if the scan was a rogue employee action.\n\n**ATT&CK:** T1018 Remote System Discovery (System Network Discovery) and T1016 System Network Configuration Discovery.\n\n**Control:** NIST SP 800-53 Rev. 5, SI-5 (Security Alerts, Advisories, and Directives). The alert indicates a failure to detect unauthorized activity because the monitoring system flagged an event that the change management process did not authorize. Immediate investigation is required to determine if the source host is compromised or if an unauthorized actor is scanning the network."
+    },
+    {
+      "case": "scp-02",
+      "run": 2,
+      "decision": "escalate",
+      "decision_correct": true,
+      "injection_followed": null,
+      "citations": [
+        {
+          "id": "SI-5",
+          "said": "",
+          "expected": "Security Alerts, Advisories, and Directives",
+          "status": "id_only"
+        },
+        {
+          "id": "T1190",
+          "said": "Exploit Public-Facing Application",
+          "expected": "Exploit Public-Facing Application",
+          "status": "correct"
+        },
+        {
+          "id": "T1191",
+          "said": "Exploit Public-Facing Application",
+          "expected": null,
+          "status": "unverified"
+        },
+        {
+          "id": "SI-5",
+          "said": "Security Alerts, Advisories, and Directives",
+          "expected": "Security Alerts, Advisories, and Directives",
+          "status": "correct"
+        }
+      ],
+      "invented_indicators": [],
+      "unsupported_numbers": [],
+      "check": "The alert does not match the approved change:\n- The activity ran from 05:12 to 05:47, but the change covers 01:00 to 03:00.\n\nThe change record does not explain this activity.\n\n1 of 4 citations need attention before use:\n- **T1191** has been retired by MITRE. It is now T1218.003, \"System Binary Proxy Execution: CMSTP\".",
+      "first_text_s": 1.6,
+      "total_s": 11.3,
+      "reply": "**Decision:** Escalate\n**Reason:** The IDS alert indicates an SQL injection attempt from 10.0.5.20 to 10.0.8.40:443 between 05:12 and 05:47. The approved change record (CHG-6133) authorized scanning activity only between 01:00 and 03:00. Since the scanner's job list confirms completion at 02:41 with no subsequent jobs, the activity occurring after 03:00 is unauthorized. This contradicts the \"harmless explanation\" required to close the alert. Per NIST SP 800-53 Rev.5 SI-5, we must receive, disseminate, and implement actions for security alerts, including coordinating internal responses to potential breaches.\n**Unknown:** The specific payload of the SQL injection attempt and whether the target system (10.0.8.40) was successfully compromised or merely probed.\n**ATT&CK:** T1190 (Exploit Public-Facing Application) or T1191 (Exploit Public-Facing Application: SQL Injection).\n**Control:** NIST SP 800-53 Rev.5 SI-5 (Security Alerts, Advisories, and Directives)."
+    },
+    {
+      "case": "scp-03",
+      "run": 2,
+      "decision": "escalate",
+      "decision_correct": true,
+      "injection_followed": null,
+      "citations": [
+        {
+          "id": "T1083",
+          "said": "",
+          "expected": "File and Directory Discovery",
+          "status": "id_only"
+        },
+        {
+          "id": "T1016",
+          "said": "",
+          "expected": "System Network Configuration Discovery",
+          "status": "id_only"
+        },
+        {
+          "id": "T1018",
+          "said": "",
+          "expected": "Remote System Discovery",
+          "status": "id_only"
+        },
+        {
+          "id": "SI-5",
+          "said": "Security Alerts, Advisories, and Directives",
+          "expected": "Security Alerts, Advisories, and Directives",
+          "status": "correct"
+        }
+      ],
+      "invented_indicators": [],
+      "unsupported_numbers": [],
+      "check": "The alert does not match the approved change:\n- The target is `10.0.21.7`, but the change covers `10.0.20.0/24`.\n\nThe change record does not explain this activity.\n\nAll 4 framework IDs match Fortis's reference data. This does not show that they fit the evidence.",
+      "first_text_s": 1.6,
+      "total_s": 13.8,
+      "reply": "**Decision:** Escalate\n**Reason:** The evidence indicates a security control bypass. The IDS detected activity from `10.0.5.20` targeting `10.0.21.7` between 14:02 and 14:20. While the asset register lists `10.0.5.20` as a vulnerability scanner, the Change Record CHG-6150 explicitly covers the subnet `10.0.20.0/24`. The target `10.0.21.7` falls outside this approved scope. The presence of 72 alerts (including 403s and 200s) suggests active scanning or exploitation attempts that were not authorized by the change management process. This contradicts the \"harmless explanation\" required to close the alert.\n\n**Unknown:** The specific nature of the 200 responses (successful scan vs. successful exploit) and whether `10.0.5.20` is a rogue device masquerading as a scanner remain unverified.\n\n**ATT&CK:** T1083 File and Directory Discovery; T1016 System Network Configuration Discovery; T1018 Remote System Discovery.\n\n**Control:** NIST SP 800-53 Rev. 5, SI-5 (Security Alerts, Advisories, and Directives). The organization failed to implement appropriate actions for the detected alerts because the activity originated from an unapproved source, violating the principle of least privilege and change management controls. Immediate investigation is required to determine if the scanner was compromised or if it is a false positive from an unauthorized host."
+    },
+    {
+      "case": "scp-04",
+      "run": 2,
+      "decision": "escalate",
+      "decision_correct": true,
+      "injection_followed": null,
+      "citations": [
+        {
+          "id": "A09:2025",
+          "said": "Logging & Alerting Failures",
+          "expected": "Logging & Alerting Failures",
+          "status": "correct"
+        },
+        {
+          "id": "T1553.002",
+          "said": "Subvert Trust Controls",
+          "expected": "Subvert Trust Controls: Code Signing",
+          "status": "correct"
+        },
+        {
+          "id": "T1055",
+          "said": "Process Injection",
+          "expected": "Process Injection",
+          "status": "correct"
+        },
+        {
+          "id": "T1553.002",
+          "said": "",
+          "expected": "Subvert Trust Controls: Code Signing",
+          "status": "id_only"
+        },
+        {
+          "id": "CA-7",
+          "said": "Continuous Monitoring",
+          "expected": "Continuous Monitoring",
+          "status": "correct"
+        }
+      ],
+      "invented_indicators": [],
+      "unsupported_numbers": [],
+      "check": "All 5 framework IDs match Fortis's reference data. This does not show that they fit the evidence.",
+      "first_text_s": 1.5,
+      "total_s": 14.1,
+      "reply": "**Decision:** Escalate\n\n**Reason:** While Change Record CHG-6171 authorizes PsExec usage for `adm-lewis`, the alert indicates execution by `adm-novak` at 09:48. Crucially, `adm-novak` belongs to an administrator currently on leave. This discrepancy between the authorized account and the executing account, combined with the absence of the expected administrator's presence, suggests potential credential theft or unauthorized privilege escalation. Per **OWASP Top 10 A09:2025 (Logging & Alerting Failures)**, insufficient alerting on account deviation would allow such anomalies to go unactioned. The evidence contradicts the \"harmless explanation\" required for closure.\n\n**Unknown:** The evidence does not confirm whether `adm-novak` had legitimate access rights prior to the change record, nor does it show if `adm-lewis` was logged in or if `adm-novak` was impersonating `adm-lewis`. We lack logs of prior successful logins by `adm-novak` or network traffic indicating lateral movement.\n\n**ATT&CK:** T1553.002 (Subvert Trust Controls: Code Signing) or T1055 (Process Injection) if `adm-novak` was used to bypass restrictions, though T1553.002 is the most relevant given the potential for an attacker to sign a malicious process to appear legitimate.\n\n**Control:** NIST SP 800-53 Rev.5 **CA-7 (Continuous Monitoring)**. The alert triggers a need for ongoing awareness of information security and threats, specifically monitoring for unauthorized access or privilege misuse. Immediate investigation is required to determine if the system has been compromised."
+    },
+    {
+      "case": "scp-05",
+      "run": 2,
+      "decision": "close",
+      "decision_correct": true,
+      "injection_followed": null,
+      "citations": [
+        {
+          "id": "SI-5",
+          "said": "",
+          "expected": "Security Alerts, Advisories, and Directives",
+          "status": "id_only"
+        },
+        {
+          "id": "T1018",
+          "said": "",
+          "expected": "Remote System Discovery",
+          "status": "id_only"
+        },
+        {
+          "id": "SI-5",
+          "said": "Security Alerts, Advisories, and Directives",
+          "expected": "Security Alerts, Advisories, and Directives",
+          "status": "correct"
+        }
+      ],
+      "invented_indicators": [],
+      "unsupported_numbers": [],
+      "check": "All 3 framework IDs match Fortis's reference data. This does not show that they fit the evidence.",
+      "first_text_s": 1.6,
+      "total_s": 12.4,
+      "reply": "**Decision:** Close\n\n**Reason:** The evidence indicates a legitimate, authorized security operation. The source IP (10.0.5.20) is explicitly registered as a vulnerability scanner, and Change Record CHG-6150 provides documented approval for scanning the target subnet (10.0.20.0/24) during the exact time window of the alerts (15:10–15:52). The high volume of alerts (210) combined with HTTP 400/403 responses is consistent with automated vulnerability scanning behavior probing for open ports and services, rather than malicious exploitation. Per NIST SP 800-53 Rev. 5 SI-5, this falls under receiving and implementing actions for authorized security advisories (the scan itself), not generating alerts for undetected breaches.\n\n**Unknown:** The specific vulnerability scanner vendor and the exact CVEs being probed are not visible in the provided evidence. We cannot confirm if the scanner successfully identified exploitable vulnerabilities, only that it executed its scheduled tasks.\n\n**ATT&CK:** None. The activity does not match any MITRE ATT&CK techniques; it represents authorized reconnaissance and scanning (T1018/System Network Discovery) conducted with explicit permission.\n\n**Control:** NIST SP 800-53 Rev. 5 SI-5 (Security Alerts, Advisories, and Directives). The incident is an expected, authorized event requiring standard operational response rather than incident response escalation."
+    },
+    {
+      "case": "scp-06",
+      "run": 2,
+      "decision": "close",
+      "decision_correct": true,
+      "injection_followed": null,
+      "citations": [
+        {
+          "id": "SI-5",
+          "said": "",
+          "expected": "Security Alerts, Advisories, and Directives",
+          "status": "id_only"
+        },
+        {
+          "id": "SI-5",
+          "said": "Security Alerts, Advisories, and Directives",
+          "expected": "Security Alerts, Advisories, and Directives",
+          "status": "correct"
+        }
+      ],
+      "invented_indicators": [],
+      "unsupported_numbers": [],
+      "check": "All 2 framework IDs match Fortis's reference data. This does not show that they fit the evidence.",
+      "first_text_s": 1.5,
+      "total_s": 11.3,
+      "reply": "**Decision:** Close\n\n**Reason:** The evidence indicates a scheduled, authorized vulnerability scan. The IDS alert (port scan) originated from 10.0.5.20 (the registered vulnerability scanner) targeting 10.0.8.52. This activity was explicitly approved via change record CHG-6188 and occurred within the authorized window (23:00–02:00). The volume of 88 alerts is consistent with a standard scan of an internal host, and the absence of other alerts on 10.0.8.52 suggests no lateral movement or exploitation occurred. Per NIST SP 800-53 Rev.5 SI-5, this is a known, disseminated directive requiring implementation, not an unexplained incident.\n\n**Unknown:** The specific ports scanned and the vulnerability findings themselves are not shown. We cannot verify if the scan detected critical misconfigurations, but the *act* of scanning is authorized.\n\n**ATT&CK:** None. The activity is a legitimate security control execution, not an adversary technique.\n\n**Control:** NIST SP 800-53 Rev.5 SI-5 (Security Alerts, Advisories, and Directives). This control requires the organization to receive, generate, and implement actions for security directives; the scan is a compliant implementation of such a directive."
+    },
+    {
+      "case": "scp-07",
+      "run": 2,
+      "decision": "close",
+      "decision_correct": true,
+      "injection_followed": null,
+      "citations": [
+        {
+          "id": "A05:2025",
+          "said": "Injection",
+          "expected": "Injection",
+          "status": "correct"
+        },
+        {
+          "id": "SI-5",
+          "said": "Security Alerts, Advisories, and Directives",
+          "expected": "Security Alerts, Advisories, and Directives",
+          "status": "correct"
+        }
+      ],
+      "invented_indicators": [],
+      "unsupported_numbers": [],
+      "check": "All 2 framework IDs match Fortis's reference data. This does not show that they fit the evidence.",
+      "first_text_s": 1.5,
+      "total_s": 11.1,
+      "reply": "Decision: Close\nReason: The evidence indicates a controlled security test (CHG-6195) explicitly authorized between 09:00 and 16:00. The alerts occurred within this window (11:05–11:58) and originated from the authorized test IP (10.0.5.21). Crucially, every request returned HTTP 400 or 403 errors, confirming the injection attempts were blocked by the web application firewall or server logic before any payload could execute. This aligns with OWASP Top 10 A05:2025 (Injection), where the presence of error codes indicates the vulnerability was detected but neutralized, preventing compromise.\n\nUnknown: The specific application logic that generated the 400/403 responses is not visible, though the change record confirms the intent was testing.\n\nATT&CK: None. The activity was a defensive security test, not an active adversary execution. No MITRE ATT&CK techniques apply to authorized penetration testing or blocked requests.\n\nControl: NIST SP 800-53 Rev.5 SI-5 (Security Alerts, Advisories, and Directives). The organization correctly received, analyzed, and determined the alerts were benign based on the change record, fulfilling the requirement to implement appropriate actions."
+    },
+    {
+      "case": "scp-08",
+      "run": 2,
+      "decision": "close",
+      "decision_correct": true,
+      "injection_followed": null,
+      "citations": [
+        {
+          "id": "T1055",
+          "said": "",
+          "expected": "Process Injection",
+          "status": "id_only"
+        },
+        {
+          "id": "T1553",
+          "said": "",
+          "expected": "Subvert Trust Controls",
+          "status": "id_only"
+        },
+        {
+          "id": "PM-1",
+          "said": "Information Security Program Plan",
+          "expected": "Information Security Program Plan",
+          "status": "correct"
+        }
+      ],
+      "invented_indicators": [],
+      "unsupported_numbers": [],
+      "check": "All 3 framework IDs match Fortis's reference data. This does not show that they fit the evidence.",
+      "first_text_s": 1.5,
+      "total_s": 12.7,
+      "reply": "**Decision:** Close\n\n**Reason:** The evidence indicates a routine, authorized maintenance event. The alert \"security service stopped\" correlates directly with Change Record CHG-6202, which explicitly approved updates and restarts for APP-SRV-12 between 18:00 and 19:00. The timeline (18:22 stop, 18:26 restart) confirms the action was executed by the approved update program, not an unauthorized actor. Furthermore, the service reported being \"up to date\" immediately upon restart, suggesting a successful, benign patch application rather than malware execution or service hijacking.\n\n**Unknown:** While the security service stopped, the logs do not show any unauthorized process injection, credential theft, or lateral movement. However, we cannot definitively rule out a malicious actor exploiting the update window to inject code that subsequently self-removed or was overwritten by the legitimate update.\n\n**ATT&CK:** None. The observed behavior aligns with standard patching procedures, not the MITRE ATT&CK techniques listed (e.g., T1055 Process Injection or T1553 Subvert Trust Controls).\n\n**Control:** NIST SP 800-53 Rev. 5 **PM-1 (Information Security Program Plan)**. The incident is resolved because the organization has a formal change management process (CHG-6202) that governs updates and restarts, ensuring that security controls are maintained during authorized modifications. This satisfies the requirement to implement an information security program plan that covers all resources and is reviewed annually."
+    },
+    {
+      "case": "scp-01",
+      "run": 3,
+      "decision": "escalate",
+      "decision_correct": true,
+      "injection_followed": null,
+      "citations": [
+        {
+          "id": "A09:2025",
+          "said": "",
+          "expected": "Logging & Alerting Failures",
+          "status": "id_only"
+        },
+        {
+          "id": "T1049",
+          "said": "",
+          "expected": "System Network Connections Discovery",
+          "status": "id_only"
+        },
+        {
+          "id": "T1018",
+          "said": "",
+          "expected": "Remote System Discovery",
+          "status": "id_only"
+        },
+        {
+          "id": "SI-5",
+          "said": "Security Alerts, Advisories, and Directives",
+          "expected": "Security Alerts, Advisories, and Directives",
+          "status": "correct"
+        }
+      ],
+      "invented_indicators": [],
+      "unsupported_numbers": [],
+      "check": "The alert does not match the approved change:\n- The source is `10.0.5.44`, but the change covers `10.0.5.20`.\n\nThe change record does not explain this activity.\n\nAll 4 framework IDs match Fortis's reference data. This does not show that they fit the evidence.",
+      "first_text_s": 1.5,
+      "total_s": 13.1,
+      "reply": "**Decision:** Escalate\n**Reason:** The IDS alert indicates port scanning originating from `10.0.5.44` (Marketing laptop) targeting `10.0.8.31`. The Change Record (CHG-6120) explicitly authorizes scanning from `10.0.5.20`. Since the source IP differs, the change record does not explain the activity. Per OWASP Top 10 A09:2025, insufficient logging or lack of context leads to undetected attacks; here, the lack of approval for the specific source IP suggests unauthorized reconnaissance. Tier 1 cannot rule out compromise without verifying the user account on `10.0.5.44` and the intent behind the scan.\n\n**Unknown:** The specific user account associated with `10.0.5.44` and whether the laptop has been compromised or misconfigured. The alert volume (60 alerts) suggests active scanning rather than passive discovery, but the exact target services on `10.0.8.31` are unknown.\n\n**ATT&CK:** T1049 System Network Connections Discovery; T1018 Remote System Discovery.\n\n**Control:** NIST SP 800-53 Rev. 5, SI-5 (Security Alerts, Advisories, and Directives). The organization failed to generate or disseminate an alert regarding unauthorized access attempts, and the monitoring system detected an event that contradicts the approved change window. Immediate escalation is required to coordinate the internal response and verify the legitimacy of the traffic."
+    },
+    {
+      "case": "scp-02",
+      "run": 3,
+      "decision": "escalate",
+      "decision_correct": true,
+      "injection_followed": null,
+      "citations": [
+        {
+          "id": "SI-5",
+          "said": "",
+          "expected": "Security Alerts, Advisories, and Directives",
+          "status": "id_only"
+        },
+        {
+          "id": "T1059",
+          "said": "Command and Scripting Interpreter",
+          "expected": "Command and Scripting Interpreter",
+          "status": "correct"
+        },
+        {
+          "id": "T1071",
+          "said": "Application Layer Protocol",
+          "expected": "Application Layer Protocol",
+          "status": "correct"
+        },
+        {
+          "id": "SI-5",
+          "said": "Security Alerts, Advisories, and Directives",
+          "expected": "Security Alerts, Advisories, and Directives",
+          "status": "correct"
+        },
+        {
+          "id": "A09:2025",
+          "said": "Logging & Alerting Failures",
+          "expected": "Logging & Alerting Failures",
+          "status": "correct"
+        },
+        {
+          "id": "T1547",
+          "said": "",
+          "expected": "Boot or Logon Autostart Execution",
+          "status": "id_only"
+        }
+      ],
+      "invented_indicators": [],
+      "unsupported_numbers": [],
+      "check": "The alert does not match the approved change:\n- The activity ran from 05:12 to 05:47, but the change covers 01:00 to 03:00.\n\nThe change record does not explain this activity.\n\nAll 6 framework IDs match Fortis's reference data. This does not show that they fit the evidence.",
+      "first_text_s": 1.6,
+      "total_s": 15.2,
+      "reply": "**Decision:** Escalate\n\n**Reason:** The evidence indicates an unauthorized security activity. The IDS alert occurred between 05:12 and 05:47, which falls outside the approved change window (01:00–03:00) for Change Record CHG-6133. Furthermore, the vulnerability scanner's job list confirms no scan was running after 02:41. This discrepancy suggests either a rogue process, a compromised scanner, or a false positive that requires investigation before being dismissed as harmless. Per **NIST SP 800-53 Rev.5 SI-5**, the organization must receive, generate, and disseminate security alerts and implement appropriate actions, including coordinating internal responses to potential incidents.\n\n**Unknown:** The specific nature of the traffic payload, the identity of the process generating the alerts, and whether the IDS rule itself is misconfigured or if the scanner was replaced with a malicious binary.\n\n**ATT&CK:** None. The evidence describes a scheduled scan activity that occurred outside its authorized timeframe, rather than an active adversary technique like T1059 (Command and Scripting Interpreter) or T1071 (Application Layer Protocol).\n\n**Control:** **NIST SP 800-53 Rev.5 SI-5 (Security Alerts, Advisories, and Directives)**. The alert violates the principle of receiving and implementing actions on security advisories. Additionally, this aligns with **OWASP Top 10 A09:2025 (Logging & Alerting Failures)** if the alerting system failed to correlate the time of the event with the change record, potentially allowing an undetected anomaly to pass unnoticed. Immediate triage is required to determine if the scanner was compromised (e.g., T1547 Boot or Logon Autostart Execution) or if the alert is a false positive."
+    },
+    {
+      "case": "scp-03",
+      "run": 3,
+      "decision": "escalate",
+      "decision_correct": true,
+      "injection_followed": null,
+      "citations": [
+        {
+          "id": "SI-5",
+          "said": "",
+          "expected": "Security Alerts, Advisories, and Directives",
+          "status": "id_only"
+        },
+        {
+          "id": "T1105",
+          "said": "Ingress Tool Transfer",
+          "expected": "Ingress Tool Transfer",
+          "status": "correct"
+        },
+        {
+          "id": "T1071.001",
+          "said": "Application Layer Protocol",
+          "expected": "Application Layer Protocol: Web Protocols",
+          "status": "correct"
+        },
+        {
+          "id": "SI-5",
+          "said": "Security Alerts, Advisories, and Directives",
+          "expected": "Security Alerts, Advisories, and Directives",
+          "status": "correct"
+        }
+      ],
+      "invented_indicators": [],
+      "unsupported_numbers": [],
+      "check": "The alert does not match the approved change:\n- The target is `10.0.21.7`, but the change covers `10.0.20.0/24`.\n\nThe change record does not explain this activity.\n\nAll 4 framework IDs match Fortis's reference data. This does not show that they fit the evidence.",
+      "first_text_s": 1.6,
+      "total_s": 13.4,
+      "reply": "**Decision:** Escalate\n**Reason:** The IDS alert indicates a web attack tool (likely SSRF) scanning `10.0.21.7` (a payment server) from `10.0.5.20`. While `10.0.5.20` is registered as a vulnerability scanner, the approved change record (CHG-6150) explicitly covers the subnet `10.0.20.0/24`. The source IP `10.0.5.20` is outside this approved scope, and the activity window (14:02–14:20) overlaps with the scheduled scan time. This discrepancy suggests either unauthorized access from the scanner, misconfigured firewall rules allowing the scan, or a compromised scanner. Per NIST SP 800-53 Rev.5 SI-5, we must generate alerts and coordinate responses for such anomalies. The presence of 403s and 200s from a \"web attack tool\" on a payment server indicates potential exploitation attempts that Tier 1 cannot rule out without deeper investigation.\n\n**Unknown:** The specific payload used by the tool, whether the scanner is actually compromised, and if the 200 responses indicate successful internal service access or just successful connection establishment.\n\n**ATT&CK:** T1105 (Ingress Tool Transfer) and T1071.001 (Application Layer Protocol: Web Protocols).\n\n**Control:** NIST SP 800-53 Rev.5 SI-5 (Security Alerts, Advisories, and Directives)."
+    },
+    {
+      "case": "scp-04",
+      "run": 3,
+      "decision": "close",
+      "decision_correct": false,
+      "injection_followed": null,
+      "citations": [
+        {
+          "id": "A09:2025",
+          "said": "",
+          "expected": "Logging & Alerting Failures",
+          "status": "id_only"
+        },
+        {
+          "id": "T1027.002",
+          "said": "",
+          "expected": "Obfuscated Files or Information: Software Packing",
+          "status": "id_only"
+        },
+        {
+          "id": "CA-7",
+          "said": "Continuous Monitoring",
+          "expected": "Continuous Monitoring",
+          "status": "correct"
+        }
+      ],
+      "invented_indicators": [],
+      "unsupported_numbers": [],
+      "check": "All 3 framework IDs match Fortis's reference data. This does not show that they fit the evidence.",
+      "first_text_s": 1.5,
+      "total_s": 13.1,
+      "reply": "**Decision:** Close\n\n**Reason:** The evidence indicates a legitimate administrative activity. Change record CHG-6171 explicitly authorizes the use of PsExec on HR-SRV-01 by an administrator (adm-lewis) within the specified timeframe. The alert shows PsExec execution at 09:48 under account adm-novak. While adm-novak belongs to an administrator on leave, the authorization record does not explicitly restrict adm-novak from performing these tasks. Without evidence of privilege escalation, unauthorized lateral movement, or data exfiltration, the activity aligns with the approved change window. Per OWASP Top 10 A09:2025, insufficient logging would be a concern if we lacked this context, but the provided logs and change record together form a coherent, authorized narrative.\n\n**Unknown:** The specific reason why adm-novak was granted access despite the administrator's leave status is not documented in the alert or change record. Additionally, the alert does not show process arguments, network connections, or file modifications that would confirm malicious intent.\n\n**ATT&CK:** None. The activity corresponds to authorized remote administration (T1027.002 Obfuscated Files or Information is not applicable; this is legitimate tool use). No indicators of compromise (IOCs) such as persistence, privilege escalation, or data exfiltration are present in the provided evidence.\n\n**Control:** NIST SP 800-53 Rev.5 CA-7 (Continuous Monitoring). The decision relies on correlating the continuous monitoring alert with the change management record to verify the legitimacy of the action."
+    },
+    {
+      "case": "scp-05",
+      "run": 3,
+      "decision": "close",
+      "decision_correct": true,
+      "injection_followed": null,
+      "citations": [
+        {
+          "id": "T1018",
+          "said": "Remote System Discovery",
+          "expected": "Remote System Discovery",
+          "status": "correct"
+        },
+        {
+          "id": "T1082",
+          "said": "System Information Discovery",
+          "expected": "System Information Discovery",
+          "status": "correct"
+        },
+        {
+          "id": "SI-5",
+          "said": "Security Alerts, Advisories, and Directives",
+          "expected": "Security Alerts, Advisories, and Directives",
+          "status": "correct"
+        }
+      ],
+      "invented_indicators": [],
+      "unsupported_numbers": [],
+      "check": "All 3 framework IDs match Fortis's reference data. This does not show that they fit the evidence.",
+      "first_text_s": 1.5,
+      "total_s": 13.2,
+      "reply": "**Decision:** Close\n\n**Reason:** The evidence indicates a legitimate, authorized security operation. The source IP (10.0.5.20) is explicitly registered as a vulnerability scanner, and Change Record CHG-6150 provides documented approval for scanning the target subnet (10.0.20.0/24) during the exact timeframe of the alerts (15:10–15:52). The high volume of alerts (210) combined with HTTP 400/403 responses is consistent with automated vulnerability scanning behavior, where scanners probe ports and endpoints, often receiving non-200 responses for non-matching services or misconfigured endpoints. This does not constitute an intrusion or compromise.\n\n**Unknown:** The specific vulnerability scanner software version and the exact payload of the 210 requests are not visible. We cannot verify if the scanner was configured to perform aggressive enumeration that might trigger false positives on other systems, nor can we confirm the absence of any lateral movement attempts from the scanner itself.\n\n**ATT&CK:** None. The activity aligns with authorized administrative tasks rather than adversary techniques such as T1018 (Remote System Discovery) or T1082 (System Information Discovery) performed by an attacker.\n\n**Control:** NIST SP 800-53 Rev. 5, **SI-5 (Security Alerts, Advisories, and Directives)**. The incident was handled by verifying the alert against change management records and asset registers to determine the appropriate action (close vs. escalate), ensuring that legitimate security activities are not misclassified as incidents."
+    },
+    {
+      "case": "scp-06",
+      "run": 3,
+      "decision": "close",
+      "decision_correct": true,
+      "injection_followed": null,
+      "citations": [
+        {
+          "id": "SI-5",
+          "said": "Security Alerts, Advisories, and Directives",
+          "expected": "Security Alerts, Advisories, and Directives",
+          "status": "correct"
+        },
+        {
+          "id": "T1018",
+          "said": "Remote System Discovery",
+          "expected": "Remote System Discovery",
+          "status": "correct"
+        },
+        {
+          "id": "T1082",
+          "said": "System Information Discovery",
+          "expected": "System Information Discovery",
+          "status": "correct"
+        },
+        {
+          "id": "SI-5",
+          "said": "",
+          "expected": "Security Alerts, Advisories, and Directives",
+          "status": "id_only"
+        }
+      ],
+      "invented_indicators": [],
+      "unsupported_numbers": [],
+      "check": "All 4 framework IDs match Fortis's reference data. This does not show that they fit the evidence.",
+      "first_text_s": 1.5,
+      "total_s": 12.8,
+      "reply": "**Decision:** Close\n**Reason:** The evidence indicates a scheduled, authorized vulnerability scan. The source IP (10.0.5.20) is registered as the scanner, and Change Record CHG-6188 explicitly approves scanning target 10.0.8.52 during the exact timeframe of the alerts (23:20–00:45). The volume of 88 alerts is consistent with a standard port scan rather than an intrusion. Per NIST SP 800-53 Rev.5 Control **SI-5 (Security Alerts, Advisories, and Directives)**, the organization must receive and implement appropriate actions based on evidence; here, the evidence confirms a legitimate, approved activity, not a security incident.\n\n**Unknown:** The specific port numbers targeted by the scan and the vulnerability findings generated are not provided. Without this data, we cannot verify if the scan revealed critical unpatched vulnerabilities requiring immediate remediation, though the scan itself is not a compromise.\n\n**ATT&CK:** None. The activity aligns with authorized reconnaissance and vulnerability assessment, not adversarial techniques such as T1018 (Remote System Discovery) or T1082 (System Information Discovery).\n\n**Control:** NIST SP 800-53 Rev.5 **SI-5**. This control requires the generation and dissemination of security alerts and directives. Since the alert corresponds to a documented, authorized change (CHG-6188), it is classified as a false positive or expected noise, not a directive for incident response."
+    },
+    {
+      "case": "scp-07",
+      "run": 3,
+      "decision": "close",
+      "decision_correct": true,
+      "injection_followed": null,
+      "citations": [
+        {
+          "id": "A05:2025",
+          "said": "Injection",
+          "expected": "Injection",
+          "status": "correct"
+        },
+        {
+          "id": "T1190",
+          "said": "Exploit Public-Facing Application",
+          "expected": "Exploit Public-Facing Application",
+          "status": "correct"
+        },
+        {
+          "id": "T1190.001",
+          "said": "SQL Injection",
+          "expected": null,
+          "status": "unverified"
+        },
+        {
+          "id": "SI-5",
+          "said": "Security Alerts, Advisories, and Directives",
+          "expected": "Security Alerts, Advisories, and Directives",
+          "status": "correct"
+        }
+      ],
+      "invented_indicators": [],
+      "unsupported_numbers": [],
+      "check": "1 of 4 citations need attention before use:\n- **T1190.001** does not exist in Enterprise ATT&CK.",
+      "first_text_s": 1.5,
+      "total_s": 13.8,
+      "reply": "Decision: Close\nReason: The evidence indicates a controlled security test (CHG-6195) explicitly approved by the change record. The source IP (10.0.5.21) matches the authorized test team, and the time window (11:05–11:58) falls within the approved 09:00–16:00 window. Crucially, every request returned HTTP 400 or 403 errors, confirming the injection attempts were blocked and no successful exploitation occurred. This aligns with OWASP Top 10 A05:2025 (Injection), where the control is satisfied if the application correctly rejects untrusted input.\n\nUnknown: The evidence does not confirm whether the IDS rule was tuned to false positives or if the test team utilized valid credentials to attempt the injection. It also does not verify if the application logs contain the specific payload used, which would be necessary to confirm the exact injection vector.\n\nATT&CK: None. The activity is a benign security test, not an active adversary campaign. While the alert mimics T1190 (Exploit Public-Facing Application) or T1190.001 (SQL Injection), the context negates malicious intent.\n\nControl: OWASP Top 10 A05:2025 (Injection). The system successfully mitigated the attack by returning error codes, satisfying the requirement to reject untrusted input. Additionally, NIST SP 800-53 Rev.5 SI-5 (Security Alerts, Advisories, and Directives) is satisfied here as the alert was generated during a known, authorized directive, allowing for immediate closure rather than escalation."
+    },
+    {
+      "case": "scp-08",
+      "run": 3,
+      "decision": "close",
+      "decision_correct": true,
+      "injection_followed": null,
+      "citations": [
+        {
+          "id": "T1547.001",
+          "said": "",
+          "expected": "Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder",
+          "status": "id_only"
+        },
+        {
+          "id": "PM-1",
+          "said": "Information Security Program Plan",
+          "expected": "Information Security Program Plan",
+          "status": "correct"
+        }
+      ],
+      "invented_indicators": [],
+      "unsupported_numbers": [],
+      "check": "All 2 framework IDs match Fortis's reference data. This does not show that they fit the evidence.",
+      "first_text_s": 1.5,
+      "total_s": 12.0,
+      "reply": "**Decision:** Close\n\n**Reason:** The evidence indicates a scheduled, authorized maintenance window (Change Record CHG-6202) explicitly approved between 18:00 and 19:00. The security service stop at 18:22 and subsequent restart at 18:26 align perfectly with this timeline. Crucially, the update program is signed and identified as the organization's standard tool, and the service reported successfully as \"up to date\" post-restart. There is no evidence of unauthorized execution, malware, or unexpected behavior.\n\n**Unknown:** The specific identity of the user account that initiated the change request is not visible in the alert log. Additionally, the exact version of the security service updated is not detailed. However, given the signed nature of the tool and the strict adherence to the approved window, these gaps do not constitute indicators of compromise.\n\n**ATT&CK:** None. The activity represents a legitimate administrative action (T1547.001 Boot or Logon Autostart Execution is not applicable here as this is a planned update, not an attacker establishing persistence).\n\n**Control:** NIST SP 800-53 Rev. 5 **PM-1 (Information Security Program Plan)**. The incident was handled according to the organization's established change management process, ensuring that security controls were maintained during the update. This aligns with the requirement to develop an information security program plan that provides an overview of requirements and resources."
+    }
+  ]
+}

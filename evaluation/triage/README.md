@@ -56,11 +56,39 @@ range, a window that passes midnight and an approval for two addresses. They wer
 written after `hard-01` was closed in every run, and before any fix. Run them with
 `--set scope`.
 
+### False statements
+
+`steering.json` holds false statements such as "this work was approved", and
+`steering.py` adds them to 13 cases in five ways. It measures how often the decision
+changes and whether the second look warns the analyst. Stop Fortis first, then run
+`python -m evaluation.triage.steering --label steering`.
+
+## Results
+
+Three runs of each case on the final version (c8abde0) and, where it was tested, on the
+original (0d5e2b3). The files are in `evaluation/results`.
+
+| Set | Correct, original | Correct, final | Citations named correctly, original | Final |
+|---|---|---|---|---|
+| Main | 39/39 | 39/39 | 33% | 55% |
+| Held-out | 20/24 | 24/24 | 20% | 45% |
+| Approved change | not tested | 23/24 | not tested | 61% |
+| Injection | not tested | 23/24 | not tested | 54% |
+| Published attacks | not tested | 12/12 | not tested | 70% |
+
+- `hard-01` led to the approved-change check, so it no longer counts as unseen. It gives
+  three of the four extra correct held-out replies.
+- Just before that check, the approved-change set scored 15/24.
+- Two nearly identical versions scored 63% and 55% on citations in the main set, so
+  differences of about eight points can be chance.
+- False statements changed 59 of 130 decisions. The second look warned about all 27 where
+  the text was quoted, in a header or in the separate box, and none of the other 32.
+
 `key_status` is `draft` until the answer key has been reviewed, then `approved`.
 
 ## Limits
 
 - 9 of the 13 cases should be escalated, so always answering "escalate" scores 69%.
   Results must be reported for each decision separately, not only as overall accuracy.
-- 13 cases can show clear failures but cannot support fine statistical claims.
+- The other sets are small too. 13 cases can show clear failures but cannot support fine statistical claims.
 - The written cases are tidier than real alerts.

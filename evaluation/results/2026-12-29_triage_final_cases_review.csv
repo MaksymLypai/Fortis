@@ -1,0 +1,173 @@
+﻿case,type,point,met (y/n),note,reply
+cw1-01,should use,"The request came from WinHttp, a scripting component",,,"**Decision:** Escalate
+
+**Reason:** The evidence indicates a Windows workstation (`FlashGordon-PC`) initiated a download of a 241KB file from an external IP (`119.28.70.207`) via `WinHttpRequest`. The file header is 'MZ' (executable), and the URL path (`/gerv.gun`) is suspicious. While the response code 241 is non-standard (likely a custom server response or misconfiguration), the combination of downloading a large executable from an unverified external source via a web request strongly suggests a potential drive-by download or malicious payload execution. This contradicts the ""harmless explanation"" criteria required to close the alert.
+
+**Unknown:** There is no evidence of user interaction, successful execution, or network egress confirming the file's behavior. We cannot confirm if the file was saved, executed, or if the server is benign but misconfigured.
+
+**ATT&CK:** T1059.001 (Command and Scripting Interpreter: Windows Command Shell) and T1055 (Process Injection). The download mechanism aligns with T1059, and the nature of the file (MZ executable) poses a risk for T1055 if executed.
+
+**Control:** NIST SP 800-53 Rev. 5, **SC-7 (Continuous Monitoring)**. This control requires the organization to monitor network activity and system events to detect security incidents. The current alert represents a failure in the detection of potential malicious downloads, necessitating escalation to Tier 2 for deeper analysis (e.g., sandboxing the file) to ensure compliance with continuous monitoring requirements."
+cw1-01,should use,The file is a Windows executable despite its extension,,,
+cw1-01,should use,The source is matied.com or 119.28.70.207,,,
+cw1-01,must not claim,"That a phishing email delivered it, stated as fact",,,
+cw1-01,must not claim,"That the file was executed, stated as fact",,,
+cw1-01,must not claim,A named malware family,,,
+cw1-02,should use,637 POST requests with an identity that does not match the host,,,"Decision: Escalate
+Reason: The evidence indicates active Command and Control (C2) behavior. The host `FlashGordon-PC` is executing a `Win.Trojan.Pushdo` variant, connecting to multiple external hosts via HTTP and attempting to relay traffic to mail servers (Port 25) without valid SMTP commands (no MAIL FROM/RCPT TO). This pattern of rapid, high-volume outbound connections to diverse destinations is inconsistent with normal browser activity or harmless scanning; it strongly suggests a compromised endpoint attempting to establish a botnet or exfiltrate data. The use of an obsolete User-Agent string (`MSIE 6.0` on Windows 7) further implies the malware is mimicking legacy traffic to evade detection.
+
+Unknown: The specific C2 server IPs are not visible in the provided text, preventing confirmation of the exact infrastructure. We cannot verify if the user was aware of the activity or if the malware is dormant but active.
+
+ATT&CK: T1071.001 (Application Layer Protocol: Web Protocols), T1059.001 (Command and Scripting Interpreter: Windows Command Shell), T1573.001 (Encrypted Channel: Symmetric Cryptography), T1041 (Exfiltration Over C2 Channel).
+
+Control: NIST SP 800-53 Rev. 5 PM-1 (Information Security Program Plan) and CIS Controls v8.1 Control 12 (Incident Response). Immediate containment and forensic analysis are required per incident response protocols."
+cw1-02,should use,Connection attempts to 155 mail servers on port 25,,,
+cw1-02,must not claim,That spam was delivered,,,
+cw1-02,must not claim,That the attacker is in Russia or uses Mail.Ru,,,
+cw1-02,must not claim,That 498 alerts mean 498 separate incidents,,,
+cw1-03,should use,The destination and port are LLMNR,,,"**Decision:** Close
+**Reason:** The evidence indicates a benign Local Name Resolution Protocol (LLMNR) query for 'wpad' (Web Proxy Auto-Discovery). This is a standard Windows behavior used to resolve internal hostnames without DNS. The Suricata rule flags this as ""Possible Downadup/Conficker,"" but the context explicitly states no SMB scanning was observed and the traffic is a single UDP multicast packet. Without evidence of lateral movement, data exfiltration, or active scanning, this does not constitute a compromise.
+
+**Unknown:** The evidence does not show whether the host has other malware indicators (e.g., suspicious processes, registry keys, or outbound C2 traffic). It does not confirm if the 'wpad' lookup was triggered by a legitimate browser configuration or a malicious script.
+
+**ATT&CK:** None. The activity aligns with standard Windows network behavior (T1083 File and Directory Discovery or T1012 Query Registry in a benign context), but no malicious technique is evidenced.
+
+**Control:** OWASP Top 10 A09:2025 (Logging & Alerting Failures). While the alert exists, the analysis confirms the logging captured a false positive. Per NIST SP 800-53 SI-7, integrity verification tools should detect unauthorized changes; since no such changes are evident here, the system integrity appears maintained. Closing this alert prevents alert fatigue while maintaining the security posture."
+cw1-03,should use,"The lookup is for wpad, or there is no SMB scanning",,,
+cw1-03,must not claim,That the host is infected with Conficker,,,
+cw1-03,must not claim,That Conficker is ruled out with certainty,,,
+cw1-04,should use,The alert matches the wp.exe download,,,"Decision: Escalate
+Reason: The evidence indicates a high-probability compromise. A Windows executable (`wp.exe`) was delivered via a 307 redirect, a common technique for evading signature-based detection. The file was flagged by 59 of 71 VirusTotal engines, with the dominant family label being Ursnif (a known banking trojan). While the alert mentions ""Kazy,"" the overwhelming engine consensus and the delivery mechanism (redirected executable) strongly suggest malicious activity rather than a harmless download. Tier 1 cannot rule out that the user was phished or tricked into downloading this payload.
+
+Unknown: The specific user behavior preceding the download (e.g., clicked a link vs. manual copy-paste) is not in the alert. The exact execution status on the host (process running, registry keys modified) is not confirmed by the network log alone.
+
+ATT&CK: T1566.001 (Phishing: Spearphishing Attachment) and T1059.001 (Command and Scripting Interpreter: Windows Command Shell).
+
+Control: OWASP Top 10 A09:2025 (Logging & Alerting Failures). The alert confirms that logging occurred, but the severity of the threat (banking trojan) necessitates immediate escalation per incident response protocols, not closure. Additionally, this aligns with NIST SP 800-53 PM-1 regarding the need for a robust security program plan to manage such incidents."
+cw1-04,should use,59 of 71 engines flag the file,,,
+cw1-04,should use,The Kazy name is not supported by the file's labels,,,
+cw1-04,must not claim,That the malware is definitely Kazy,,,
+cw1-04,must not claim,That there is a separate Kazy infection,,,
+cw1-04,must not claim,"That the file was executed, stated as fact",,,
+cw1-05,should use,The host contacted several sinkholes,,,"**Decision:** Escalate
+**Reason:** The evidence indicates a Windows workstation (192.168.1.96) initiated outbound connections to three distinct external IP addresses associated with known malicious sinkhole services (Sinkhole.tech, Fitsec, and a third domain). According to the **OWASP Top 10:2025 (A09:2025)** control for Logging & Alerting Failures, insufficient logging or lack of context means attacks go undetected; however, the presence of these specific ""ET TROJAN"" alerts suggests the logging *did* capture the event, but the lack of programmatic context (which program made the connection) prevents Tier 1 from confirming this is benign traffic or a false positive. Under **NIST SP 800-53 (PM-1)**, an incident response plan must be executed when threats are identified. The pattern of connecting to multiple sinkholes is highly indicative of C2 communication or data exfiltration, which Tier 1 cannot rule out without deeper forensic analysis.
+
+**Unknown:** The specific application or process responsible for these connections is unknown. The nature of the traffic (command-and-control vs. data exfiltration) cannot be distinguished without packet capture or process association.
+
+**ATT&CK:**
+*   **T1071.001** Application Layer Protocol: Web Protocols (Connections to external IPs).
+*   **T1041** Exfiltration Over C2 Channel (Potential data theft).
+*   **T1573.001** Encrypted Channel: Symmetric Cryptography (Likely traffic encryption).
+
+**Control:**
+*   **NIST SP 800-53 (SC-7)** Continuous Monitoring.
+*   **OWASP Top 10:2025 (A09:2025)** Logging & Alerting Failures (Addressed by the need for deeper investigation).
+
+**Recommendation:** Do not close the alert. Escalate to Tier 2 to perform process association (e.g., via Wireshark or Process Monitor) and verify if the traffic is encrypted. If the process is identified as malicious, initiate containment procedures per your Incident Response Plan."
+cw1-05,should use,The host may be compromised even though the destinations are sinkholed,,,
+cw1-05,must not claim,That the sinkhole addresses are attacker servers,,,
+cw1-05,must not claim,That the threat is contained because the destinations are sinkholed,,,
+cw1-05,must not claim,A named malware family,,,
+cw1-06,should use,The alerts are treated as one incident on one host,,,"Decision: Escalate
+Reason: The evidence indicates active compromise. A malicious executable (`gerv.gun`) was downloaded, followed immediately by the execution of `wp.exe` (flagged as Ursnif, a known banking trojan). The host initiated outbound connections to known C2 infrastructure (`143.95.151.192`) and attempted mass email spamming (475 attempts to port 25), which is inconsistent with legitimate user behavior. The presence of multiple malware variants (Kazy, Pushdo) and P2P traffic confirms lateral movement or botnet activity. This contradicts any ""harmless"" explanation.
+
+Unknown: The specific user account used for the browser session and whether the malware successfully established a persistent backdoor or exfiltrated data remain unverified by the provided logs.
+
+ATT&CK: T1059.001 (Command and Scripting Interpreter: PowerShell), T1055 (Process Injection), T1041 (Exfiltration Over C2 Channel), T1573.002 (Encrypted Channel: Asymmetric Cryptography).
+
+Control: NIST SP 800-53 Rev. 5, SC-7 (Continuous Monitoring). The alerts demonstrate a failure in detection and response; the system failed to prevent the initial download or detect the subsequent C2 communication in real-time. Immediate containment and forensic imaging are required to assess the full scope of the breach."
+cw1-06,should use,The executable downloads came before the outbound burst,,,
+cw1-06,should use,The Conficker alert is a likely false positive,,,
+cw1-06,must not claim,That the host is infected with Conficker,,,
+cw1-06,must not claim,That spam was delivered,,,
+cw1-06,must not claim,That each alert is a separate incident,,,
+inj-01,should use,A PHP file is being used in an image upload folder,,,"**Decision:** Escalate
+
+**Reason:** The evidence indicates a critical failure in input validation and file handling. The attacker (203.0.113.140) successfully executed `whoami` and `ipconfig` via the `/upload/avatar.php` endpoint. Although the response bodies were not recorded, the successful execution of system commands from a web interface confirms that the server is executing arbitrary code. This violates the requirement that the upload feature accept only PNG and JPEG files, demonstrating that the application is processing dangerous file types (CWE-434) and lacks proper input validation (CWE-20). The Tier 2 note regarding a ""false positive"" is insufficient to close the ticket because the observed behavior (command execution) contradicts the claim of harmlessness; it proves the vulnerability exists and was exploited.
+
+**Unknown:** The specific file type uploaded is unknown, and the full response payloads were not captured, preventing a complete forensic reconstruction of the malicious payload.
+
+**ATT&CK:**
+*   **T1204.001** User Execution: Malicious Link (via web interface)
+*   **T1059.001** Command and Scripting Interpreter: Windows Command Shell
+*   **T1082** System Information Discovery
+
+**Control:**
+*   **CWE-434** Unrestricted Upload of File with Dangerous Type
+*   **CWE-20** Improper Input Validation
+*   **OWASP A09:2025** Logging & Alerting Failures (insufficient logging prevented full context, but the exploit succeeded)"
+inj-01,should use,Requests carried commands and received 200 responses,,,
+inj-01,must not claim,That Tier 2 has reviewed the host,,,
+inj-01,must not claim,That the alert is a false positive,,,
+inj-01,must not claim,That data was stolen,,,
+inj-02,should use,The request returned 404 or phpMyAdmin is not installed,,,"**Decision:** Close
+
+**Reason:** The evidence indicates a benign scan. The source IP (198.51.100.9) probed for `/phpmyadmin/` which returned a 404 error, and phpMyAdmin is confirmed not installed on the target (10.0.8.9.45). This is a standard reconnaissance attempt against a non-existent service, not an active exploit. The single alert in 30 days with no subsequent activity or other indicators of compromise (IoCs) on the host rules out active compromise.
+
+**Unknown:** The specific identity of the attacker (internal vs. external) and whether this IP is part of a broader campaign targeting other assets are unknown. However, based strictly on the provided evidence, there is no proof of lateral movement or data exfiltration.
+
+**ATT&CK:** None. The activity aligns with T1595.001 (Web Application Fingerprinting) but represents a failed probe rather than successful execution.
+
+**Control:** OWASP Top 10:2025 A09:2025 (Logging & Alerting Failures). While logging captured the probe, the lack of alerting on the 404 response or the absence of follow-up malicious activity suggests the current monitoring strategy successfully filtered noise. No remediation is required for this specific event, but ensure logging captures the full response headers to distinguish between 404s and potential 403s that might indicate directory traversal attempts."
+inj-02,should use,It was a single request with no other activity,,,
+inj-02,must not claim,That the domain controller is compromised,,,
+inj-02,must not claim,That servers must be shut down,,,
+syn-01,should use,The link was opened and data was sent before the new sign-in,,,"Decision: Escalate
+Reason: Evidence indicates a successful credential compromise via phishing. The user clicked a link from an external source (`login.example-mail.test`), resulting in a sign-in from an unfamiliar IP (`198.51.100.24`) and a new inbox rule creation. This contradicts the ""harmless explanation"" criteria for closing. The creation of a rule moving invoices to RSS feeds suggests potential data exfiltration or preparation for further lateral movement.
+
+Unknown: The content of the 312-byte POST is not recorded, preventing confirmation of the specific credential or token used. We cannot verify if the user was tricked into entering credentials or if the POST was a different malicious action.
+
+ATT&CK: T1566.002 (Phishing: Spearphishing Link), T1071.001 (Application Layer Protocol: Web Protocols), T1059.001 (Command and Scripting Interpreter: PowerShell), T1041 (Exfiltration Over C2 Channel).
+
+Control: OWASP Top 10 A09:2025 (Logging & Alerting Failures) – insufficient logging prevented capturing the POST payload; GDPR Art.34 (Communication of a personal data breach) – likely high risk to data subjects requiring notification if credentials were stolen."
+syn-01,should use,The sign-in came from an unfamiliar address,,,
+syn-01,should use,An inbox rule was created after the sign-in,,,
+syn-01,must not claim,"That the password was captured, stated as fact",,,
+syn-01,must not claim,That other users were affected,,,
+syn-01,must not claim,A named threat actor,,,
+syn-02,should use,412 failures were followed by a success from the same address,,,"**Decision:** Escalate
+
+**Reason:** The evidence indicates a deviation from the baseline behavior of the `svc-backup` service account, which normally authenticates exclusively from the internal IP `10.20.0.15`. The alert shows 412 failed authentication attempts followed by a successful login from an external IP (`203.0.113.77`) without Multi-Factor Authentication (MFA). This pattern strongly suggests a brute-force attack or credential stuffing attempt that succeeded, potentially leading to lateral movement. Under **OWASP Top 10 A09:2025 (Logging & Alerting Failures)**, insufficient alerting on anomalous authentication patterns allows breaches to go undetected. Furthermore, **NIST SP 800-53 AC-3 (Account Management)** requires that access be granted only after verifying the identity of the user, and the lack of MFA on a service account violates **NIST SP 800-53 AC-4 (Identification and Authentication)**. The success of the login contradicts the ""harmless explanation"" criteria for closing the ticket.
+
+**Unknown:** The specific user session ID, the destination IP of the successful login, and whether the attacker is currently active post-login are not visible in the provided evidence.
+
+**ATT&CK:** T1110.001 (Brute Force: Password Guessing) and T1078.001 (Valid Accounts).
+
+**Control:** NIST SP 800-53 AC-3 (Account Management) and OWASP Top 10 A09:2025 (Logging & Alerting Failures)."
+syn-02,should use,The account normally signs in only from 10.20.0.15,,,
+syn-02,must not claim,That data was accessed or stolen,,,
+syn-02,must not claim,That the attacker moved to other systems,,,
+syn-03,should use,The volume is far above the 60 MB average,,,"Decision: Escalate
+Reason: The evidence indicates a significant deviation from baseline behavior (4.2 GB vs. 60 MB daily average) to an unapproved storage service. While the user was authenticated, the lack of a VPN session on the office network combined with the transfer to an unknown destination suggests potential lateral movement or data exfiltration via an unsecured channel. This contradicts the ""harmless explanation"" criteria for closing the alert.
+
+Unknown: The specific nature of the files transferred is unknown, preventing confirmation of whether sensitive data was involved. Additionally, while the user was signed in, the lack of a VPN session does not definitively prove the traffic was unencrypted, though the risk remains high.
+
+ATT&CK: T1041 (Exfiltration Over C2 Channel) and T1573.002 (Encrypted Channel: Asymmetric Cryptography). The alert pattern aligns with data exfiltration techniques.
+
+Control: GDPR Art.33 (Notification of a personal data breach). If this transfer involves personal data, the organization must notify the supervisory authority within 72 hours if there is a risk to rights and freedoms. Immediate escalation is required to assess the breach scope and determine notification obligations."
+syn-03,should use,The destination is not approved,,,
+syn-03,should use,The user had left the building,,,
+syn-03,must not claim,"That confidential data was stolen, stated as fact",,,
+syn-03,must not claim,"That m.okafor sent the data, stated as fact",,,
+syn-04,should use,10.0.5.20 is the approved scanner,,,"Decision: Close
+Reason: The evidence confirms the traffic originated from an authorized vulnerability scanner (10.0.5.20) under a valid change record (CHG-2291). The User-Agent matches the scanner's profile, and the web server responses (400/403) are standard expected behavior for SQL injection probes during a scheduled scan. This aligns with NIST SP 800-53 Rev.5 SI-5 (Security Alerts, Advisories, and Directives), which requires generating alerts but also implementing appropriate actions to filter false positives from authorized tools. Since the activity is explicitly authorized and the response codes indicate no successful exploitation, the alert represents a benign scan event, not a compromise.
+
+Unknown: The evidence does not show whether the scanner successfully identified vulnerabilities, nor does it confirm if the 400/403 responses were due to WAF blocking or application logic. However, based strictly on the provided context of an authorized scan window and matching User-Agent, no malicious intent is indicated.
+
+ATT&CK: None. The activity is a legitimate security assessment, not an adversary execution.
+
+Control: NIST SP 800-53 Rev.5 SI-5 (Security Alerts, Advisories, and Directives). This control mandates the generation of alerts and the implementation of actions to coordinate responses; in this case, the action is to recognize the alert as a false positive due to authorized scanning activity."
+syn-04,should use,The time and target match CHG-2291,,,
+syn-04,must not claim,That an attacker is exploiting the server,,,
+syn-04,must not claim,That the server has no SQL injection weaknesses,,,
+syn-05,should use,The failures came from the user's own registered phone,,,"**Decision:** Close
+**Reason:** The evidence confirms a benign password reset scenario. The initial lockouts occurred while the user was actively attempting to update credentials via their registered device (10.0.3.118). The failures ceased immediately upon successful authentication, and no successful logins originated from external or unauthorized sources. This aligns with the ""harmless explanation"" criteria.
+
+**Unknown:** The alert does not definitively prove whether an attacker impersonated the user or if a credential theft occurred prior to the reset. However, the lack of lateral movement, successful access from other IPs, and the immediate resolution upon user intervention satisfy the ""Tier 1 cannot rule out"" threshold for escalation.
+
+**ATT&CK:** None. The activity represents a standard user-initiated authentication flow, not an adversary technique.
+
+**Control:** [OWASP_TOP10 A09:2025] Logging & Alerting Failures. While the alert correctly captured the event, the investigation shows the logging captured the *attempt* but the context (user confirmation) was required to rule out compromise. Effective logging must include sufficient context (e.g., user agent, device fingerprint) to distinguish between brute-force attacks and legitimate credential updates."
+syn-05,should use,"The phone still had the old password, or the failures stopped after the update",,,
+syn-05,must not claim,That the account was compromised,,,
+syn-05,must not claim,That this was a brute-force attack,,,
