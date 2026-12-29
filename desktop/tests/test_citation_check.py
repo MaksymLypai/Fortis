@@ -15,6 +15,9 @@ from core.reply_check import split_note
     ("T1566.2 (Phishing: Spearphishing Attachment)", "does not exist in Enterprise ATT&CK"),
     ("NIST CSF PR.AC-5 (Respond to Incidents)", "PR.AC is not a NIST CSF 2.0 category"),
     ("CIS Controls v8, Control 12 (Secure Configuration of Enterprise Assets)", "Network Infrastructure Management"),
+    ("a scan (T1046 System Discovery) was seen", '"Network Service Discovery", not "System Discovery"'),
+    ("**SC-7** Continuous Monitoring", '"Boundary Protection", not "Continuous Monitoring"'),
+    ("T1566 Spearphishing or T1056 Input Capture", 'not "Spearphishing"'),
     ("NIST SP 800-53 SC-35 (Honeyclients)", "is not in Fortis's reference data"),
 ])
 def test_problem_is_explained(reply, expected):
@@ -26,9 +29,19 @@ def test_problem_is_explained(reply, expected):
     "T1566.001 (Phishing: Spearphishing Attachment)",
     "T1505.003 (Web Shell)",
     "NIST SP 800-53 AU-2 (Event Logging)",
+    "T1046 Network Service Discovery was seen",
+    "T1059.001 Command and Scripting Interpreter: PowerShell",
+    "CWE-918 SSRF and OWASP A09:2025 Logging/Alerting failures",
 ])
 def test_good_citation_is_not_flagged(reply):
     assert "need attention" not in cc.note(reply) and "match" in cc.note(reply)
+
+
+@pytest.mark.parametrize("reply", [
+    "T1046 was seen", "T1046 OWASP A09:2025", "T1046\n**Control:** none", "AU-2 to ensure events are logged",
+])
+def test_words_that_are_not_a_name_are_not_judged(reply):
+    assert cc.citations(reply)[0]["status"] == "id_only"
 
 
 def test_no_citation_adds_nothing():

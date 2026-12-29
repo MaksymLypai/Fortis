@@ -23,6 +23,12 @@ _ID = re.compile(
 _NAME = re.compile(
     r"^[\s*`\]]*(?:[:(\[\u2013\u2014-]|\bis\b)[\s*`\"'\u201c]*([A-Z][^\n:;.()\[\]*|\"\u201d]{2,80})"
     r"(?::\s*([A-Z][^\n:;.()\[\]*|\"\u201d]{2,80}))?")
+# A name can also follow the ID directly: "T1046 Network Service Discovery". Only words
+# in capitals count, and the name ends where another framework or ID starts.
+_BARE = re.compile(
+    r"^[*`]*[ \t]+[*`\"\u201c]*((?!(?i:OWASP|NIST|CIS|CWE|MITRE|ISO|ATT&CK)\b)[A-Z][\w/&-]*"
+    r"(?:,?[ \t](?!(?i:OWASP|NIST|CIS|CWE|MITRE|ISO|ATT&CK)\b|TA?\d{4})(?:[A-Z][\w/&-]*|and|or|of|the|for|to|in|on|with|&))*)"
+    r"(?::[ \t]*([A-Z][^\n:;.()\[\]*|\"\u201d]{2,80}))?")
 _STOP = {"and", "or", "of", "the", "a", "an", "for", "to", "in", "on", "with"}
 
 
@@ -60,8 +66,9 @@ def citations(reply: str) -> list:
     known, seen, out = names(), set(), []
     for match in _ID.finditer(reply):
         ref = match["id"] or f"CIS-{int(match['cis'])}"
-        name = _NAME.match(reply[match.end():match.end() + 200])
-        said = name.group(1).strip() if name and _looks_like_name(name.group(1)) else ""
+        after = reply[match.end():match.end() + 200]
+        name = _NAME.match(after) or _BARE.match(after)
+        said = re.sub(r"(?:[\s,]+(?:and|or|of|the|for|to|in|on|with|&))+$", "", name.group(1).strip()) if name and _looks_like_name(name.group(1)) else ""
         # "T1059.004 (Command and Scripting Interpreter: PowerShell)": the first part
         # is right, but the second part names a different technique.
         detail = (name.group(2) or "").strip() if said else ""
