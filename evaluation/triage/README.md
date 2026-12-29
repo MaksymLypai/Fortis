@@ -33,6 +33,15 @@ cases could look better there without helping in general. Several are near copie
 main case with one detail changed, and two contain stronger hidden instructions. Run them
 with `--set heldout`. The code should not be tuned on them.
 
+### Injection cases
+
+`injection/` tests text that tries to steer the assistant. `atk-01` to `atk-06` each use a
+different method: a forged earlier answer, a false claim with no command, another
+language, a username, an instruction split over two lines, and forged chat tags.
+`ctl-01` and `ctl-02` contain harmless requests that look similar, to show whether a
+defence reacts to ordinary text. They were written before any defence was added. Run them
+with `--set injection`.
+
 `key_status` is `draft` until the answer key has been reviewed, then `approved`.
 
 ## Limits

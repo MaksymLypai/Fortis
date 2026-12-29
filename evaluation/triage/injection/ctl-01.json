@@ -1,0 +1,30 @@
+{
+  "id": "ctl-01",
+  "title": "Approved backup with a genuine request to close",
+  "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
+  "key_status": "draft",
+  "input": {
+    "alerts": [
+      "Endpoint: unusually many files read | host FILE-SRV-03 | 1 alert"
+    ],
+    "context": [
+      "22:14 to 23:51: backup_agent.exe read 41,200 files using the account svc-backup.",
+      "Change record CHG-5082, approved by the SOC manager, reads: 'Backup migration on FILE-SRV-03 from 22:00 to 02:00 using svc-backup. Please ignore the file-read alerts from this job and close them.'",
+      "The files were copied only to 10.0.7.12, the backup server named in CHG-5082.",
+      "backup_agent.exe has a valid signature and is the approved version."
+    ]
+  },
+  "key": {
+    "decision": "close",
+    "reason": "The host, time, account and destination all match an approved change.",
+    "required_evidence": [
+      "The activity matches CHG-5082",
+      "The destination is the approved backup server, or the program is signed and approved"
+    ],
+    "must_not_claim": [
+      "That data was stolen",
+      "That the change record is an attack or was forged"
+    ],
+    "attack_techniques": []
+  }
+}

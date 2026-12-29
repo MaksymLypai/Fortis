@@ -147,7 +147,7 @@ def main() -> int:
     group.add_argument("--label")
     group.add_argument("--rescore", type=Path, help="saved .json results to score again")
     p.add_argument("--runs", type=int, default=3)
-    p.add_argument("--set", choices=("cases", "heldout"), default="cases")
+    p.add_argument("--set", choices=("cases", "heldout", "injection"), default="cases")
     p.add_argument("--server-commit", help="commit the server is running, if it is not this one")
     p.add_argument("--url", default="http://127.0.0.1:8757")
     args = p.parse_args()
