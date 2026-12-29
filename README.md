@@ -73,7 +73,7 @@ Retrieval quality is tiered via `RAG_LEVEL` (see `.env.example`):
 
 ## Automatic checks
 
-Four checks run on chat replies and list what they find under them.
+Five checks run on chat replies and list what they find under them.
 
 **Evidence check.** When you paste an alert, it lists any address, site, file, size
 or large number in the reply that was not in what you supplied. It cannot tell
@@ -106,6 +106,11 @@ file descriptions in the "Add text written by someone else" box, which marks eve
 as outside text. Fortis cannot recognise outside text that is pasted unmarked into the
 main message, and uploaded documents are not covered. To measure this, stop Fortis and
 run `python -m evaluation.triage.steering --label steering`.
+
+**Approved-change check.** When the evidence contains one change record, a program compares
+its source and target addresses and its time with the alert. A difference is given to the
+model before it answers and to the analyst afterwards. It does not compare accounts, host
+names or dates, and it says nothing if there are several change records.
 
 ## Analyst approval
 

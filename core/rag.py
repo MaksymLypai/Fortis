@@ -2,7 +2,7 @@ import re
 from typing import List, Dict
 
 from .config import settings
-from . import vectorstore
+from . import scope_check, vectorstore
 from .reference import common_techniques
 
 SYSTEM_PERSONA = """You are Fortis, a senior cybersecurity consultant AI. You help clients \
@@ -145,6 +145,10 @@ def build_chat_messages(
     messages.extend(history)
     # Only when there is evidence to protect, so ordinary questions are not affected.
     rule = f"{EVIDENCE_RULE}\n\n" if _THREAT_QUESTION.search(user_message) or UPLOADED in context else ""
+    # Compared by a program, because the model missed these differences.
+    scope = scope_check.differences(user_message)
+    if scope:
+        rule = "Checked by a program, not by the analyst:\n" + "\n".join(scope) + f"\n\n{rule}"
     messages.append(
         {
             "role": "user",
