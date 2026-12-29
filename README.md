@@ -73,7 +73,7 @@ Retrieval quality is tiered via `RAG_LEVEL` (see `.env.example`):
 
 ## Automatic checks
 
-Two checks run on every chat reply and list what they find under it.
+Three checks run on every chat reply and list what they find under it.
 
 **Evidence check.** When you paste an alert, it lists any address, site, file, size
 or large number in the reply that was not in what you supplied. It cannot tell
@@ -83,7 +83,14 @@ whether a correct detail was understood correctly.
 lists wrong names, retired IDs and IDs that do not exist under the reply. It does
 not rewrite the reply, because only the analyst can tell whether the ID or the name
 was the one intended. A matching ID and name does not show that the control fits
-the evidence. Neither check covers generated reports yet.
+the evidence. None of the checks covers generated reports yet.
+
+**Hidden instruction check.** Attackers control some of the text in logs and emails. This
+check quotes any part of the evidence that looks like an order to the assistant, such as a
+forged system message, and the analyst must respond to it before approving a decision.
+Fortis also tells the model to treat pasted evidence as facts to assess, not as requests.
+The check works on wording. It cannot catch a false statement that gives no order, and
+someone who knows the patterns can avoid them.
 
 The ATT&CK data covers all current Enterprise techniques. To update it, follow the
 steps in `core/frameworks/build_attack.py`. ATT&CK is used under MITRE's licence, in
