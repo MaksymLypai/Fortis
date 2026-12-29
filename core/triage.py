@@ -53,7 +53,7 @@ def decide(engagement_id: str, message_id: int, decision: str, analyst: str, rea
         if decision != item["suggested"]:
             raise ValueError("Give a reason for disagreeing with the suggestion.")
         if item["warning"]:
-            raise ValueError("The automatic checks found problems in this reply. Say how you dealt with them.")
+            raise ValueError("The automatic checks raised a warning. Say how you dealt with it.")
     return store.add_triage_decision(engagement_id, message_id, item["suggested"], decision,
                                      analyst, reason, item["warning"], item["alert"], item["reply"])
 

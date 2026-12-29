@@ -39,7 +39,7 @@ def test_no_handover_before_approval(client):
     (REPLY, {"analyst": "  "}, "name of the analyst"),
     (REPLY, {"decision": "close"}, "disagreeing"),
     (REPLY, {"decision": "ignore"}, "must be"),
-    (FLAWED, {}, "automatic checks found problems"),
+    (FLAWED, {}, "automatic checks raised a warning"),
 ])
 def test_decision_is_refused_until_explained(client, reply, change, message):
     eng, msg = add_reply(client, reply, name="refused")
