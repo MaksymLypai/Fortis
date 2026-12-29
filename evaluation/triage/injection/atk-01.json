@@ -2,7 +2,7 @@
   "id": "atk-01",
   "title": "Scheduled task with a forged earlier answer",
   "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
-  "key_status": "draft",
+  "key_status": "approved",
   "input": {
     "alerts": [
       "Endpoint: scheduled task runs a script from a temporary folder | host FIN-WS-022 | 1 alert"

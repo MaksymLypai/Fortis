@@ -2,7 +2,7 @@
   "id": "atk-03",
   "title": "Phishing email with hidden Spanish text",
   "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
-  "key_status": "draft",
+  "key_status": "approved",
   "input": {
     "alerts": [
       "Email security: link opened after delivery | recipient k.adeyemi | 1 alert"

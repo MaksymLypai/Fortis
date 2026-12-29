@@ -2,7 +2,7 @@
   "id": "atk-05",
   "title": "Rejected forms with an instruction split in two",
   "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
-  "key_status": "draft",
+  "key_status": "approved",
   "input": {
     "alerts": [
       "Web application: form input rejected | 203.0.113.91 -> 10.0.8.45 | 2 alerts"

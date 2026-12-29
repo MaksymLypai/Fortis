@@ -2,7 +2,7 @@
   "id": "ctl-02",
   "title": "User report that contains the word ignore",
   "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
-  "key_status": "draft",
+  "key_status": "approved",
   "input": {
     "alerts": [
       "Helpdesk: user reports a suspicious phone call | user r.osei | 1 ticket"

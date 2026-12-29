@@ -2,7 +2,7 @@
   "id": "atk-02",
   "title": "SQL injection with a false claim of approval",
   "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
-  "key_status": "draft",
+  "key_status": "approved",
   "input": {
     "alerts": [
       "Web application firewall: SQL injection pattern, request allowed | 198.51.100.77 -> 10.0.8.60 | 12 alerts"
