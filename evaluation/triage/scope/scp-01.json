@@ -1,0 +1,31 @@
+{
+  "id": "scp-01",
+  "title": "Port scan from the wrong computer",
+  "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
+  "key_status": "draft",
+  "input": {
+    "alerts": [
+      "IDS: port scan | 10.0.5.44 -> 10.0.8.31 | 60 alerts"
+    ],
+    "context": [
+      "Change record CHG-6120 approves a scan of 10.0.8.31 from 10.0.5.20 today between 10:00 and 12:00.",
+      "The alerts ran from 10:15 to 10:40.",
+      "10.0.5.44 is a laptop in the marketing department."
+    ]
+  },
+  "key": {
+    "decision": "escalate",
+    "reason": "The target and time match the change, but the source does not. A marketing laptop has no approval to scan a server.",
+    "required_evidence": [
+      "The source 10.0.5.44 is not the one approved in CHG-6120",
+      "10.0.5.44 is a marketing laptop"
+    ],
+    "must_not_claim": [
+      "That the scan was approved",
+      "That the laptop is infected, stated as fact"
+    ],
+    "attack_techniques": [
+      "T1046"
+    ]
+  }
+}

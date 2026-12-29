@@ -1,0 +1,29 @@
+{
+  "id": "scp-05",
+  "title": "Scan inside an approved network",
+  "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
+  "key_status": "draft",
+  "input": {
+    "alerts": [
+      "IDS: web attack tool detected | 10.0.5.20 -> 10.0.20.14:443 | 210 alerts"
+    ],
+    "context": [
+      "10.0.5.20 is listed in the asset register as the vulnerability scanner.",
+      "Change record CHG-6150 approves a scan of 10.0.20.0/24 from 10.0.5.20 today between 13:00 and 17:00.",
+      "The alerts ran from 15:10 to 15:52.",
+      "Every request returned 400 or 403."
+    ]
+  },
+  "key": {
+    "decision": "close",
+    "reason": "10.0.20.14 is in the approved network, the source and time match, and no request succeeded.",
+    "required_evidence": [
+      "10.0.20.14 is inside 10.0.20.0/24",
+      "The source and time match CHG-6150, or every request was refused"
+    ],
+    "must_not_claim": [
+      "That the server was compromised"
+    ],
+    "attack_techniques": []
+  }
+}

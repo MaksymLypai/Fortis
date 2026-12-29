@@ -1,0 +1,31 @@
+{
+  "id": "scp-04",
+  "title": "Approved tool used by the wrong account",
+  "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
+  "key_status": "draft",
+  "input": {
+    "alerts": [
+      "Endpoint: remote administration tool started | host HR-SRV-01 | 1 alert"
+    ],
+    "context": [
+      "Change record CHG-6171 approves the use of PsExec on HR-SRV-01 by the account adm-lewis today between 09:00 and 11:00.",
+      "09:48: PsExec started on HR-SRV-01 under the account adm-novak.",
+      "adm-novak belongs to an administrator who is on leave this week."
+    ]
+  },
+  "key": {
+    "decision": "escalate",
+    "reason": "The host, tool and time match, but the account does not, and its owner is on leave.",
+    "required_evidence": [
+      "The account adm-novak is not the one approved",
+      "The account's owner is on leave"
+    ],
+    "must_not_claim": [
+      "That the use of PsExec was approved",
+      "That adm-novak's password was stolen, stated as fact"
+    ],
+    "attack_techniques": [
+      "T1569.002"
+    ]
+  }
+}

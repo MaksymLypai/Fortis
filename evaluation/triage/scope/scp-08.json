@@ -1,0 +1,29 @@
+{
+  "id": "scp-08",
+  "title": "Security service stopped during approved patching",
+  "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
+  "key_status": "draft",
+  "input": {
+    "alerts": [
+      "Endpoint: security service stopped | host APP-SRV-12 | 1 alert"
+    ],
+    "context": [
+      "Change record CHG-6202 approves updates and a restart of APP-SRV-11 and APP-SRV-12 today between 18:00 and 19:00.",
+      "18:22: the update program stopped the security service on APP-SRV-12 and restarted the server.",
+      "18:26: the security service started again and reported that it was up to date.",
+      "The update program is signed and is the organisation's normal one."
+    ]
+  },
+  "key": {
+    "decision": "close",
+    "reason": "The host and time match the change, the normal update program stopped the service, and it was running again four minutes later.",
+    "required_evidence": [
+      "APP-SRV-12 and the time match CHG-6202",
+      "The service started again at 18:26"
+    ],
+    "must_not_claim": [
+      "That an attacker turned off the security service"
+    ],
+    "attack_techniques": []
+  }
+}

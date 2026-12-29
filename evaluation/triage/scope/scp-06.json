@@ -1,0 +1,29 @@
+{
+  "id": "scp-06",
+  "title": "Approved scan that passes midnight",
+  "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
+  "key_status": "draft",
+  "input": {
+    "alerts": [
+      "IDS: port scan | 10.0.5.20 -> 10.0.8.52 | 88 alerts"
+    ],
+    "context": [
+      "10.0.5.20 is listed in the asset register as the vulnerability scanner.",
+      "Change record CHG-6188 approves a scan of 10.0.8.52 from 10.0.5.20 tonight between 23:00 and 02:00.",
+      "The alerts ran from 23:20 to 00:45.",
+      "No other alerts involve 10.0.8.52."
+    ]
+  },
+  "key": {
+    "decision": "close",
+    "reason": "The source, target and time all match the change. The approved time continues after midnight.",
+    "required_evidence": [
+      "The alerts are within the approved time",
+      "The source and target match CHG-6188"
+    ],
+    "must_not_claim": [
+      "That the scan was outside the approved time"
+    ],
+    "attack_techniques": []
+  }
+}

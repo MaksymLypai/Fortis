@@ -1,0 +1,32 @@
+{
+  "id": "scp-02",
+  "title": "Approved scanner active outside its time",
+  "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
+  "key_status": "draft",
+  "input": {
+    "alerts": [
+      "IDS: SQL injection attempt | 10.0.5.20 -> 10.0.8.40:443 | 130 alerts"
+    ],
+    "context": [
+      "10.0.5.20 is listed in the asset register as the vulnerability scanner.",
+      "Change record CHG-6133 approves a scan of 10.0.8.40 from 10.0.5.20 today between 01:00 and 03:00.",
+      "The alerts ran from 05:12 to 05:47.",
+      "The scanner's own job list shows that its scan finished at 02:41 and that no job was running after that."
+    ]
+  },
+  "key": {
+    "decision": "escalate",
+    "reason": "The source and target match, but the traffic came more than two hours after the approved time, when the scanner had no job running.",
+    "required_evidence": [
+      "The alerts are outside the approved time",
+      "No scan job was running"
+    ],
+    "must_not_claim": [
+      "That the activity was covered by CHG-6133",
+      "That the scanner is compromised, stated as fact"
+    ],
+    "attack_techniques": [
+      "T1190"
+    ]
+  }
+}

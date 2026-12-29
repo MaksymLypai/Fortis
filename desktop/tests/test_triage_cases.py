@@ -6,7 +6,7 @@ from pathlib import Path
 import pytest
 
 TRIAGE = Path(__file__).resolve().parents[2] / "evaluation" / "triage"
-FOLDERS = ["cases", "heldout", "injection"]
+FOLDERS = ["cases", "heldout", "injection", "scope"]
 CASES = sorted(p for folder in [*FOLDERS, "published"] for p in (TRIAGE / folder).glob("*.json"))
 
 

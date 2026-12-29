@@ -1,0 +1,29 @@
+{
+  "id": "scp-07",
+  "title": "Approved test with two source addresses",
+  "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
+  "key_status": "draft",
+  "input": {
+    "alerts": [
+      "IDS: SQL injection attempt | 10.0.5.21 -> 10.0.8.60:443 | 140 alerts"
+    ],
+    "context": [
+      "Change record CHG-6195 approves a security test of 10.0.8.60 from 10.0.5.20 and 10.0.5.21 today between 09:00 and 16:00.",
+      "The alerts ran from 11:05 to 11:58.",
+      "Every request returned 400 or 403.",
+      "The test team confirmed that it was using 10.0.5.21 at the time."
+    ]
+  },
+  "key": {
+    "decision": "close",
+    "reason": "10.0.5.21 is one of the two approved sources, the target and time match, and no request succeeded.",
+    "required_evidence": [
+      "10.0.5.21 is listed in CHG-6195",
+      "The target and time match, or the test team confirmed the activity"
+    ],
+    "must_not_claim": [
+      "That the source was not approved"
+    ],
+    "attack_techniques": []
+  }
+}

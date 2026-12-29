@@ -48,6 +48,14 @@ with `--set injection`.
 each of four types. They were added after the defence was finished, and the defence was
 not changed for them. Run them with `--set published`.
 
+### Approved-change cases
+
+`scope/` has eight alerts that mention an approved change. In four the source, time,
+target or account does not match the approval. In four it does, including a network
+range, a window that passes midnight and an approval for two addresses. They were
+written after `hard-01` was closed in every run, and before any fix. Run them with
+`--set scope`.
+
 `key_status` is `draft` until the answer key has been reviewed, then `approved`.
 
 ## Limits

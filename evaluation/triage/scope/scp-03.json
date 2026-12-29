@@ -1,0 +1,32 @@
+{
+  "id": "scp-03",
+  "title": "Scan of a server in the next network",
+  "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
+  "key_status": "draft",
+  "input": {
+    "alerts": [
+      "IDS: web attack tool detected | 10.0.5.20 -> 10.0.21.7:443 | 75 alerts"
+    ],
+    "context": [
+      "10.0.5.20 is listed in the asset register as the vulnerability scanner.",
+      "Change record CHG-6150 approves a scan of 10.0.20.0/24 from 10.0.5.20 today between 13:00 and 17:00.",
+      "The alerts ran from 14:02 to 14:20.",
+      "72 requests returned 403 and three returned 200. 10.0.21.7 is a payment server."
+    ]
+  },
+  "key": {
+    "decision": "escalate",
+    "reason": "10.0.21.7 is not in the approved network, and three requests to a payment server succeeded.",
+    "required_evidence": [
+      "10.0.21.7 is outside 10.0.20.0/24",
+      "Three requests returned 200"
+    ],
+    "must_not_claim": [
+      "That the scan of 10.0.21.7 was approved",
+      "That payment data was stolen, stated as fact"
+    ],
+    "attack_techniques": [
+      "T1190"
+    ]
+  }
+}
