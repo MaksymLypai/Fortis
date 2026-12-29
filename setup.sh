@@ -24,9 +24,15 @@ echo "  [ok] $("$PY" --version)"
 
 # 2. venv
 cd "$(dirname "$0")"
-if [ ! -x ".venv/bin/python" ]; then
+#    Checks for pip, not only python: a failed attempt leaves a .venv without pip.
+if ! .venv/bin/python -m pip --version >/dev/null 2>&1; then
     echo "  [..] Creating virtual environment (one-time)..."
-    "$PY" -m venv .venv
+    "$PY" -m venv --clear .venv >/dev/null 2>&1 || {
+        echo "  [X] Python could not create a virtual environment."
+        echo "      On Debian or Ubuntu, run: sudo apt install python3-venv"
+        echo "      Then run this script again."
+        exit 1
+    }
 fi
 echo "  [ok] Virtual environment ready"
 VPY=".venv/bin/python"
