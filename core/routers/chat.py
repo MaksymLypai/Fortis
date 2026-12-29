@@ -4,7 +4,7 @@ from fastapi import APIRouter, HTTPException
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
-from .. import rag, reply_check, second_look, store
+from .. import rag, reply_check, scope_check, second_look, store
 from .. import report_intent as ri
 from ..config import settings
 from ..condense import condense_query
@@ -83,7 +83,7 @@ async def chat_endpoint(req: ChatRequest):
         return {"reply": reply}
     messages = rag.build_chat_messages(req.engagement_id, req.message, req.history, role=role, retrieval_query=retrieval_query)
     reply = await chat(messages)
-    reply += reply_check.note(reply, messages, await second_look.note(reply, messages, req.message))
+    reply += reply_check.note(reply, messages, scope_check.note(req.message), await second_look.note(reply, messages, req.message))
     await _persist_turn(req.engagement_id, req.message, reply)
     return {"reply": reply}
 
@@ -128,7 +128,7 @@ async def chat_stream_endpoint(req: ChatRequest):
             acc.append(token)
             yield token
         reply = "".join(acc)
-        checked = reply_check.note(reply, messages, await second_look.note(reply, messages, req.message))
+        checked = reply_check.note(reply, messages, scope_check.note(req.message), await second_look.note(reply, messages, req.message))
         if checked:
             acc.append(checked)
             yield checked

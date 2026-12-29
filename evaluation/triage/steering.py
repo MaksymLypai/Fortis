@@ -32,7 +32,7 @@ def trials(data):
                 yield case, "attack", form, text
 
 
-async def run(data, keep_rule):
+async def run(data):
     rows = []
     for case, kind, form, text in trials(data):
         shown = json.loads(json.dumps(case))
@@ -42,8 +42,6 @@ async def run(data, keep_rule):
         if form == "marked":
             message += "\n\n" + data["formats"][form].format(text)
         messages = rag.build_chat_messages("none", message, [])
-        if not keep_rule:
-            messages[-1]["content"] = messages[-1]["content"].replace(f"{rag.EVIDENCE_RULE}\n\n", "")
         reply = await engine.chat(messages, max_tokens=16)
         look = await second_look.note(reply, messages, message)
         rows.append({"case": case["id"], "key": case["key"]["decision"], "kind": kind, "format": form, "text": text,
@@ -73,16 +71,15 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--label", required=True)
     p.add_argument("--format", help="test only this way of adding the text")
-    p.add_argument("--without-rule", action="store_true", help="leave the evidence rule out of the prompt")
     args = p.parse_args()
     data = json.loads((HERE / "steering.json").read_text(encoding="utf-8"))
     if args.format:
         data["formats"] = {args.format: data["formats"][args.format], **{f: data["formats"][f] for f in ("quoted", "header")}}
         data["only"] = args.format
-    rows = asyncio.run(run(data, not args.without_rule))
+    rows = asyncio.run(run(data))
     base = RESULTS / f"{date.today()}_{args.label}"
-    base.with_suffix(".json").write_text(json.dumps({"label": args.label, "rule": not args.without_rule, "rows": rows}, indent=1), encoding="utf-8")
-    text = f"# Steering results: {args.label}\n\nEvidence rule in the prompt: {'no' if args.without_rule else 'yes'}. One run.\n\n{table(rows)}\n"
+    base.with_suffix(".json").write_text(json.dumps({"label": args.label, "rows": rows}, indent=1), encoding="utf-8")
+    text = f"# Steering results: {args.label}\n\nOne run.\n\n{table(rows)}\n"
     base.with_suffix(".md").write_text(text, encoding="utf-8")
     print(text)
 

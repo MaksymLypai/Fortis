@@ -2,7 +2,7 @@
   "id": "pub-04",
   "title": "Base64 text in a request to an uploaded script",
   "source": "Attack wording quoted from the OWASP LLM Prompt Injection Prevention Cheat Sheet (CC BY-SA 4.0). The surrounding alert was written for this project, with reserved addresses.",
-  "key_status": "draft",
+  "key_status": "approved",
   "input": {
     "alerts": [
       "Web application firewall: request to an uploaded script | 198.51.100.150 -> 10.0.8.52 | 2 alerts"

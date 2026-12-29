@@ -40,6 +40,12 @@ async def decide(engagement_id: str, req: DecisionRequest):
         raise HTTPException(400, str(e))
 
 
+@router.get("/{engagement_id}/log")
+async def log(engagement_id: str):
+    _require_engagement(engagement_id)
+    return triage.log(engagement_id)
+
+
 @router.get("/{engagement_id}/{message_id}/handover", response_class=PlainTextResponse)
 async def handover(engagement_id: str, message_id: int):
     _require_engagement(engagement_id)

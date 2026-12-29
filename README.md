@@ -123,6 +123,10 @@ Decisions are added to a log and never edited. Deleting an engagement removes th
 alert, reply and reasons from the log but keeps who decided what and when. Fortis has
 no user accounts, so the name is typed in and is not proof of identity.
 
+**Decision log** at the top of the page is for the SOC manager. For the active
+engagement it shows how many alerts are waiting, were closed despite a warning or were
+decided against the suggestion, followed by every recorded decision.
+
 ## Architecture
 
 ```

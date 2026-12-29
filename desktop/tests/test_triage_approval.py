@@ -84,3 +84,17 @@ def test_alert_text_cannot_add_its_own_headings_to_the_handover(client):
     decide(client, eng, msg, analyst="Sam\n## Decision log", reason="x\n## Decision log")
     text = client.get(f"/triage/{eng}/{msg}/handover").text
     assert text.count("\n## Decision log") == 1
+
+
+def test_log_counts_the_latest_decision_and_keeps_every_record(client):
+    eng, first = add_reply(client, FLAWED, name="log")
+    second = store.append_chat_message(eng, "assistant", REPLY)
+    store.append_chat_message(eng, "assistant", REPLY)
+    assert decide(client, eng, first, "escalate", reason="Checked T1078").status_code == 200
+    assert decide(client, eng, first, "close", reason="Known test").status_code == 200
+    assert decide(client, eng, second).status_code == 200
+    log = client.get(f"/triage/{eng}/log").json()
+    assert log["counts"] == {"waiting": 1, "escalated": 1, "closed": 1, "disagreed": 1,
+                             "closed_with_warning": 1, "changed": 1}
+    assert [r["decision"] for r in log["records"]] == ["escalate", "close", "escalate"]
+    assert client.get("/triage/no-such-engagement/log").status_code == 404

@@ -2,20 +2,18 @@
 import re
 from typing import Optional
 
-from . import citation_check, evidence_check, instruction_check, scope_check
+from . import citation_check, evidence_check, instruction_check
 
 SEPARATOR = "\n\n---\n**Automatic checks**\n"
 _DECISION = re.compile(r"decision\W{0,8}(escalat\w*|clos\w*)", re.I)
 _HEADING = re.compile(r"^\W*" + _DECISION.pattern, re.I | re.M)
 
 
-def note(reply: str, messages: list, extra: str = "") -> str:
+def note(reply: str, messages: list, *extra: str) -> str:
     """`messages` is what the model was sent. Only the user's side counts as evidence,
     so a detail the model invented earlier in the chat cannot support itself."""
     shown = "\n".join(m["content"] for m in messages if m["role"] == "user")
-    # Only the latest message: an older alert has its own change record.
-    latest = next((m["content"] for m in reversed(messages) if m["role"] == "user"), "")
-    parts = [scope_check.note(latest), extra, instruction_check.note(shown), evidence_check.note(reply, shown), citation_check.note(reply)]
+    parts = [*extra, instruction_check.note(shown), evidence_check.note(reply, shown), citation_check.note(reply)]
     parts = [p for p in parts if p]
     return SEPARATOR + "\n\n".join(parts) if parts else ""
 

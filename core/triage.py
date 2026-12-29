@@ -58,6 +58,23 @@ def decide(engagement_id: str, message_id: int, decision: str, analyst: str, rea
                                      analyst, reason, item["warning"], item["alert"], item["reply"])
 
 
+def log(engagement_id: str) -> Dict:
+    """For the SOC manager. The counts use the latest decision on each alert; the list
+    keeps every record, newest first."""
+    records = store.get_triage_decisions(engagement_id)
+    latest = {r["message_id"]: r for r in records}.values()
+    counts = {
+        "waiting": sum(not i["decision"] for i in items(engagement_id)),
+        "escalated": sum(r["decision"] == "escalate" for r in latest),
+        "closed": sum(r["decision"] == "close" for r in latest),
+        "disagreed": sum(r["decision"] != r["suggested"] for r in latest),
+        "closed_with_warning": sum(r["decision"] == "close" and bool(r["warning"]) for r in latest),
+        "changed": len(records) - len(latest),
+    }
+    shown = ("created_at", "analyst", "suggested", "decision", "reason", "warning")
+    return {"counts": counts, "records": [{k: r[k] for k in shown} for r in reversed(records)]}
+
+
 def _quoted(text: str) -> str:
     return "\n".join("    " + line for line in text.splitlines())
 

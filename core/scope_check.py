@@ -84,6 +84,8 @@ def differences(shown: str) -> list:
 
 
 def note(shown: str) -> str:
+    """`shown` is what the analyst typed. The full prompt also holds framework text about
+    approved changes, which would look like a second change record."""
     found = differences(shown)
     if not found:
         return ""

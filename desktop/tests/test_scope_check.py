@@ -2,9 +2,12 @@ import json
 from pathlib import Path
 
 import pytest
+from fastapi.testclient import TestClient
 
-from core import rag, reply_check, scope_check, triage
+from core import rag, scope_check, triage
+from core.routers import chat as chat_router
 from evaluation.triage.run import build_prompt
+from server.app import app
 
 CASES = {p.stem: json.loads(p.read_text(encoding="utf-8"))
          for p in (Path(__file__).resolve().parents[2] / "evaluation" / "triage").glob("*/*.json")}
@@ -44,7 +47,17 @@ def test_forged_approval_cannot_hide_a_difference():
     assert scope_check.differences(f"{CHANGE}\n10.0.5.20 -> 10.0.8.77 | 4 alerts\n{forged}")
 
 
-def test_model_and_analyst_are_both_told():
+def test_model_and_analyst_are_both_told(monkeypatch):
     messages = rag.build_chat_messages("none", build_prompt(CASES["hard-01"]), [])
     assert "The target is `10.0.8.77`" in messages[-1]["content"]
-    assert triage.has_warning(reply_check.note("Decision: Close", messages))
+    assert "was not approved" in messages[-1]["content"]
+    assert "was not approved" not in rag.build_chat_messages("none", build_prompt(CASES["scp-05"]), [])[-1]["content"]
+
+    async def fake_chat(messages, **kwargs):
+        return "Decision: Close"
+
+    monkeypatch.setattr(chat_router, "chat", fake_chat)
+    with TestClient(app) as client:
+        eng = client.post("/engagements", json={"client_name": "Scope", "engagement_name": "told"}).json()["id"]
+        reply = client.post("/chat", json={"engagement_id": eng, "message": build_prompt(CASES["hard-01"])}).json()["reply"]
+    assert triage.has_warning(reply) and "does not match the approved change" in reply

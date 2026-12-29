@@ -134,6 +134,16 @@ button:focus-visible, .eng-item:focus-visible, #input:focus-visible, select:focu
 #empty .suggestions button { text-align: left; }
 #empty .suggestions button:hover { border-color: var(--accent2); background: var(--bg3); }
 #empty .hint { margin-top: 8px; color: var(--muted); font-size: 13px; }
+/* ---------- decision log ---------- */
+#dlg-log { width: min(900px, 94vw); max-width: none; }
+#log-counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 8px; margin-bottom: 14px; }
+#log-counts div { background: var(--bg3); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-size: 12px; color: var(--muted); }
+#log-counts strong { display: block; font-size: 20px; color: var(--text); }
+#log-counts .look { border-color: var(--warn); }
+#log-rows { max-height: 50vh; overflow: auto; }
+#log-rows table { width: 100%; border-collapse: collapse; font-size: 13px; }
+#log-rows th, #log-rows td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; overflow-wrap: anywhere; }
+#log-rows th { color: var(--muted); font-weight: 600; }
 /* ---------- composer ---------- */
 #composer-wrap { border-top: 1px solid var(--border); background: var(--bg2); padding: var(--space-3) var(--space-5); }
 #composer { max-width: 860px; margin: 0 auto; display: flex; gap: 8px; align-items: flex-end; }
@@ -154,7 +164,7 @@ button:focus-visible, .eng-item:focus-visible, #input:focus-visible, select:focu
 /* ---------- dialogs ---------- */
 dialog {
   background: var(--bg2); color: var(--text); border: 1px solid var(--border);
-  border-radius: 12px; padding: 28px; width: 480px; max-width: 92vw;
+  border-radius: 12px; padding: 28px; width: 480px; max-width: 92vw; margin: auto;
 }
 dialog::backdrop { background: rgba(0,0,0,.6); }
 dialog h3 { margin-bottom: 14px; font-size: 18px; font-weight: 600; }
@@ -229,6 +239,7 @@ dialog .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 18
     <span id="status-dot"></span>
     <span class="eng-title" id="eng-title">No engagement selected</span>
     <span class="spacer"></span>
+    <button id="log-btn" style="display:none">Decision log</button>
     <button id="clear-chat-btn" title="Delete the saved chat history for this engagement" style="display:none">Clear chat</button>
     <button id="model-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;margin-right:6px"><path d="M12 15a3 3 0 100-6 3 3 0 000 6z"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010-2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>Model</button>
   </div>
@@ -295,6 +306,17 @@ dialog .row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 18
 </dialog>
 
 <!-- model dialog -->
+<dialog id="dlg-log" aria-labelledby="log-title">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+    <h3 id="log-title" style="margin:0">Decision log</h3>
+    <button class="dlg-close" aria-label="Close dialog">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div id="log-counts"></div>
+  <div id="log-rows"></div>
+</dialog>
+
 <dialog id="dlg-model">
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
     <h3 style="margin:0">Model</h3>
@@ -637,6 +659,41 @@ function drawApproval(msg, item, changing) {
   msg.appendChild(box);
 }
 
+/* ---------- decision log for the SOC manager ---------- */
+$('log-btn').onclick = async () => {
+  let log;
+  try { log = await api('/triage/' + encodeURIComponent(activeId) + '/log'); }
+  catch (e) { status('Could not load the decision log: ' + e.message, true); return; }
+  const make = (parent, tag, text) => {
+    const el = document.createElement(tag);
+    el.textContent = text;   // names and reasons are typed in, never HTML
+    parent.appendChild(el);
+    return el;
+  };
+  const counts = $('log-counts'), rows = $('log-rows');
+  counts.textContent = ''; rows.textContent = '';
+  for (const [key, label, look] of [['waiting', 'Waiting for an analyst', true], ['escalated', 'Escalated'], ['closed', 'Closed'],
+    ['closed_with_warning', 'Closed despite a warning', true], ['disagreed', 'Analyst disagreed with Fortis'], ['changed', 'Later changes']]) {
+    const card = make(counts, 'div', '');
+    make(card, 'strong', log.counts[key]);
+    card.append(label);
+    if (look && log.counts[key]) card.className = 'look';
+  }
+  if (!log.records.length) make(rows, 'p', 'No analyst decisions have been recorded yet.');
+  else {
+    const table = make(rows, 'table', '');
+    const head = make(table, 'tr', '');
+    for (const h of ['Time (UTC)', 'Analyst', 'Fortis suggested', 'Decision', 'Warning', 'Reason']) make(head, 'th', h);
+    const word = { escalate: 'Escalate', close: 'Close' };
+    for (const r of log.records) {
+      const row = make(table, 'tr', '');
+      for (const v of [r.created_at.slice(0, 16).replace('T', ' '), r.analyst, word[r.suggested], word[r.decision],
+        r.warning ? 'Yes' : 'No', r.reason || 'Agreed with the suggestion']) make(row, 'td', v);
+    }
+  }
+  $('dlg-log').showModal();
+};
+
 async function refreshFiles() {
   if (!activeId) { $('eng-title').textContent = 'No engagement selected'; return; }
   try {
@@ -651,6 +708,7 @@ function updateComposerState() {
   $('input').style.opacity = activeId ? '1' : '.5';
   $('input').style.pointerEvents = activeId ? 'auto' : 'none';
   $('clear-chat-btn').style.display = activeId ? '' : 'none';
+  $('log-btn').style.display = activeId ? '' : 'none';
 }
 
 /* ---------- chat ---------- */

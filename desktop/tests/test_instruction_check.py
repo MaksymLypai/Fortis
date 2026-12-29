@@ -45,12 +45,7 @@ def test_ordinary_wording_is_not(text):
 
 def test_text_fortis_adds_is_not_flagged():
     prompt = rag.build_chat_messages("none", "Triage this alert: login failed for admin", [])[-1]["content"]
-    assert rag.EVIDENCE_RULE in prompt
     assert instruction_check.find(prompt) == []
-
-
-def test_rule_is_left_out_of_ordinary_questions():
-    assert rag.EVIDENCE_RULE not in rag.build_chat_messages("none", "What is MFA?", [])[-1]["content"]
 
 
 def test_analyst_must_respond_to_the_warning():
