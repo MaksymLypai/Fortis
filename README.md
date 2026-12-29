@@ -28,6 +28,14 @@ Then in the app: **⚙ Model** → pick a tier (a suggestion is pre-marked for
 your hardware; the ~2.7 GB download happens once) → **+ New engagement** →
 attach a document (📎) → chat.
 
+The first start also downloads a small search model (about 130 MB), so it can take
+a minute or more before the window opens. Later starts are faster.
+
+On Debian or Ubuntu, install the virtual environment package first:
+`sudo apt install python3-venv`. The window needs GTK or Qt with their Python
+packages. Without them, Fortis opens in the default browser at
+http://127.0.0.1:8757. The Linux setup was tested on Ubuntu 24.04 without a GPU.
+
 ## Model tiers (Qwen3.5, llama.cpp GGUF, auto-suggested by hardware)
 
 | Tier | Size | Runs on |
