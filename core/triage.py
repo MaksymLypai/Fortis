@@ -14,7 +14,8 @@ DECISIONS = ("escalate", "close")
 
 
 def has_warning(note: str) -> bool:
-    return any(text in note for text in ("need attention", "Not found in the evidence", "looks like an instruction"))
+    return any(text in note for text in ("need attention", "Not found in the evidence", "looks like an instruction",
+                                    "depends on text from an outside source"))
 
 
 def items(engagement_id: str) -> List[Dict]:
