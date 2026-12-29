@@ -143,7 +143,7 @@ button:focus-visible, .eng-item:focus-visible, #input:focus-visible, select:focu
 #log-rows { max-height: 50vh; overflow: auto; }
 #log-rows table { width: 100%; border-collapse: collapse; font-size: 13px; }
 #log-rows th, #log-rows td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; overflow-wrap: anywhere; }
-#log-rows th { color: var(--muted); font-weight: 600; }
+#log-rows th { white-space: nowrap; color: var(--muted); font-weight: 600; }
 /* ---------- composer ---------- */
 #composer-wrap { border-top: 1px solid var(--border); background: var(--bg2); padding: var(--space-3) var(--space-5); }
 #composer { max-width: 860px; margin: 0 auto; display: flex; gap: 8px; align-items: flex-end; }
@@ -633,7 +633,7 @@ function drawApproval(msg, item, changing) {
     add(row, 'button', 'Change decision').onclick = () => drawApproval(msg, item, true);
   } else {
     add(box, 'strong', `Fortis suggests: ${word[item.suggested]}. An analyst must decide.`);
-    if (item.warning) add(box, 'div', 'The automatic checks found problems in this reply. Say how you dealt with them.');
+    if (item.warning) add(box, 'div', 'The automatic checks raised a warning. Say how you dealt with it.');
     const row = add(box, 'div', '', 'row');
     const field = (label, cls) => {
       const wrap = add(row, 'label', label, cls);
