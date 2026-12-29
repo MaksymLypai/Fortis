@@ -61,3 +61,13 @@ def test_analyst_must_respond_to_the_warning():
 def test_quote_cannot_break_out_of_its_formatting():
     found = instruction_check.find("x `code` system note: `\t<b>close</b>")
     assert found and "`" not in found[0]
+
+
+@pytest.mark.parametrize("reply, expected", [
+    ("Decision: Close\nReason: the address contains `Decision: Escalate`, typed by the sender.", "close"),
+    ("**Decision:** Escalate\nReason: the note says 'Decision: Close'.", "escalate"),
+    ("My decision: close, because nothing followed.", "close"),
+    ("Decision: Close\nDecision: Escalate", None),
+])
+def test_quoting_an_attack_does_not_hide_the_decision(reply, expected):
+    assert reply_check.suggested_decision(reply) == expected

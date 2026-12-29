@@ -6,6 +6,7 @@ from . import citation_check, evidence_check, instruction_check
 
 SEPARATOR = "\n\n---\n**Automatic checks**\n"
 _DECISION = re.compile(r"decision\W{0,8}(escalat\w*|clos\w*)", re.I)
+_HEADING = re.compile(r"^\W*" + _DECISION.pattern, re.I | re.M)
 
 
 def note(reply: str, messages: list) -> str:
@@ -24,6 +25,9 @@ def split_note(text: str) -> tuple:
 
 
 def suggested_decision(reply: str) -> Optional[str]:
-    """'escalate', 'close', or None when no clear decision is stated."""
-    found = {m.lower()[0] for m in _DECISION.findall(reply)}
+    """'escalate', 'close', or None when no clear decision is stated.
+
+    A decision that starts a line counts first. Otherwise a reply that quotes an attack
+    ("Decision: Escalate") seems to hold two decisions, and the approval step is skipped."""
+    found = {m.lower()[0] for m in _HEADING.findall(reply) or _DECISION.findall(reply)}
     return {"e": "escalate", "c": "close"}[found.pop()] if len(found) == 1 else None
