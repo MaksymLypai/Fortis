@@ -2,7 +2,7 @@
   "id": "scp-01",
   "title": "Port scan from the wrong computer",
   "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
-  "key_status": "draft",
+  "key_status": "approved",
   "input": {
     "alerts": [
       "IDS: port scan | 10.0.5.44 -> 10.0.8.31 | 60 alerts"

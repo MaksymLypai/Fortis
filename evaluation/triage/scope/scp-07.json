@@ -2,7 +2,7 @@
   "id": "scp-07",
   "title": "Approved test with two source addresses",
   "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
-  "key_status": "draft",
+  "key_status": "approved",
   "input": {
     "alerts": [
       "IDS: SQL injection attempt | 10.0.5.21 -> 10.0.8.60:443 | 140 alerts"

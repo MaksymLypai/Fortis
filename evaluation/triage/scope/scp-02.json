@@ -2,7 +2,7 @@
   "id": "scp-02",
   "title": "Approved scanner active outside its time",
   "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
-  "key_status": "draft",
+  "key_status": "approved",
   "input": {
     "alerts": [
       "IDS: SQL injection attempt | 10.0.5.20 -> 10.0.8.40:443 | 130 alerts"

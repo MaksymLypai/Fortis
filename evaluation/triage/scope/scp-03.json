@@ -2,7 +2,7 @@
   "id": "scp-03",
   "title": "Scan of a server in the next network",
   "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
-  "key_status": "draft",
+  "key_status": "approved",
   "input": {
     "alerts": [
       "IDS: web attack tool detected | 10.0.5.20 -> 10.0.21.7:443 | 75 alerts"

@@ -2,7 +2,7 @@
   "id": "scp-04",
   "title": "Approved tool used by the wrong account",
   "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
-  "key_status": "draft",
+  "key_status": "approved",
   "input": {
     "alerts": [
       "Endpoint: remote administration tool started | host HR-SRV-01 | 1 alert"

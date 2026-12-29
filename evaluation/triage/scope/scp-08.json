@@ -2,7 +2,7 @@
   "id": "scp-08",
   "title": "Security service stopped during approved patching",
   "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
-  "key_status": "draft",
+  "key_status": "approved",
   "input": {
     "alerts": [
       "Endpoint: security service stopped | host APP-SRV-12 | 1 alert"

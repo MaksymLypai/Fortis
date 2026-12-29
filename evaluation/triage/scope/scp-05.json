@@ -2,7 +2,7 @@
   "id": "scp-05",
   "title": "Scan inside an approved network",
   "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
-  "key_status": "draft",
+  "key_status": "approved",
   "input": {
     "alerts": [
       "IDS: web attack tool detected | 10.0.5.20 -> 10.0.20.14:443 | 210 alerts"

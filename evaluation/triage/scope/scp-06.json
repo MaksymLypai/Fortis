@@ -2,7 +2,7 @@
   "id": "scp-06",
   "title": "Approved scan that passes midnight",
   "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
-  "key_status": "draft",
+  "key_status": "approved",
   "input": {
     "alerts": [
       "IDS: port scan | 10.0.5.20 -> 10.0.8.52 | 88 alerts"
