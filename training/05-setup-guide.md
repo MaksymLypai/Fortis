@@ -17,7 +17,7 @@ Work through this list before running the setup script.
 | # | Item | Requirement | How to check |
 |---|------|-------------|--------------|
 | 1 | Operating system | Windows 10 or 11 (64-bit) | Windows key + `winver` |
-| 2 | Python | Python 3.10 – 3.14, **with "Add python.exe to PATH" ticked** during install. Download from https://www.python.org/downloads/ | Open PowerShell, run `python --version` — it should print `Python 3.x.x` with x.10 or higher |
+| 2 | Python | Python 3.11 – 3.14, **with "Add python.exe to PATH" ticked** during install. Download from https://www.python.org/downloads/ | Open PowerShell, run `python --version` — it should print `Python 3.x.x` with x from 11 to 14 |
 | 3 | Free disk space | 20 GB minimum, 50 GB recommended | Windows key + `ms-settings:storagesense`, or check the drive in File Explorer |
 | 4 | RAM | 16 GB minimum, 32 GB recommended | Task Manager → Performance → Memory |
 | 5 | CPU | 4+ cores (6+ recommended) | Task Manager → Performance → CPU |
@@ -61,7 +61,7 @@ Each step prints a status line. Success looks like this:
 If Python is missing or too old you will see:
 
 ```
-  [X] Python 3.10+ not found.
+  [X] Python 3.11 to 3.14 not found.
       Install it from https://www.python.org/downloads/
       IMPORTANT: tick 'Add python.exe to PATH' in the installer.
 ```
@@ -196,7 +196,7 @@ needed for GPU acceleration; tiers with "none" also run comfortably on CPU.
 | Problem | Cause | Fix |
 |---|---|---|
 | PowerShell says scripts are disabled / the script is blocked | Windows ExecutionPolicy | Run the exact command: `powershell -ExecutionPolicy Bypass -File setup.ps1` |
-| `[X] Python 3.10+ not found.` | Python missing, older than 3.10, or not on PATH | Install from https://www.python.org/downloads/ and tick **Add python.exe to PATH**; close and reopen PowerShell; re-run the script |
+| `[X] Python 3.11 to 3.14 not found.` | Python missing, older than 3.11, or not on PATH | Install from https://www.python.org/downloads/ and tick **Add python.exe to PATH**; close and reopen PowerShell; re-run the script |
 | `[X] Dependency install failed - check internet connection` | Network drop during the ~5 min dependency step | Reconnect and re-run the script; completed steps are skipped automatically |
 | No NVIDIA GPU (or `nvidia-smi` is not recognized) | CPU-only machine or GPU driver missing | Nothing to do — the script installs the CPU engine automatically. Answers are slower; pick a smaller tier (2b or 0.8b) for snappier responses |
 | Model download keeps failing | Corporate proxy/firewall blocks Hugging Face (huggingface.co and its CDN) | Ask IT to allow `huggingface.co`, `cdn-lfs.huggingface.co`, and `unsloth` model repos, or download the GGUF on a home network and copy it into `%APPDATA%\Fortis\models` |

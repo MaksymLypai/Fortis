@@ -7,16 +7,14 @@ echo ""
 echo "  Fortis - Cybersecurity Advisor : setup"
 echo "  ----------------------------------------"
 
-# 1. Python check
+# 1. Python check. matplotlib 3.11.2 needs Python 3.11 or newer.
+supported() { "$1" -c 'import sys; sys.exit(sys.version_info < (3, 11))' >/dev/null 2>&1; }
 PY=""
-for c in python3 python; do
-    if command -v "$c" >/dev/null 2>&1; then
-        v="$("$c" --version 2>&1 | grep -oE 'Python 3\.[0-9]+' || true)"
-        if [ -n "$v" ]; then PY="$c"; break; fi
-    fi
+for c in python3 python3.14 python3.13 python3.12 python3.11 python; do
+    if supported "$c"; then PY="$c"; break; fi
 done
 if [ -z "$PY" ]; then
-    echo "  [X] Python 3 not found. Install python3 (https://www.python.org/downloads/)"
+    echo "  [X] Python 3.11 or newer not found. Install it (https://www.python.org/downloads/)"
     echo "      or via brew: brew install python"
     exit 1
 fi
@@ -25,7 +23,7 @@ echo "  [ok] $("$PY" --version)"
 # 2. venv
 cd "$(dirname "$0")"
 #    Checks for pip, not only python: a failed attempt leaves a .venv without pip.
-if ! .venv/bin/python -m pip --version >/dev/null 2>&1; then
+if ! supported .venv/bin/python || ! .venv/bin/python -m pip --version >/dev/null 2>&1; then
     echo "  [..] Creating virtual environment (one-time)..."
     "$PY" -m venv --clear .venv >/dev/null 2>&1 || {
         echo "  [X] Python could not create a virtual environment."

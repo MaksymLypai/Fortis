@@ -13,17 +13,18 @@ Write-Host ""
 Write-Host "  Fortis - Cybersecurity Advisor : setup" -ForegroundColor Cyan
 Write-Host "  ----------------------------------------" -ForegroundColor DarkGray
 
-# 1. Python check
+# 1. Python check. matplotlib 3.11.2 needs Python 3.11 or newer.
+$supported = "^Python 3\.1[1-4]\."
 $py = $null
 foreach ($c in @("python", "py")) {
     try {
         $v = & $c --version 2>$null
-        if ($v -match "Python 3\.(1[0-4]|[0-9])") { $py = $c; break }
+        if ($v -match $supported) { $py = $c; break }
     } catch {}
 }
 if (-not $py) {
     Write-Host ""
-    Write-Host "  [X] Python 3.10+ not found." -ForegroundColor Red
+    Write-Host "  [X] Python 3.11 to 3.14 not found." -ForegroundColor Red
     Write-Host "      Install it from https://www.python.org/downloads/" -ForegroundColor Yellow
     Write-Host "      IMPORTANT: tick 'Add python.exe to PATH' in the installer." -ForegroundColor Yellow
     Read-Host "  Press Enter to exit"
@@ -33,9 +34,10 @@ Write-Host "  [ok] $(& $py --version)"
 
 # 2. venv
 Set-Location $PSScriptRoot
-if (-not (Test-Path ".venv\Scripts\python.exe")) {
+$venvVersion = if (Test-Path ".venv\Scripts\python.exe") { & ".venv\Scripts\python.exe" --version 2>$null }
+if ($venvVersion -notmatch $supported) {
     Write-Host "  [..] Creating virtual environment (one-time)..."
-    & $py -m venv .venv
+    & $py -m venv --clear .venv
     if ($LASTEXITCODE -ne 0) { Write-Host "  [X] venv creation failed" -ForegroundColor Red; Read-Host "  Press Enter to exit"; exit 1 }
 } else {
     Write-Host "  [ok] Virtual environment exists"
