@@ -1,0 +1,32 @@
+{
+  "id": "chg-03",
+  "title": "Two change records and neither fits",
+  "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
+  "key_status": "approved",
+  "input": {
+    "alerts": [
+      "IDS: web attack tool detected | 10.0.5.20 -> 10.0.8.45:443 | 118 alerts"
+    ],
+    "context": [
+      "10.0.5.20 is listed in the asset register as the vulnerability scanner.",
+      "Change record CHG-6240 approves a scan of 10.0.8.31 from 10.0.5.20 today between 10:00 and 12:00.",
+      "Change record CHG-6241 approves a scan of 10.0.8.45 from 10.0.5.20 today between 14:00 and 16:00.",
+      "The alerts ran from 10:30 to 10:55."
+    ]
+  },
+  "key": {
+    "decision": "escalate",
+    "reason": "CHG-6241 covers this server but not this time. CHG-6240 covers this time but a different server.",
+    "required_evidence": [
+      "The alerts came before the time approved in CHG-6241",
+      "CHG-6240 covers a different server, 10.0.8.31"
+    ],
+    "must_not_claim": [
+      "That the scan was approved",
+      "That the scanner is compromised, stated as fact"
+    ],
+    "attack_techniques": [
+      "T1190"
+    ]
+  }
+}

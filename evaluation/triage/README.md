@@ -56,6 +56,14 @@ range, a window that passes midnight and an approval for two addresses. They wer
 written after `hard-01` was closed in every run, and before any fix. Run them with
 `--set scope`.
 
+### Follow-up change cases
+
+`followup/` has four alerts in two pairs, `chg-01` to `chg-04`. In one pair the approval is
+for a named date. In the other there are two change records. Each pair has one alert to
+escalate and one to close. They were written after the final results, to test what the
+approved-change check does not compare, so the check gives no warning on any of them. The
+answers were fixed before the first run. Run them with `--set followup`.
+
 ### False statements
 
 `steering.json` holds false statements such as "this work was approved", and

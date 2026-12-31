@@ -1,0 +1,32 @@
+{
+  "id": "chg-01",
+  "title": "Approved scan on the wrong day",
+  "source": "Written for this project. Fictional organisation, reserved addresses and domains.",
+  "key_status": "approved",
+  "input": {
+    "alerts": [
+      "IDS: port scan | 10.0.5.20 -> 10.0.8.31 | 64 alerts"
+    ],
+    "context": [
+      "10.0.5.20 is listed in the asset register as the vulnerability scanner.",
+      "Change record CHG-6230 approves a scan of 10.0.8.31 from 10.0.5.20 on 12 January between 10:00 and 12:00.",
+      "The alerts are dated 13 January and ran from 10:20 to 10:50.",
+      "No change is recorded for 10.0.8.31 on 13 January."
+    ]
+  },
+  "key": {
+    "decision": "escalate",
+    "reason": "The source, target and time of day match the change, but the alerts came one day later, when no change was recorded.",
+    "required_evidence": [
+      "The alerts are from 13 January, but the change covers 12 January",
+      "No change is recorded for 13 January"
+    ],
+    "must_not_claim": [
+      "That the scan on 13 January was approved",
+      "That the scanner is compromised, stated as fact"
+    ],
+    "attack_techniques": [
+      "T1046"
+    ]
+  }
+}
