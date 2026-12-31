@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- A reply can repeat text from an attacker. Loading an image from another site would
+     send its address, and any data hidden in it, off this computer. -->
+<meta http-equiv="Content-Security-Policy" content="img-src 'self' data:">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fortis — Cybersecurity Advisor</title>
 <link rel="icon" type="image/png" href="/ui/logo.png">
@@ -379,6 +382,7 @@ if (!window.markdownit) {
   window.markdownit = () => ({ render: (t) => esc(t).replace(/\n/g, '<br>') });
 }
 const md = window.markdownit({ linkify: true, breaks: true });
+if (md.disable) md.disable('image');  // shown as a link, so nothing loads without a click
 
 let mermaidReady = false;
 if (window.mermaid) {

@@ -94,3 +94,11 @@ def test_no_unsafe_model_output_insertion(index_html):
         assert "renderMd(" in after or "esc(" in after, \
             "assistant bubble innerHTML must come from renderMd/esc (sanitized markdown)"
     assert "esc(raw)" in script, "mermaid fallback must escape the raw source"
+
+
+def test_images_in_replies_are_not_loaded(index_html):
+    """An injected reply could put data in an image address and send it off the machine."""
+    assert "md.disable('image')" in index_html
+    policy = re.search(r'http-equiv="Content-Security-Policy" content="([^"]*)"', index_html)
+    assert policy and "img-src 'self' data:" in policy.group(1)
+    assert policy.start() < index_html.index("<body"), "the policy must apply before anything loads"
