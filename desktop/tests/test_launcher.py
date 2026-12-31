@@ -6,29 +6,27 @@ import time
 from desktop.app import _wait_for_server
 
 
-class _Ok(http.server.BaseHTTPRequestHandler):
+class _ReadyOnThirdTry(http.server.BaseHTTPRequestHandler):
+    tries = 0
+
     def do_GET(self):
-        self.send_response(200)
+        type(self).tries += 1
+        self.send_response(200 if self.tries >= 3 else 503)
         self.end_headers()
 
     def log_message(self, *args):
         pass
 
 
-def test_waits_for_a_server_that_starts_late(capsys):
-    server = http.server.HTTPServer(("127.0.0.1", 0), _Ok, bind_and_activate=False)
-    server.server_bind()
-    url = f"http://127.0.0.1:{server.server_port}/health"
-
-    def start_late():
-        time.sleep(1)
-        server.server_activate()
-        server.serve_forever()
-
-    threading.Thread(target=start_late, daemon=True).start()
+def test_waits_for_a_server_that_is_not_ready_yet(capsys):
+    # Counts requests instead of using a delay, so the result does not depend on timing.
+    server = http.server.HTTPServer(("127.0.0.1", 0), _ReadyOnThirdTry)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
     try:
+        url = f"http://127.0.0.1:{server.server_port}/health"
         assert _wait_for_server(url, lambda: True, limit=20, notice_after=0) == (True, None)
-        assert "first start" in capsys.readouterr().out
+        assert _ReadyOnThirdTry.tries == 3
+        assert capsys.readouterr().out.count("first start") == 1
     finally:
         server.shutdown()
         server.server_close()
